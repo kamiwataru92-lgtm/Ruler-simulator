@@ -331,3 +331,46 @@ button.primary:hover {
   color: var(--ink-soft);
   text-align: center;
 }
+
+/* 元号の入力 */
+.era-card {
+  margin-top: 16px;
+}
+.era-input label {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.era-input input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 24px; /* 16px 以上で iOS の自動ズームを防ぐ */
+  letter-spacing: 0.3em;
+  text-align: center;
+  color: var(--ink);
+  background: #fffdf8;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+}
+.era-input input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.era-input input[aria-invalid='true'] {
+  border-color: var(--accent);
+}
+.era-error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--accent);
+}
+.era-input .actions {
+  margin-top: 12px;
+}
+.era-card > p {
+  margin-bottom: 14px;
+}

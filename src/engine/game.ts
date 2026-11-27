@@ -55,7 +55,7 @@ export function newGame(data: GameData, seed: number, opts?: { dynastyId?: strin
     rngState: 0,
     accession: acc,
     regnalName,
-    ...(eraName !== undefined ? { eraName } : {}),
+    ...(eraName !== undefined ? { eraName, eraPrompt: { reason: 'accession', suggestion: eraName } } : {}),
     year: acc.year,
     reignYear: 1,
     age: acc.age,
@@ -96,8 +96,9 @@ export function advanceYear(s: GameState, data: GameData): GameState {
   if (n.flags.includes('kaigen')) {
     n.flags = n.flags.filter((f) => f !== 'kaigen');
     if (usesEra(dynasty, n.year)) {
+      // 新しい元号はプレイヤーが決める。ここでは入力欄の初期値になる案だけを作る
       const era = generateEraName(data.names[dynasty.namesFile], rng, n.eraName ? [n.eraName] : []);
-      if (era !== undefined) n.eraName = era;
+      if (era !== undefined) n.eraPrompt = { reason: 'kaigen', suggestion: era };
     }
   }
 
@@ -124,7 +125,10 @@ export function fastForward(s: GameState, data: GameData, maxYears: number): Gam
   let cur = s;
   for (let i = 0; i < maxYears; i++) {
     if (cur.ending || cur.pending.length > 0) break;
+    const prev = cur;
     cur = advanceYear(cur, data);
+    // 改元の入力待ちが新しく出たら、そこで早送りを止める
+    if (cur.eraPrompt && !prev.eraPrompt) break;
   }
   return cur;
 }

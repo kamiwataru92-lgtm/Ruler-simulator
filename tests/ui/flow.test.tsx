@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from '../../src/App';
 import { loadGameData } from '../../src/engine/data';
+import { confirmEra } from '../../src/engine/era';
 import { applyChoice } from '../../src/engine/events';
 import { fastForward, newGame } from '../../src/engine/game';
 import { posthumousTitle } from '../../src/engine/posthumous';
@@ -15,6 +16,11 @@ import { loadGame, saveGame } from '../../src/save';
 beforeEach(() => {
   localStorage.clear();
 });
+
+// 元号の入力待ちがあれば案のまま確定しておく（治世画面から始めたいテスト用）
+function settled(s: GameState): GameState {
+  return s.eraPrompt ? confirmEra(s, s.eraPrompt.suggestion) : s;
+}
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
@@ -26,7 +32,10 @@ describe('UI flow', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '即位する' }));
     expect(screen.getByText(/歴代\d+人の君主のうちの1人/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: '治世を始める' }));
+    fireEvent.click(
+      screen.queryByRole('button', { name: 'この元号で治世を始める' }) ??
+        screen.getByRole('button', { name: '治世を始める' }),
+    );
 
     let reached = false;
     for (let i = 0; i < 2000; i++) {
@@ -34,8 +43,11 @@ describe('UI flow', () => {
         reached = true;
         break;
       }
+      const eraCard = screen.queryByRole('region', { name: '元号を定める' });
       const card = screen.queryByRole('region', { name: '出来事' });
-      if (card) {
+      if (eraCard) {
+        fireEvent.click(within(eraCard).getByRole('button'));
+      } else if (card) {
         fireEvent.click(within(card).getAllByRole('button')[0]);
       } else {
         fireEvent.click(screen.getByRole('button', { name: '次の年へ' }));
@@ -49,7 +61,7 @@ describe('UI flow', () => {
 
   it('resume shows continue', () => {
     const data = loadGameData();
-    saveGame(newGame(data, 42));
+    saveGame(settled(newGame(data, 42)));
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
     expect(screen.getByRole('button', { name: '次の年へ' })).toBeTruthy();
@@ -58,7 +70,7 @@ describe('UI flow', () => {
 
   it('resume drops pending events missing from the data', () => {
     const data = loadGameData();
-    const s = newGame(data, 42);
+    const s = settled(newGame(data, 42));
     saveGame({ ...s, pending: ['no-such-event'] });
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
@@ -117,5 +129,63 @@ describe('UI flow', () => {
   it('no continue button without a save', () => {
     render(<App />);
     expect(screen.queryByRole('button', { name: '続きから' })).toBeNull();
+  });
+
+  it('the player types the era name at accession', () => {
+    const data = loadGameData();
+    saveGame(newGame(data, 3, { dynastyId: 'tang' }));
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+    // 即位画面ではなく治世画面から再開するが、元号待ちなので入力欄が出る
+    const card = screen.getByRole('region', { name: '元号を定める' });
+    const input = within(card).getByRole('textbox');
+    fireEvent.change(input, { target: { value: 'abc' } });
+    fireEvent.click(within(card).getByRole('button'));
+    expect(screen.getByRole('alert').textContent).toMatch(/漢字/);
+    expect(loadGame()?.eraPrompt).toBeDefined();
+    fireEvent.change(input, { target: { value: '大楽' } });
+    fireEvent.click(within(card).getByRole('button'));
+    expect(loadGame()?.eraName).toBe('大楽');
+    expect(loadGame()?.eraPrompt).toBeUndefined();
+    expect(document.body.textContent).toContain('大楽　西暦');
+    expect(screen.getByRole('button', { name: '次の年へ' })).toBeTruthy();
+  });
+
+  it('accession screen asks for the era and starts the reign with it', () => {
+    const data = loadGameData();
+    // シード 4 は宋（年号のある王朝）を引く
+    expect(newGame(data, 4).eraPrompt).toBeDefined();
+    vi.spyOn(Date, 'now').mockReturnValue(4);
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '即位する' }));
+    const card = screen.getByRole('region', { name: '元号を定める' });
+    fireEvent.change(within(card).getByRole('textbox'), { target: { value: '天平感宝' } });
+    fireEvent.click(within(card).getByRole('button', { name: 'この元号で治世を始める' }));
+    expect(loadGame()?.eraName).toBe('天平感宝');
+    expect(screen.getByRole('button', { name: '次の年へ' })).toBeTruthy();
+  });
+
+  it('kaigen during the reign asks for a new name that differs from the current one', () => {
+    const data = loadGameData();
+    const base = newGame(data, 3, { dynastyId: 'tang' });
+    const s: GameState = {
+      ...base,
+      eraName: '大楽',
+      eraPrompt: { reason: 'kaigen', suggestion: '永楽' },
+    };
+    saveGame(s);
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+    const card = screen.getByRole('region', { name: '元号を定める' });
+    expect(card.textContent).toContain('大楽');
+    const input = within(card).getByRole('textbox') as HTMLInputElement;
+    expect(input.value).toBe('永楽');
+    fireEvent.change(input, { target: { value: '大楽' } });
+    fireEvent.click(within(card).getByRole('button', { name: 'この元号に改める' }));
+    expect(screen.getByRole('alert').textContent).toMatch(/今の元号/);
+    fireEvent.change(input, { target: { value: '永楽' } });
+    fireEvent.click(within(card).getByRole('button', { name: 'この元号に改める' }));
+    expect(loadGame()?.eraName).toBe('永楽');
+    expect(screen.getByText(/新たな元号を「永楽」と定めた/)).toBeTruthy();
   });
 });

@@ -129,6 +129,8 @@ export interface GameState {
   accession: Accession;
   regnalName: string;
   eraName?: string;
+  // プレイヤーに元号を決めてもらう待ち（即位時・改元時）。suggestion は入力欄の初期値
+  eraPrompt?: { reason: 'accession' | 'kaigen'; suggestion: string };
   year: number;
   reignYear: number;
   age: number;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { loadGameData } from './engine/data';
 import { advanceYear, fastForward, newGame } from './engine/game';
+import { confirmEra } from './engine/era';
 import { applyChoice } from './engine/events';
 import { posthumousTitle } from './engine/posthumous';
 import { restoreRng } from './engine/rng';
@@ -73,6 +74,10 @@ export default function App() {
         period={accessionPeriod(game, dynasty)}
         rulerTotal={RULER_TOTAL}
         onBegin={() => setScreen('reign')}
+        onConfirmEra={(name) => {
+          update(confirmEra(game, name));
+          setScreen('reign');
+        }}
       />
     );
   } else if (screen === 'result' && title) {
@@ -96,6 +101,7 @@ export default function App() {
         onChoose={(id) => ev && update(applyChoice(game, ev, id))}
         onNextYear={() => update(advanceYear(game, DATA))}
         onFastForward={() => update(fastForward(game, DATA, 10))}
+        onConfirmEra={(name) => update(confirmEra(game, name))}
       />
     );
   }

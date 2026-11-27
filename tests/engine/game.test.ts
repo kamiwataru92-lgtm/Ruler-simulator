@@ -75,7 +75,7 @@ describe('advanceYear', () => {
     }
     if (!cur.ending) expect(seen).toEqual([true, false]);
   });
-  it('kaigen flag renews era', () => {
+  it('kaigen flag asks for a new era (suggestion differs from the current one)', () => {
     let found = false;
     for (let seed = 1; seed < 50 && !found; seed++) {
       const s = newGame(data, seed, { dynastyId: 'tang' });
@@ -83,8 +83,9 @@ describe('advanceYear', () => {
       const n = advanceYear(s2, emptyData);
       if (n.ending) continue;
       found = true;
-      expect(n.eraName).toBeDefined();
-      expect(n.eraName).not.toBe(s.eraName);
+      expect(n.eraName).toBe(s.eraName);
+      expect(n.eraPrompt?.reason).toBe('kaigen');
+      expect(n.eraPrompt?.suggestion).not.toBe(s.eraName);
       expect(n.flags).not.toContain('kaigen');
     }
     expect(found).toBe(true);
@@ -209,12 +210,14 @@ describe('era names', () => {
     const s = newGame(data, 1, { dynastyId: 'japan' });
     const at600: GameState = { ...s, year: 600, flags: ['kaigen'] };
     delete at600.eraName;
+    delete at600.eraPrompt;
     const n600 = advanceYear(at600, emptyData);
     expect(n600.eraName).toBeUndefined();
+    expect(n600.eraPrompt).toBeUndefined();
     expect(n600.flags).not.toContain('kaigen');
     const at700: GameState = { ...at600, year: 700 };
     const n700 = advanceYear(at700, emptyData);
-    expect(n700.eraName).toBeDefined();
+    expect(n700.eraPrompt?.suggestion).toBeDefined();
   });
   it('china dynasties always have an era name', () => {
     for (const id of ['tang', 'song', 'ming', 'han']) {
