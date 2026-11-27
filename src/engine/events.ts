@@ -29,7 +29,7 @@ export function eligibleEvents(s: GameState, pool: GameEvent[], d: Dynasty, p: P
 
 export function selectEvents(s: GameState, pool: GameEvent[], d: Dynasty, p: Period, rng: Rng): GameEvent[] {
   const roll = rng.next();
-  const count = roll < 0.35 ? 0 : roll < 0.85 ? 1 : 2;
+  const count = roll < 0.15 ? 0 : roll < 0.7 ? 1 : 2;
   const weight = (e: GameEvent): number =>
     e.weight * (e.riskKey ? p.annual[e.riskKey] * riskMult(s, e.riskKey) * 10 : 1);
   const left = eligibleEvents(s, pool, d, p).filter((e) => weight(e) > 0);

@@ -132,6 +132,53 @@ describe('event content', () => {
     expect(events.filter((e) => e.category === 'succession' && e.choices.some((c) => c.effect.params?.heir)).length).toBeGreaterThanOrEqual(8);
   });
 
+  it('no choice dominates all others (every event is a trade-off)', () => {
+    const PARAMS = ['treasury', 'military', 'popularity', 'court', 'health', 'heir'] as const;
+    const DEEDS = ['martial', 'civil', 'reform', 'diplomacy', 'building'] as const;
+    const RISKS = ['assassination', 'deposition', 'war', 'rebellion', 'plague', 'famine'] as const;
+    // 後続で厄介事を招く旗（立てると代償、消すと利得）
+    const TROUBLE = ['eunuch_power', 'minister_power', 'consort_clan', 'warlords', 'reform_started'];
+    // 大きいほど君主に有利な値の並び（功績は死後名の評価に効く合計で比べる）。結末を伴う選択肢は比較しない
+    const vec = (c: GameEvent['choices'][number]): number[] | null => {
+      const fx = c.effect;
+      if (fx.ending) return null;
+      const risk = (k: string) => -(fx.risk ?? []).filter((r) => r.key === k).reduce((a, r) => a + Math.log(r.mult) * r.years, 0);
+      const trouble =
+        (fx.clearFlags ?? []).filter((f) => TROUBLE.includes(f)).length - (fx.setFlags ?? []).filter((f) => TROUBLE.includes(f)).length;
+      return [
+        ...PARAMS.map((k) => fx.params?.[k] ?? 0),
+        DEEDS.reduce((a, k) => a + (fx.deeds?.[k] ?? 0), 0),
+        -(fx.tyranny ?? 0),
+        -(fx.misrule ?? 0),
+        ...RISKS.map(risk),
+        trouble,
+      ];
+    };
+    const geq = (a: number[], b: number[]) => a.every((x, i) => x >= b[i] - 1e-9);
+    const bad: string[] = [];
+    for (const e of events) {
+      const vs = e.choices.map(vec);
+      vs.forEach((a, i) => {
+        if (!a) return;
+        const others = vs.filter((_, j) => j !== i);
+        if (others.every((b) => b !== null && geq(a, b))) bad.push(`${e.id}/${e.choices[i].id}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('random play is long and varied', () => {
+    const names = new Set<string>();
+    let total = 0;
+    for (let seed = 1; seed <= 100; seed++) {
+      const { s, choices } = play(seed, (ev, st) => ev.choices[restoreRng(st.rngState ^ seed).int(0, ev.choices.length - 1)].id);
+      names.add(callName(s));
+      total += choices;
+    }
+    expect(names.size).toBeGreaterThanOrEqual(30);
+    expect(total / 100).toBeGreaterThanOrEqual(15);
+  });
+
   it('simulated runs vary', () => {
     const names = new Set<string>();
     let total = 0;

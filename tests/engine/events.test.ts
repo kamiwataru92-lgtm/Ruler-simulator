@@ -62,6 +62,13 @@ describe('selectEvents', () => {
     }
     expect([...seen].sort()).toEqual([0, 1, 2]);
   });
+  it('count shares: about 15% none, 55% one, 30% two', () => {
+    const n = [0, 0, 0];
+    for (let seed = 1; seed <= 4000; seed++) n[selectEvents(makeState(), pool, d, p, createRng(seed)).length]++;
+    expect(n[0] / 4000).toBeCloseTo(0.15, 1);
+    expect(n[1] / 4000).toBeCloseTo(0.55, 1);
+    expect(n[2] / 4000).toBeCloseTo(0.3, 1);
+  });
   it('returns what exists when fewer eligible; empty when none', () => {
     for (let seed = 1; seed <= 200; seed++) {
       expect(selectEvents(makeState(), [pool[0]], d, p, createRng(seed)).length).toBeLessThanOrEqual(1);
