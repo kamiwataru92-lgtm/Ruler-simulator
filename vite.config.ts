@@ -6,7 +6,7 @@ export default defineConfig({
   base: '/king-simulator/',
   plugins: [react()],
   test: {
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/**/*.test.{ts,tsx}'],
     environment: 'node',
   },
 });
