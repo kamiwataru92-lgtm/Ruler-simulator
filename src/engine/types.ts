@@ -1,0 +1,157 @@
+export type Region = 'china' | 'korea' | 'japan' | 'west';
+export type ParamKey = 'treasury' | 'military' | 'popularity' | 'court' | 'health' | 'heir';
+export type Params = Record<ParamKey, number>; // 0-100
+export type DeedKey = 'martial' | 'civil' | 'reform' | 'diplomacy' | 'building';
+export interface Hidden {
+  deeds: Record<DeedKey, number>;
+  tyranny: number;
+  misrule: number;
+}
+export type RiskKey = 'assassination' | 'deposition' | 'war' | 'rebellion' | 'plague' | 'famine';
+export type AccessionRoute = 'founder' | 'hereditary' | 'brother' | 'installed' | 'usurped';
+export type EndingKind =
+  | 'natural'
+  | 'illness'
+  | 'battle'
+  | 'assassinated'
+  | 'deposed'
+  | 'fall'
+  | 'abdicated';
+export type NamingConvention =
+  | 'china_shigo'
+  | 'china_byogo'
+  | 'china_byogo_or_era'
+  | 'korea'
+  | 'japan'
+  | 'west';
+
+export interface Period {
+  id: string;
+  label: string;
+  from: number;
+  to: number;
+  rulerCount: number; // 抽選の重み
+  avgReign: number; // 年。統計表示に使う
+  annual: Record<RiskKey, number>; // 年あたりの基礎確率 0-1
+  startParams: Params;
+  accessionAge: { min: number; max: number; mean: number };
+  routes: Partial<Record<AccessionRoute, number>>; // 比率
+  stats: { survive5: number; survive10: number; assassinatedPct: number; deposedPct: number }; // 0-100
+  tags: string[]; // 例: 'chaos', 'late'
+  sources: string[];
+}
+export interface Dynasty {
+  id: string;
+  name: string;
+  region: Region;
+  surname?: string;
+  convention: NamingConvention;
+  shigoBaseLength?: number; // 長い諡号の基本の字数
+  namesFile: string; // data/names/ のファイル名
+  periods: Period[];
+}
+export interface Effect {
+  params?: Partial<Params>;
+  deeds?: Partial<Record<DeedKey, number>>;
+  tyranny?: number;
+  misrule?: number;
+  risk?: { key: RiskKey; mult: number; years: number }[];
+  setFlags?: string[];
+  clearFlags?: string[];
+  ending?: EndingKind;
+}
+export interface Choice {
+  id: string;
+  label: string;
+  result: string;
+  effect: Effect;
+}
+export type EventCategory =
+  | 'war'
+  | 'court'
+  | 'domestic'
+  | 'diplomacy'
+  | 'succession'
+  | 'disaster'
+  | 'culture'
+  | 'personal';
+export interface GameEvent {
+  id: string;
+  category: EventCategory;
+  weight: number;
+  text: string;
+  regions?: Region[];
+  dynasties?: string[];
+  periodTags?: string[];
+  when?: {
+    params?: Partial<Record<ParamKey, [number, number]>>;
+    minReignYear?: number;
+    maxAge?: number;
+    minAge?: number;
+    flags?: string[];
+    notFlags?: string[];
+  };
+  riskKey?: RiskKey; // 指定時は重みに基礎確率を掛ける
+  repeatable?: boolean;
+  choices: Choice[];
+}
+export interface Accession {
+  dynastyId: string;
+  periodId: string;
+  year: number;
+  age: number;
+  route: AccessionRoute;
+  ordinal: number; // 第何代か
+}
+export interface ActiveRisk {
+  key: RiskKey;
+  mult: number;
+  untilReignYear: number;
+}
+export interface LogEntry {
+  reignYear: number;
+  year: number;
+  text: string;
+  kind: 'event' | 'quiet' | 'stat' | 'ending' | 'accession';
+}
+export interface Ending {
+  kind: EndingKind;
+  year: number;
+  age: number;
+  text: string;
+}
+export interface GameState {
+  version: 1;
+  seed: number;
+  rngState: number;
+  accession: Accession;
+  regnalName: string;
+  eraName?: string;
+  year: number;
+  reignYear: number;
+  age: number;
+  params: Params;
+  hidden: Hidden;
+  flags: string[];
+  risks: ActiveRisk[];
+  usedEvents: string[];
+  pending: string[]; // 未回答のイベントID（先頭が表示中）
+  log: LogEntry[];
+  ending?: Ending;
+}
+export interface PosthumousTitle {
+  callName: string; // 例「唐の世宗」「シャルル9世 残虐王」
+  fullShigo?: string; // 長い諡号の全文
+  shigoLength?: number;
+  byogo?: string;
+  shigo?: string;
+  epithet?: string;
+  demoted: boolean;
+  verdict: 'great' | 'ordinary' | 'tragic' | 'tyrant' | 'demoted';
+}
+export interface Rng {
+  next(): number;
+  int(min: number, max: number): number;
+  pickWeighted<T>(items: T[], weight: (t: T) => number): T;
+  state(): number;
+}
