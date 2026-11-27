@@ -50,6 +50,16 @@ describe('UI flow', () => {
     expect(screen.getByText('国庫')).toBeTruthy();
   });
 
+  it('resume drops pending events missing from the data', () => {
+    const data = loadGameData();
+    const s = newGame(data, 42);
+    saveGame({ ...s, pending: ['no-such-event'] });
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+    fireEvent.click(screen.getByRole('button', { name: '次の年へ' }));
+    expect(loadGame()?.year).toBe(s.year + 1);
+  });
+
   it('no continue button without a save', () => {
     render(<App />);
     expect(screen.queryByRole('button', { name: '続きから' })).toBeNull();

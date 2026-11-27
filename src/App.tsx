@@ -27,7 +27,10 @@ export default function App() {
   const [game, setGame] = useState<GameState | null>(() => {
     const s = loadGame();
     // データから消えた王朝のセーブは続行できないので捨てる
-    return s && DATA.dynasties.some((d) => d.id === s.accession.dynastyId) ? s : null;
+    if (!s || !DATA.dynasties.some((d) => d.id === s.accession.dynastyId)) return null;
+    // データから消えた出来事が pending に残ると年が進まなくなるので外す
+    const pending = s.pending.filter((id) => DATA.events.some((e) => e.id === id));
+    return pending.length === s.pending.length ? s : { ...s, pending };
   });
   const [title, setTitle] = useState<PosthumousTitle | null>(null);
 

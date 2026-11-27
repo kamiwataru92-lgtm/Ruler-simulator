@@ -19,7 +19,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
   const share = shareText(s, title, dynasty.name, rulerTotal);
   const ending = s.ending;
   const tendency = dominantDeedLabel(s);
-  const timeline = s.log.filter((e) => e.kind === 'event' || e.kind === 'ending');
+  const timeline = s.log.filter((e) => e.kind === 'event');
 
   const copy = async () => {
     try {

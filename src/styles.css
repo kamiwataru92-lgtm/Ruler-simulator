@@ -26,7 +26,8 @@ body {
 }
 
 #root {
-  overflow-x: hidden;
+  /* clip はスクロールコンテナを作らないので sticky を妨げない */
+  overflow-x: clip;
 }
 
 .app {
