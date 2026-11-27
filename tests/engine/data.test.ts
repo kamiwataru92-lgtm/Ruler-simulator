@@ -136,3 +136,25 @@ describe('names pool keys', () => {
     expect(validateGameData(d).some((e) => e.includes('unknown key "bogus"'))).toBe(true);
   });
 });
+
+describe('event field validation', () => {
+  it('detects unknown riskKey', () => {
+    const d = clone();
+    (d.events[0] as { riskKey?: string }).riskKey = 'meteor';
+    expect(validateGameData(d).some((e) => e.includes('riskKey') && e.includes('meteor'))).toBe(true);
+  });
+
+  it('accepts known riskKey', () => {
+    const d = clone();
+    d.events[0].riskKey = 'plague';
+    expect(validateGameData(d).some((e) => e.includes('riskKey'))).toBe(false);
+  });
+
+  it('detects periodTags no period uses', () => {
+    const d = clone();
+    d.events[0].periodTags = ['chaos', 'cahos'];
+    const errs = validateGameData(d);
+    expect(errs.some((e) => e.includes('periodTag') && e.includes('cahos'))).toBe(true);
+    expect(errs.some((e) => e.includes('"chaos"'))).toBe(false);
+  });
+});

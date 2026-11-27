@@ -10,6 +10,8 @@ export function eligibleEvents(s: GameState, pool: GameEvent[], d: Dynasty, p: P
     if (e.periodTags && !e.periodTags.some((t) => p.tags.includes(t))) return false;
     if (!e.repeatable && s.usedEvents.includes(e.id)) return false;
     if (s.pending.includes(e.id)) return false;
+    // 年号のない君主（朝鮮・大化以前の日本など）には、年号を前提にした出来事を出さない
+    if (e.text.includes('{era}') && !s.eraName) return false;
     const w = e.when;
     if (!w) return true;
     if (w.params) {

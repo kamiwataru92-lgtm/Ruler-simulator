@@ -7,7 +7,7 @@ export default function ParamBar({ state: s }: { state: GameState }) {
       <div className="param-head">
         <span className="ruler">{s.regnalName}</span>
         <span className="when">
-          {s.eraName && `${s.eraName}　`}西暦{s.year}年・在位{s.reignYear}年・{s.age}歳
+          {s.eraName && `${s.eraName}　`}西暦{s.year}年・在位{s.reignYear}年目・{s.age}歳
         </span>
         {s.flags.includes('regent') && <span className="badge">摂政あり</span>}
       </div>

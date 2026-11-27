@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadGameData, type GameData } from '../../src/engine/data';
 import { advanceYear, newGame } from '../../src/engine/game';
+import { reignLength } from '../../src/engine/stats';
 
 // イベントなしで各期間に即位させ、在位年数と暗殺率が史実の統計と大きくずれないことを確かめる。
 // 期間をまたがないよう、その期間だけを持つ王朝として抽選する。
@@ -17,7 +18,7 @@ function simulate(data: GameData): { meanYears: number; assassinatedPct: number 
   for (let seed = 1; seed <= REIGNS; seed++) {
     let s = newGame(data, seed * 7919);
     for (let i = 0; i < 300 && !s.ending; i++) s = advanceYear(s, data);
-    years += s.reignYear - 1; // 即位の年を0年目として、経過した年数
+    years += reignLength(s); // 即位の年から経過した年数（結果画面・シェアと同じ値）
     if (s.ending?.kind === 'assassinated') assassinated++;
   }
   return { meanYears: years / REIGNS, assassinatedPct: (assassinated / REIGNS) * 100 };

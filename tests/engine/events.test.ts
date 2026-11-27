@@ -38,6 +38,11 @@ describe('eligibleEvents', () => {
     ];
     expect(ids(eligibleEvents(s, pool, d, p))).toEqual(['edge', 'needs', 'notOk', 'age3']);
   });
+  it('events whose text uses {era} need an era name', () => {
+    const pool = [makeEvent({ id: 'era', text: '{era}の年号' }), makeEvent({ id: 'plain' })];
+    expect(ids(eligibleEvents(makeState(), pool, d, p))).toEqual(['plain']);
+    expect(ids(eligibleEvents(makeState({ eraName: '開元' }), pool, d, p))).toEqual(['era', 'plain']);
+  });
   it('no repeat unless repeatable; not already pending', () => {
     const s = makeState({ usedEvents: ['a', 'b'], pending: ['c'] });
     const pool = [

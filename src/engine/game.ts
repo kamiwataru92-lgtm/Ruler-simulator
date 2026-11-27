@@ -5,11 +5,10 @@ import { rollFate } from './fate';
 import { generateEraName, generateRegnalName } from './names';
 import { createRng, restoreRng } from './rng';
 import { milestoneStat } from './stats';
-import type { Dynasty, EndingKind, GameState, Period } from './types';
-
+import type { Dynasty, EndingKind, GameState, NamingConvention, Period } from './types';
 
 const ENDING_TEXT: Record<EndingKind, string> = {
-  natural: '寿命を全うした。歴史書は「在位中、特筆すべきことなし」と、半ば褒め言葉のように記した。',
+  natural: '天寿を全うした。史官はその最期を一行で記し、残りの紙幅を次の君主への期待に充てた。',
   illness: '病に倒れた。名医は十人呼ばれ、十通りの診断を下し、全員が報酬を受け取った。',
   battle: '戦場に散った。総大将が前線にいる意味について、後世の軍学者は今も議論している。',
   assassinated: '暗殺された。警備の者たちは全員、その夜に限って別の持ち場にいたという。',
@@ -17,6 +16,15 @@ const ENDING_TEXT: Record<EndingKind, string> = {
   fall: '国が滅びた。最後の君主という肩書きは、誰も望まないのに必ず誰かに回ってくる。',
   abdicated: '位を譲り、退いた。「自らの意志で」と記録されたが、周囲の意志については書かれていない。',
 };
+
+// 年号を使うのは中国の王朝と、大化（645年）以降の日本だけ。朝鮮・西洋には年号を付けない
+const ERA_CONVENTIONS: NamingConvention[] = ['china_shigo', 'china_byogo', 'china_byogo_or_era'];
+const JAPAN_FIRST_ERA_YEAR = 645;
+
+function usesEra(d: Dynasty, year: number): boolean {
+  if (ERA_CONVENTIONS.includes(d.convention)) return true;
+  return d.convention === 'japan' && year >= JAPAN_FIRST_ERA_YEAR;
+}
 
 export function currentPeriod(s: GameState, data: GameData): Period {
   const d = findDynasty(s, data);
@@ -40,7 +48,7 @@ export function newGame(data: GameData, seed: number, opts?: { dynastyId?: strin
   const period = dynasty.periods.find((p) => p.id === acc.periodId)!;
   const pool = data.names[dynasty.namesFile];
   const regnalName = generateRegnalName(dynasty, pool, acc, rng);
-  const eraName = generateEraName(pool, rng);
+  const eraName = usesEra(dynasty, acc.year) ? generateEraName(pool, rng) : undefined;
   const s: GameState = {
     version: 1,
     seed,
@@ -87,8 +95,9 @@ export function advanceYear(s: GameState, data: GameData): GameState {
   const dynasty = findDynasty(n, data);
   if (n.flags.includes('kaigen')) {
     n.flags = n.flags.filter((f) => f !== 'kaigen');
-    if (n.eraName !== undefined) {
-      n.eraName = generateEraName(data.names[dynasty.namesFile], rng, [n.eraName]);
+    if (usesEra(dynasty, n.year)) {
+      const era = generateEraName(data.names[dynasty.namesFile], rng, n.eraName ? [n.eraName] : []);
+      if (era !== undefined) n.eraName = era;
     }
   }
 

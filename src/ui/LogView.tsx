@@ -10,7 +10,7 @@ export default function LogView({ state: s, dynasty }: { state: GameState; dynas
           <li key={i} className={`log-${e.kind}`}>
             {newYear && (
               <span className="log-year">
-                在位{e.reignYear}年（{e.year}年）
+                在位{e.reignYear}年目（{e.year}年）
               </span>
             )}
             <span className="log-text">{fillTemplate(e.text, s, dynasty)}</span>

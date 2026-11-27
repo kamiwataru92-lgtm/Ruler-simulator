@@ -167,18 +167,58 @@ describe('currentPeriod', () => {
 });
 
 describe('milestone logging', () => {
-  it('logs a stat entry at reign year 5', () => {
+  it('logs a stat entry after 5 elapsed years', () => {
     let s = newGame(emptyData, 11);
-    s = { ...s, reignYear: 4 };
+    s = { ...s, year: s.accession.year + 4, reignYear: 5 };
     for (let i = 0; i < 40 && !s.ending; i++) {
       const n = advanceYear(s, emptyData);
       if (n.ending) break;
-      if (n.reignYear === 5) {
+      if (n.year - n.accession.year === 5) {
         expect(n.log.some((l) => l.kind === 'stat')).toBe(true);
         expect(milestoneStat(n, currentPeriod(n, emptyData))).not.toBeNull();
         return;
       }
       s = n;
+    }
+  });
+});
+
+describe('era names', () => {
+  it('joseon games never have an era name', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      expect(newGame(data, seed, { dynastyId: 'joseon' }).eraName, `seed ${seed}`).toBeUndefined();
+    }
+  });
+  it('japan has an era name only from 645 (大化) on', () => {
+    let before = 0;
+    let after = 0;
+    for (let seed = 1; seed <= 300; seed++) {
+      const s = newGame(data, seed, { dynastyId: 'japan' });
+      if (s.year < 645) {
+        before++;
+        expect(s.eraName, `year ${s.year}`).toBeUndefined();
+      } else {
+        after++;
+        expect(s.eraName, `year ${s.year}`).toBeDefined();
+      }
+    }
+    expect(before).toBeGreaterThan(0);
+    expect(after).toBeGreaterThan(0);
+  });
+  it('japan 600 has none, japan 700 has one; kaigen before 645 creates none', () => {
+    const s = newGame(data, 1, { dynastyId: 'japan' });
+    const at600: GameState = { ...s, year: 600, flags: ['kaigen'] };
+    delete at600.eraName;
+    const n600 = advanceYear(at600, emptyData);
+    expect(n600.eraName).toBeUndefined();
+    expect(n600.flags).not.toContain('kaigen');
+    const at700: GameState = { ...at600, year: 700 };
+    const n700 = advanceYear(at700, emptyData);
+    expect(n700.eraName).toBeDefined();
+  });
+  it('china dynasties always have an era name', () => {
+    for (const id of ['tang', 'song', 'ming', 'han']) {
+      expect(newGame(data, 3, { dynastyId: id }).eraName, id).toBeDefined();
     }
   });
 });

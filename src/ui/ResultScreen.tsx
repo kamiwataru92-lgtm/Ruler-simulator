@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { reignLength } from '../engine/stats';
 import { fillTemplate } from '../engine/text';
 import type { Dynasty, GameState, Period, PosthumousTitle } from '../engine/types';
 import { shareText } from '../share';
@@ -19,7 +20,10 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
   const share = shareText(s, title, dynasty.name, rulerTotal);
   const ending = s.ending;
   const tendency = dominantDeedLabel(s);
-  const timeline = s.log.filter((e) => e.kind === 'event');
+  const events = s.log.filter((e) => e.kind === 'event');
+  // 選択で治世が終わったときは、その結果文が結末の文と同じなので年表からは外す
+  const last = events.at(-1);
+  const timeline = ending && last && last.text === ending.text ? events.slice(0, -1) : events;
 
   const copy = async () => {
     try {
@@ -45,7 +49,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
         <div>
           <dt>在位</dt>
           <dd>
-            {s.reignYear}年（{s.accession.year}〜{ending?.year ?? s.year}年）
+            {reignLength(s)}年（{s.accession.year}〜{ending?.year ?? s.year}年）
           </dd>
         </div>
         <div>
@@ -68,7 +72,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
       <section className="block" aria-label="統計との比較">
         <h2>統計との比較</h2>
         <ul className="stats">
-          <li>あなたの在位：{s.reignYear}年</li>
+          <li>あなたの在位：{reignLength(s)}年</li>
           <li>
             {period.label}の平均在位：{period.avgReign}年
           </li>

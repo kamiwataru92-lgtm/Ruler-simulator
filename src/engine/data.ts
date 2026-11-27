@@ -133,6 +133,7 @@ export function validateGameData(d: GameData): string[] {
     }
   }
 
+  const periodTags = new Set(d.dynasties.flatMap((dy) => dy.periods.flatMap((p) => p.tags)));
   const eventIds = new Set<string>();
   for (const ev of d.events) {
     const at = `event ${ev.id}`;
@@ -147,6 +148,12 @@ export function validateGameData(d: GameData): string[] {
     }
     for (const id of ev.dynasties ?? []) {
       if (!dynastyIds.has(id)) errs.push(`${at}: unknown dynasty "${id}"`);
+    }
+    if (ev.riskKey !== undefined && !RISK_KEYS.includes(ev.riskKey)) {
+      errs.push(`${at}: unknown riskKey "${String(ev.riskKey)}"`);
+    }
+    for (const tag of ev.periodTags ?? []) {
+      if (!periodTags.has(tag)) errs.push(`${at}: periodTag "${tag}" is not used by any period`);
     }
   }
   return errs;

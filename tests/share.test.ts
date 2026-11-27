@@ -8,8 +8,9 @@ const title: PosthumousTitle = { callName: '唐の世宗', demoted: false, verdi
 describe('shareText', () => {
   it('contains call name, reign years, rarity', () => {
     const s = makeState({
-      reignYear: 12,
-      ending: { kind: 'assassinated', year: 711, age: 41, text: 'x' },
+      year: 712,
+      reignYear: 13,
+      ending: { kind: 'assassinated', year: 712, age: 41, text: 'x' },
     });
     const t = shareText(s, title, '唐', 312);
     expect(t).toContain('唐の世宗');

@@ -26,7 +26,10 @@ function missingKeys(d: Dynasty, pool: NamePool): string[] {
     return miss;
   }
   if (!nonEmpty(pool.given)) miss.push('given');
-  if ((pool.eraChars ?? []).length < 2) miss.push('eraChars');
+  // 年号は中国の王朝と日本（大化以降）だけ。朝鮮の名前プールには年号の字を持たせない
+  if (d.convention === 'korea') {
+    if (pool.eraChars !== undefined) miss.push('eraChars (korea must not have)');
+  } else if ((pool.eraChars ?? []).length < 2) miss.push('eraChars');
   if (!nonEmpty(pool.places)) miss.push('places');
   if (d.convention !== 'korea') miss.push(...hasKeys(pool.shigo, SHIGO_REQUIRED).map((k) => `shigo.${k}`));
   if (d.convention === 'japan' && !nonEmpty(pool.japanTsuigo)) miss.push('japanTsuigo');

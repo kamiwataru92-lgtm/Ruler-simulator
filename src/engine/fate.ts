@@ -57,6 +57,7 @@ export function rollFate(s: GameState, p: Period, rng: Rng): EndingKind | null {
   if (rng.next() < f.fall) return 'fall';
   if (rng.next() < f.assassination) return 'assassinated';
   if (rng.next() < f.deposition) return 'deposed';
-  if (rng.next() < f.death) return s.params.health < 30 ? 'illness' : 'natural';
+  // 50歳未満の死や健康を損ねての死は「天寿」とは呼ばない
+  if (rng.next() < f.death) return s.params.health < 30 || s.age < 50 ? 'illness' : 'natural';
   return null;
 }

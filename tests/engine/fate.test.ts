@@ -95,6 +95,16 @@ describe('fate', () => {
     const run = (seed: number) => Array.from({ length: 30 }, () => 0).map(((r) => () => rollFate(s, p, r))(createRng(seed)));
     expect(run(7)).toEqual(run(7));
   });
+  it('a death under 50 is never natural', () => {
+    const p = makePeriod({ annual: { assassination: 0, deposition: 0, war: 0, rebellion: 0, plague: 0, famine: 0 } });
+    // 暗殺・廃位の下限0.001より大きく、死亡率より小さい値で、死だけを当てる
+    const hit = { next: () => 0.005, int: () => 0, pickWeighted: <T,>(i: T[]) => i[0], state: () => 0 };
+    for (let age = 0; age < 50; age++) {
+      expect(rollFate(makeState({ age, params: all(100) }), p, hit), `age ${age}`).toBe('illness');
+    }
+    expect(rollFate(makeState({ age: 50, params: all(100) }), p, hit)).toBe('natural');
+    expect(rollFate(makeState({ age: 70, params: { ...all(100), health: 20 } }), p, hit)).toBe('illness');
+  });
   it('rollFate order and death kind', () => {
     const p = makePeriod();
     const zero = { next: () => 0, int: () => 0, pickWeighted: <T,>(i: T[]) => i[0], state: () => 0 };
@@ -108,7 +118,7 @@ describe('fate', () => {
     const f = fateProbabilities(s, calm);
     const mid = { ...zero, next: () => (Math.max(f.assassination, f.deposition) + f.death) / 2 };
     expect(rollFate(s, calm, mid)).toBe('illness');
-    const s2 = makeState();
+    const s2 = makeState({ age: 60 });
     const f2 = fateProbabilities(s2, calm);
     const mid2 = { ...zero, next: () => (Math.max(f2.assassination, f2.deposition) + f2.death) / 2 };
     expect(rollFate(s2, calm, mid2)).toBe('natural');
