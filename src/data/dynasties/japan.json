@@ -1,0 +1,162 @@
+{
+  "id": "japan",
+  "name": "日本",
+  "region": "japan",
+  "convention": "japan",
+  "namesFile": "japan",
+  "periods": [
+    {
+      "id": "ancient",
+      "label": "古代",
+      "from": 539,
+      "to": 850,
+      "rulerCount": 24,
+      "avgReign": 13,
+      "annual": {
+        "assassination": 0.003,
+        "deposition": 0.003,
+        "war": 0.03,
+        "rebellion": 0.03,
+        "plague": 0.04,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 50,
+        "military": 50,
+        "popularity": 50,
+        "court": 40,
+        "health": 55,
+        "heir": 45
+      },
+      "accessionAge": {
+        "min": 14,
+        "max": 61,
+        "mean": 36
+      },
+      "routes": {
+        "founder": 0.04,
+        "hereditary": 0.38,
+        "brother": 0.17,
+        "installed": 0.37,
+        "usurped": 0.04
+      },
+      "stats": {
+        "survive5": 88,
+        "survive10": 58,
+        "assassinatedPct": 4,
+        "deposedPct": 4
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: 天皇の一覧",
+        "日本書紀・続日本紀・日本後紀・続日本後紀",
+        "人数：欽明〜仁明の26代のうち、重祚（皇極=斉明、孝謙=称徳）を1人と数えて24人",
+        "暗殺：崇峻（蘇我馬子による）。廃位：淳仁（淡路廃帝）。弘文は壬申の乱で自害（戦死扱い）",
+        "在位：天智・持統は称制期間を含めて概算",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "engi-tenryaku",
+      "label": "延喜・天暦の治",
+      "from": 897,
+      "to": 967,
+      "rulerCount": 3,
+      "avgReign": 23,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.002,
+        "war": 0.02,
+        "rebellion": 0.03,
+        "plague": 0.04,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 50,
+        "military": 40,
+        "popularity": 60,
+        "court": 55,
+        "health": 55,
+        "heir": 55
+      },
+      "accessionAge": {
+        "min": 7,
+        "max": 20,
+        "mean": 13
+      },
+      "routes": {
+        "hereditary": 0.67,
+        "brother": 0.33
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 100,
+        "assassinatedPct": 0,
+        "deposedPct": 0
+      },
+      "tags": [
+        "middle"
+      ],
+      "sources": [
+        "Wikipedia: 天皇の一覧",
+        "日本紀略・扶桑略記",
+        "人数：醍醐・朱雀・村上の3人（摂関を置かない親政期を中心に、間の朱雀を含む）",
+        "即位年齢：醍醐12歳、朱雀7歳、村上20歳",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "kenmu",
+      "label": "建武の新政",
+      "from": 1333,
+      "to": 1336,
+      "rulerCount": 1,
+      "avgReign": 3,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.25,
+        "war": 0.25,
+        "rebellion": 0.2,
+        "plague": 0.04,
+        "famine": 0.06
+      },
+      "startParams": {
+        "treasury": 35,
+        "military": 40,
+        "popularity": 40,
+        "court": 35,
+        "health": 55,
+        "heir": 45
+      },
+      "accessionAge": {
+        "min": 30,
+        "max": 50,
+        "mean": 45
+      },
+      "routes": {
+        "usurped": 0.6,
+        "hereditary": 0.4
+      },
+      "stats": {
+        "survive5": 0,
+        "survive10": 0,
+        "assassinatedPct": 0,
+        "deposedPct": 100
+      },
+      "tags": [
+        "chaos"
+      ],
+      "sources": [
+        "Wikipedia: 建武の新政",
+        "Wikipedia: 後醍醐天皇",
+        "太平記・梅松論",
+        "人数：後醍醐の1人。新政は約3年で足利尊氏の離反により崩壊し、1336年に神器を渡して事実上の廃位（その後吉野へ）",
+        "平均在位・生存率は新政の期間で数える（後醍醐の在位全体は1318〜1339）",
+        "年あたりの廃位確率は上限0.25で打ち切り",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}

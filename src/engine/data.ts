@@ -1,4 +1,4 @@
-import type { Dynasty, GameEvent, ParamKey, PosthumousTitle, DeedKey, RiskKey } from './types';
+import type { Dynasty, GameEvent, NamingConvention, ParamKey, PosthumousTitle, DeedKey, RiskKey } from './types';
 
 export interface NamePool {
   given: string[];
@@ -47,6 +47,8 @@ const SHIGO_KEYS = [...DEED_KEYS, 'ordinary', 'tragic', 'tyrant'];
 const EPITHET_KEYS = [...DEED_KEYS, 'great', 'ordinary', 'tragic', 'tyrant', 'demoted'];
 
 const PARAM_KEYS: ParamKey[] = ['treasury', 'military', 'popularity', 'court', 'health', 'heir'];
+const STAT_KEYS = ['survive5', 'survive10', 'assassinatedPct', 'deposedPct'] as const;
+const SURNAME_CONVENTIONS: NamingConvention[] = ['china_shigo', 'china_byogo', 'china_byogo_or_era', 'korea'];
 const RISK_KEYS: RiskKey[] = ['assassination', 'deposition', 'war', 'rebellion', 'plague', 'famine'];
 
 export function validateGameData(d: GameData): string[] {
@@ -60,9 +62,15 @@ export function validateGameData(d: GameData): string[] {
       errs.push(`dynasty ${dy.id}: names file "${dy.namesFile}" not found`);
     }
     if (dy.periods.length === 0) errs.push(`dynasty ${dy.id}: no periods`);
+    if (SURNAME_CONVENTIONS.includes(dy.convention) && !dy.surname) {
+      errs.push(`dynasty ${dy.id}: surname is required for ${dy.convention}`);
+    }
 
+    const periodIds = new Set<string>();
     for (const p of dy.periods) {
       const at = `dynasty ${dy.id} period ${p.id}`;
+      if (periodIds.has(p.id)) errs.push(`dynasty ${dy.id}: duplicate period id ${p.id}`);
+      periodIds.add(p.id);
       if (p.from > p.to) errs.push(`${at}: from > to`);
       if (!(p.rulerCount > 0)) errs.push(`${at}: rulerCount must be > 0`);
       if (p.sources.length === 0) errs.push(`${at}: sources is empty`);
@@ -78,6 +86,18 @@ export function validateGameData(d: GameData): string[] {
           errs.push(`${at}: annual.${k} out of range 0-1 (${String(v)})`);
         }
       }
+      for (const k of STAT_KEYS) {
+        const v = p.stats[k];
+        if (typeof v !== 'number' || v < 0 || v > 100) {
+          errs.push(`${at}: stats.${k} out of range 0-100 (${String(v)})`);
+        }
+      }
+      const { min, max, mean } = p.accessionAge;
+      if (!(min <= mean && mean <= max)) {
+        errs.push(`${at}: accessionAge must satisfy min <= mean <= max (${min}, ${mean}, ${max})`);
+      }
+      const routeSum = Object.values(p.routes).reduce((a, b) => a + (b ?? 0), 0);
+      if (Math.abs(routeSum - 1) > 0.01) errs.push(`${at}: routes must sum to 1 (${routeSum})`);
     }
 
     const sorted = [...dy.periods].sort((a, b) => a.from - b.from);
@@ -94,6 +114,11 @@ export function validateGameData(d: GameData): string[] {
       ['shigo', pool.shigo, SHIGO_KEYS],
       ['epithets', pool.epithets, EPITHET_KEYS],
     ];
+    const seenEra = new Set<string>();
+    for (const c of pool.eraChars ?? []) {
+      if (seenEra.has(c)) errs.push(`names ${file}: eraChars has duplicate "${c}"`);
+      seenEra.add(c);
+    }
     for (const [name, rec, allowed] of checks) {
       for (const k of Object.keys(rec ?? {})) {
         if (!allowed.includes(k)) errs.push(`names ${file}: ${name} has unknown key "${k}"`);

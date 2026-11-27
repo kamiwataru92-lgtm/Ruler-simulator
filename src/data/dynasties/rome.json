@@ -12,13 +12,49 @@
       "to": 234,
       "rulerCount": 26,
       "avgReign": 10,
-      "annual": { "assassination": 0.02, "deposition": 0.01, "war": 0.08, "rebellion": 0.03, "plague": 0.02, "famine": 0.03 },
-      "startParams": { "treasury": 60, "military": 65, "popularity": 55, "court": 50, "health": 65, "heir": 40 },
-      "accessionAge": { "min": 16, "max": 65, "mean": 40 },
-      "routes": { "founder": 0.04, "hereditary": 0.3, "installed": 0.4, "usurped": 0.26 },
-      "stats": { "survive5": 88, "survive10": 68, "assassinatedPct": 30, "deposedPct": 10 },
-      "tags": ["early"],
-      "sources": ["Wikipedia: ローマ皇帝の一覧", "概算（在位年数は暫定的な数え方による）"]
+      "annual": {
+        "assassination": 0.046,
+        "deposition": 0.008,
+        "war": 0.1,
+        "rebellion": 0.04,
+        "plague": 0.03,
+        "famine": 0.03
+      },
+      "startParams": {
+        "treasury": 60,
+        "military": 65,
+        "popularity": 55,
+        "court": 45,
+        "health": 60,
+        "heir": 40
+      },
+      "accessionAge": {
+        "min": 13,
+        "max": 71,
+        "mean": 41
+      },
+      "routes": {
+        "founder": 0.04,
+        "hereditary": 0.5,
+        "installed": 0.23,
+        "usurped": 0.23
+      },
+      "stats": {
+        "survive5": 58,
+        "survive10": 50,
+        "assassinatedPct": 46,
+        "deposedPct": 8
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: ローマ皇帝の一覧",
+        "スエトニウス『皇帝伝』・タキトゥス『年代記』・カッシウス・ディオ『ローマ史』",
+        "人数：アウグストゥス〜セウェルス・アレクサンデルの26人（ルキウス・ウェルス、ゲタを含み、ディアドゥメニアヌスは除く）",
+        "暗殺12人（カリグラ・クラウディウス・ガルバ・ウィテッリウス・ドミティアヌス・コンモドゥス・ペルティナクス・ディディウス・ユリアヌス・カラカラ・ゲタ・エラガバルス・セウェルス・アレクサンデル）。廃位：ネロ（元老院による国家の敵宣告）・マクリヌス",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
     },
     {
       "id": "crisis",
@@ -27,13 +63,50 @@
       "to": 284,
       "rulerCount": 26,
       "avgReign": 2,
-      "annual": { "assassination": 0.25, "deposition": 0.05, "war": 0.2, "rebellion": 0.15, "plague": 0.06, "famine": 0.06 },
-      "startParams": { "treasury": 25, "military": 55, "popularity": 30, "court": 25, "health": 60, "heir": 25 },
-      "accessionAge": { "min": 30, "max": 60, "mean": 45 },
-      "routes": { "usurped": 0.7, "installed": 0.2, "hereditary": 0.1 },
-      "stats": { "survive5": 25, "survive10": 5, "assassinatedPct": 65, "deposedPct": 5 },
-      "tags": ["chaos"],
-      "sources": ["Wikipedia: ローマ皇帝の一覧", "Wikipedia: 3世紀の危機", "概算（短期・併立する皇帝の扱いにより数は前後する）"]
+      "annual": {
+        "assassination": 0.25,
+        "deposition": 0.02,
+        "war": 0.25,
+        "rebellion": 0.2,
+        "plague": 0.08,
+        "famine": 0.06
+      },
+      "startParams": {
+        "treasury": 20,
+        "military": 50,
+        "popularity": 25,
+        "court": 20,
+        "health": 55,
+        "heir": 25
+      },
+      "accessionAge": {
+        "min": 10,
+        "max": 79,
+        "mean": 43
+      },
+      "routes": {
+        "usurped": 0.4,
+        "installed": 0.33,
+        "hereditary": 0.27
+      },
+      "stats": {
+        "survive5": 19,
+        "survive10": 4,
+        "assassinatedPct": 58,
+        "deposedPct": 4
+      },
+      "tags": [
+        "chaos"
+      ],
+      "sources": [
+        "Wikipedia: ローマ皇帝の一覧",
+        "Wikipedia: 3世紀の危機",
+        "『ローマ皇帝群像（ヒストリア・アウグスタ）』・ゾシモス",
+        "人数：マクシミヌス・トラクス〜カリヌスの26人（元老院が認めた共同皇帝を含み、ガリア帝国・パルミラは除く）",
+        "暗殺15人（兵士・近衛隊による殺害が大半）。ほかにデキウスの戦死、ウァレリアヌスのペルシア捕囚など",
+        "年あたりの暗殺確率は上限0.25で打ち切り",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
     }
   ]
 }

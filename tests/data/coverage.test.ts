@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest';
+import { loadGameData, validateGameData } from '../../src/engine/data';
+import type { NamePool } from '../../src/engine/data';
+import { drawAccession } from '../../src/engine/draw';
+import { createRng } from '../../src/engine/rng';
+import type { Dynasty } from '../../src/engine/types';
+
+const data = loadGameData();
+const byId = (id: string): Dynasty => data.dynasties.find((d) => d.id === id)!;
+
+const BYOGO_REQUIRED = ['founder', 'great', 'ordinary', 'tragic', 'fall'];
+const SHIGO_REQUIRED = ['martial', 'civil', 'reform', 'diplomacy', 'building', 'ordinary', 'tragic', 'tyrant'];
+const EPITHET_REQUIRED = [...SHIGO_REQUIRED.slice(0, 5), 'great', 'ordinary', 'tragic', 'tyrant', 'demoted'];
+
+const nonEmpty = (xs: string[] | undefined): boolean => (xs ?? []).length > 0;
+const hasKeys = (rec: Record<string, string[]> | undefined, keys: string[]): string[] =>
+  keys.filter((k) => !nonEmpty(rec?.[k]));
+
+function missingKeys(d: Dynasty, pool: NamePool): string[] {
+  const miss: string[] = [];
+  if (d.convention === 'west') {
+    if (!nonEmpty(pool.westNames)) miss.push('westNames');
+    miss.push(...hasKeys(pool.epithets, EPITHET_REQUIRED).map((k) => `epithets.${k}`));
+    return miss;
+  }
+  if (!nonEmpty(pool.given)) miss.push('given');
+  if ((pool.eraChars ?? []).length < 2) miss.push('eraChars');
+  if (!nonEmpty(pool.places)) miss.push('places');
+  if (d.convention !== 'korea') miss.push(...hasKeys(pool.shigo, SHIGO_REQUIRED).map((k) => `shigo.${k}`));
+  if (d.convention === 'japan' && !nonEmpty(pool.japanTsuigo)) miss.push('japanTsuigo');
+  if (['china_byogo', 'china_byogo_or_era', 'korea'].includes(d.convention)) {
+    miss.push(...hasKeys(pool.byogo, BYOGO_REQUIRED).map((k) => `byogo.${k}`));
+  }
+  if (['china_byogo', 'china_byogo_or_era'].includes(d.convention) && !nonEmpty(pool.beautyChars)) {
+    miss.push('beautyChars');
+  }
+  return miss;
+}
+
+describe('dynasty coverage', () => {
+  it('real data passes validation', () => {
+    expect(validateGameData(data)).toEqual([]);
+  });
+
+  it('ten dynasties across four regions', () => {
+    expect(data.dynasties.map((d) => d.id).sort()).toEqual(
+      ['england', 'france', 'han', 'japan', 'joseon', 'ming', 'rome', 'sixteen-kingdoms', 'song', 'tang'],
+    );
+    expect(new Set(data.dynasties.map((d) => d.region))).toEqual(new Set(['china', 'korea', 'japan', 'west']));
+  });
+
+  it('japan periods limited', () => {
+    expect(byId('japan').periods.map((p) => p.label)).toEqual(['古代', '延喜・天暦の治', '建武の新政']);
+  });
+
+  it('every period has sources', () => {
+    for (const d of data.dynasties) {
+      for (const p of d.periods) {
+        expect(p.sources.length, `${d.id}/${p.id}`).toBeGreaterThan(0);
+        for (const s of p.sources) expect(s.trim().length, `${d.id}/${p.id}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('every dynasty has names file with required keys', () => {
+    for (const d of data.dynasties) {
+      const pool = data.names[d.namesFile];
+      expect(pool, d.id).toBeDefined();
+      expect(missingKeys(d, pool), d.id).toEqual([]);
+    }
+  });
+
+  it('naming conventions and shigo lengths follow the brief', () => {
+    const conv = Object.fromEntries(data.dynasties.map((d) => [d.id, [d.convention, d.shigoBaseLength]]));
+    expect(conv.han[0]).toBe('china_shigo');
+    expect(conv['sixteen-kingdoms'][0]).toBe('china_shigo');
+    expect(conv.tang).toEqual(['china_byogo', 7]);
+    expect(conv.song).toEqual(['china_byogo', 12]);
+    expect(conv.ming).toEqual(['china_byogo_or_era', 16]);
+    expect(conv.joseon[0]).toBe('korea');
+    expect(conv.japan[0]).toBe('japan');
+    expect(byId('sixteen-kingdoms').periods.every((p) => p.tags.includes('chaos'))).toBe(true);
+    expect(byId('rome').periods.find((p) => p.id === 'crisis')!.tags).toContain('chaos');
+  });
+
+  it('name pools avoid titles that do not fit', () => {
+    const korea = JSON.stringify(data.names.korea);
+    expect(korea).not.toContain('末帝');
+    const chinaByogo = Object.values(data.names.china.byogo ?? {}).flat();
+    expect(chinaByogo).not.toContain('少宗');
+    expect(chinaByogo).not.toContain('殤宗');
+    expect(new Set(data.names.china.beautyChars).size).toBeGreaterThanOrEqual(60);
+  });
+
+  it('draw shares follow ruler counts (10,000 draws)', () => {
+    const N = 10000;
+    const total = data.dynasties.reduce((s, d) => s + d.periods.reduce((t, p) => t + p.rulerCount, 0), 0);
+    const seen = new Map<string, number>();
+    const rng = createRng(20261128);
+    for (let i = 0; i < N; i++) {
+      const id = drawAccession(data.dynasties, rng).dynastyId;
+      seen.set(id, (seen.get(id) ?? 0) + 1);
+    }
+    for (const d of data.dynasties) {
+      const expected = d.periods.reduce((t, p) => t + p.rulerCount, 0) / total;
+      expect(Math.abs((seen.get(d.id) ?? 0) / N - expected), d.id).toBeLessThanOrEqual(0.02);
+    }
+  });
+});

@@ -53,7 +53,63 @@ describe('game data', () => {
   });
 });
 
+describe('period and dynasty hardening', () => {
+  it('detects route weights that do not sum to 1', () => {
+    const d = clone();
+    d.dynasties[0].periods[0].routes = { hereditary: 0.5, installed: 0.3 };
+    expect(validateGameData(d).some((e) => e.includes('routes'))).toBe(true);
+  });
+
+  it('accepts route weights within rounding', () => {
+    const d = clone();
+    d.dynasties[0].periods[0].routes = { hereditary: 0.335, installed: 0.335, usurped: 0.335 };
+    expect(validateGameData(d).some((e) => e.includes('routes'))).toBe(false);
+  });
+
+  it('detects accessionAge with mean outside min..max', () => {
+    const d = clone();
+    d.dynasties[0].periods[0].accessionAge = { min: 20, max: 40, mean: 50 };
+    expect(validateGameData(d).some((e) => e.includes('accessionAge'))).toBe(true);
+  });
+
+  it('detects duplicate period ids in a dynasty', () => {
+    const d = clone();
+    const dy = d.dynasties.find((x) => x.periods.length >= 2)!;
+    dy.periods[1].id = dy.periods[0].id;
+    expect(validateGameData(d).some((e) => e.includes('duplicate period id'))).toBe(true);
+  });
+
+  it('detects stats outside 0-100', () => {
+    const d = clone();
+    d.dynasties[0].periods[0].stats.survive5 = 120;
+    expect(validateGameData(d).some((e) => e.includes('stats.survive5'))).toBe(true);
+  });
+
+  it('detects east-asian dynasty without surname', () => {
+    const d = clone();
+    const dy = d.dynasties.find((x) => x.convention.startsWith('china'))!;
+    delete dy.surname;
+    const ko = d.dynasties.find((x) => x.convention === 'korea')!;
+    ko.surname = '';
+    const errs = validateGameData(d);
+    expect(errs.some((e) => e.includes(`dynasty ${dy.id}: surname`))).toBe(true);
+    expect(errs.some((e) => e.includes(`dynasty ${ko.id}: surname`))).toBe(true);
+  });
+
+  it('allows japan and west dynasties without surname', () => {
+    const d = clone();
+    for (const dy of d.dynasties) if (dy.convention === 'japan' || dy.convention === 'west') delete dy.surname;
+    expect(validateGameData(d).some((e) => e.includes('surname'))).toBe(false);
+  });
+});
+
 describe('names pool keys', () => {
+  it('detects duplicate eraChars', () => {
+    const d = loadGameData();
+    d.names.china = { ...d.names.china, eraChars: ['元', '和', '元'] };
+    expect(validateGameData(d).some((e) => e.includes('eraChars') && e.includes('元'))).toBe(true);
+  });
+
   it('rejects unknown byogo key', () => {
     const d = loadGameData();
     d.names.china = { ...d.names.china, byogo: { bogus: ['x'] } };

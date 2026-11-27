@@ -1,0 +1,161 @@
+{
+  "id": "england",
+  "name": "イングランド王国",
+  "region": "west",
+  "convention": "west",
+  "namesFile": "west",
+  "periods": [
+    {
+      "id": "norman-plantagenet",
+      "label": "ノルマン朝・プランタジネット朝",
+      "from": 1066,
+      "to": 1398,
+      "rulerCount": 12,
+      "avgReign": 28,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.006,
+        "war": 0.1,
+        "rebellion": 0.05,
+        "plague": 0.03,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 50,
+        "military": 60,
+        "popularity": 45,
+        "court": 45,
+        "health": 60,
+        "heir": 50
+      },
+      "accessionAge": {
+        "min": 9,
+        "max": 39,
+        "mean": 26
+      },
+      "routes": {
+        "founder": 0.08,
+        "hereditary": 0.59,
+        "brother": 0.17,
+        "usurped": 0.08,
+        "installed": 0.08
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 100,
+        "assassinatedPct": 0,
+        "deposedPct": 17
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: イングランド君主一覧",
+        "人数：ウィリアム1世〜リチャード2世の12人（女帝モードは除く）",
+        "廃位：エドワード2世（1327年）・リチャード2世（1399年）。いずれも廃位後に獄死。ウィリアム2世の狩猟中の死は事故として数えない",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "roses",
+      "label": "ランカスター朝・ヨーク朝（薔薇戦争）",
+      "from": 1399,
+      "to": 1485,
+      "rulerCount": 6,
+      "avgReign": 14,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.024,
+        "war": 0.15,
+        "rebellion": 0.1,
+        "plague": 0.04,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 35,
+        "military": 50,
+        "popularity": 35,
+        "court": 30,
+        "health": 55,
+        "heir": 40
+      },
+      "accessionAge": {
+        "min": 0,
+        "max": 32,
+        "mean": 20
+      },
+      "routes": {
+        "usurped": 0.5,
+        "hereditary": 0.5
+      },
+      "stats": {
+        "survive5": 67,
+        "survive10": 50,
+        "assassinatedPct": 0,
+        "deposedPct": 33
+      },
+      "tags": [
+        "chaos"
+      ],
+      "sources": [
+        "Wikipedia: イングランド君主一覧",
+        "Wikipedia: 薔薇戦争",
+        "人数：ヘンリー4世・ヘンリー5世・ヘンリー6世・エドワード4世・エドワード5世・リチャード3世の6人（復位は1人と数える）",
+        "廃位：ヘンリー6世・エドワード5世（いずれも廃位後に殺害されたとされる）。リチャード3世はボズワースで戦死",
+        "即位年齢：ヘンリー6世は生後9か月",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "tudor-stuart",
+      "label": "テューダー朝・ステュアート朝",
+      "from": 1486,
+      "to": 1714,
+      "rulerCount": 13,
+      "avgReign": 17,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.014,
+        "war": 0.1,
+        "rebellion": 0.05,
+        "plague": 0.04,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 50,
+        "military": 50,
+        "popularity": 50,
+        "court": 50,
+        "health": 60,
+        "heir": 40
+      },
+      "accessionAge": {
+        "min": 9,
+        "max": 51,
+        "mean": 29
+      },
+      "routes": {
+        "usurped": 0.08,
+        "hereditary": 0.31,
+        "brother": 0.31,
+        "installed": 0.3
+      },
+      "stats": {
+        "survive5": 85,
+        "survive10": 62,
+        "assassinatedPct": 0,
+        "deposedPct": 23
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia: イングランド君主一覧",
+        "人数：ヘンリー7世〜アンの13人（ジェーン・グレイ、ウィリアム3世とメアリー2世を個別に含む。共和政期は除く）",
+        "廃位：ジェーン・グレイ・チャールズ1世（処刑）・ジェームズ2世（名誉革命）",
+        "平均在位：1485〜1714年から共和政期11年を除いて概算",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}
