@@ -147,6 +147,19 @@ describe('currentPeriod', () => {
     });
     expect(currentPeriod(s, data).id).toBe(last.id);
   });
+  it('uses the latest period that has started for a year in a gap', () => {
+    const jp = data.dynasties.find((d) => d.id === 'japan')!;
+    const [ancient, engi, kenmu] = jp.periods;
+    const at = (year: number) =>
+      currentPeriod(
+        makeState({ year, accession: { dynastyId: 'japan', periodId: ancient.id, year: ancient.from, age: 20, route: 'hereditary', ordinal: 30 } }),
+        data,
+      ).id;
+    expect(at(engi.from - 10)).toBe(ancient.id);
+    expect(at(engi.to + 10)).toBe(engi.id);
+    expect(at(kenmu.from)).toBe(kenmu.id);
+    expect(at(ancient.from - 5)).toBe(ancient.id);
+  });
   it('throws on unknown dynasty', () => {
     const s = makeState({ accession: { dynastyId: 'zzz', periodId: 'x', year: 1, age: 1, route: 'hereditary', ordinal: 1 } });
     expect(() => currentPeriod(s, data)).toThrow();

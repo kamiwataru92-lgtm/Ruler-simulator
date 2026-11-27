@@ -1,0 +1,62 @@
+{
+  "id": "later-yan",
+  "name": "後燕",
+  "region": "china",
+  "surname": "慕容",
+  "convention": "china_shigo",
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "all",
+      "label": "後燕",
+      "from": 384,
+      "to": 407,
+      "rulerCount": 4,
+      "avgReign": 6,
+      "annual": {
+        "assassination": 0.125,
+        "deposition": 0.002,
+        "war": 0.25,
+        "rebellion": 0.12,
+        "plague": 0.04,
+        "famine": 0.07
+      },
+      "startParams": {
+        "treasury": 35,
+        "military": 55,
+        "popularity": 35,
+        "court": 25,
+        "health": 55,
+        "heir": 35
+      },
+      "accessionAge": {
+        "min": 16,
+        "max": 58,
+        "mean": 35
+      },
+      "routes": {
+        "founder": 0.25,
+        "hereditary": 0.5,
+        "installed": 0.25
+      },
+      "stats": {
+        "survive5": 50,
+        "survive10": 25,
+        "assassinatedPct": 75,
+        "deposedPct": 0
+      },
+      "tags": [
+        "chaos"
+      ],
+      "sources": [
+        "Wikipedia: 五胡十六国時代",
+        "晋書（載記）・十六国春秋・資治通鑑",
+        "五胡十六国のうち、3人以上の君主が立ち華北・河西・四川の主要勢力となった8国（前趙・成漢・後趙・前涼・前燕・前秦・後燕・後秦）を個別の王朝として収録。西秦・後涼・南涼・南燕・西涼・北涼・夏・北燕は省略",
+        "人数：慕容垂・慕容宝・慕容盛・慕容熙の4人（蘭汗ら僭称者は除く）",
+        "暗殺：慕容宝（蘭汗）・慕容盛（政変）・慕容熙（馮跋の政変）",
+        "即位年齢・生存率は概算",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}

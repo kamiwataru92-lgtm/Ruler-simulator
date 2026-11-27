@@ -21,9 +21,10 @@ const ENDING_TEXT: Record<EndingKind, string> = {
 export function currentPeriod(s: GameState, data: GameData): Period {
   const d = findDynasty(s, data);
   const ps = d.periods;
-  const hit = ps.find((p) => s.year >= p.from && s.year <= p.to);
-  if (hit) return hit;
-  return s.year > ps[ps.length - 1].to ? ps[ps.length - 1] : ps[0];
+  // 始まっている期間のうち最も新しいもの（空白の年は直前の期間を引き継ぐ）
+  let cur = ps[0];
+  for (const p of ps) if (p.from <= s.year && p.from >= cur.from) cur = p;
+  return cur;
 }
 
 function findDynasty(s: GameState, data: GameData): Dynasty {

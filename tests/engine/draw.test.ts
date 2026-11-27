@@ -65,6 +65,36 @@ describe('drawAccession', () => {
     }
   });
 
+  it('ordinalOffset shifts ordinals and suppresses founder', () => {
+    const base = dynasty('a', [period('p1', 100, 199, 10)]);
+    const d: Dynasty = { ...base, ordinalOffset: 28 };
+    const rng = createRng(5);
+    const seen = new Set<number>();
+    for (let i = 0; i < 2000; i++) {
+      const a = drawAccession([d], rng);
+      expect(a.ordinal).toBeGreaterThanOrEqual(29);
+      expect(a.ordinal).toBeLessThanOrEqual(38);
+      expect(a.route).not.toBe('founder');
+      seen.add(a.ordinal);
+    }
+    expect(seen.has(29)).toBe(true);
+  });
+
+  it('first ruler without offset is the founder', () => {
+    const d = dynasty('a', [period('p1', 100, 199, 10)]);
+    const rng = createRng(6);
+    for (let i = 0; i < 500; i++) {
+      const a = drawAccession([d], rng);
+      expect(a.route === 'founder').toBe(a.ordinal === 1);
+    }
+  });
+
+  it('japan starts at 欽明 = 29th', () => {
+    const { dynasties } = loadGameData();
+    const jp = dynasties.find((x) => x.id === 'japan')!;
+    expect(jp.ordinalOffset).toBe(28);
+  });
+
   it('throws on unknown dynastyId', () => {
     const d = dynasty('a', [period('p1', 100, 199, 10)]);
     expect(() => drawAccession([d], createRng(1), { dynastyId: 'zzz' })).toThrow(Error);

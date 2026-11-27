@@ -1,0 +1,64 @@
+{
+  "id": "former-qin",
+  "name": "前秦",
+  "region": "china",
+  "surname": "苻",
+  "convention": "china_shigo",
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "all",
+      "label": "前秦",
+      "from": 351,
+      "to": 394,
+      "rulerCount": 6,
+      "avgReign": 7,
+      "annual": {
+        "assassination": 0.047,
+        "deposition": 0.051,
+        "war": 0.25,
+        "rebellion": 0.12,
+        "plague": 0.04,
+        "famine": 0.07
+      },
+      "startParams": {
+        "treasury": 40,
+        "military": 60,
+        "popularity": 40,
+        "court": 30,
+        "health": 55,
+        "heir": 35
+      },
+      "accessionAge": {
+        "min": 19,
+        "max": 45,
+        "mean": 30
+      },
+      "routes": {
+        "founder": 0.17,
+        "hereditary": 0.33,
+        "usurped": 0.17,
+        "installed": 0.33
+      },
+      "stats": {
+        "survive5": 33,
+        "survive10": 17,
+        "assassinatedPct": 33,
+        "deposedPct": 0
+      },
+      "tags": [
+        "chaos"
+      ],
+      "sources": [
+        "Wikipedia: 五胡十六国時代",
+        "晋書（載記）・十六国春秋・資治通鑑",
+        "五胡十六国のうち、3人以上の君主が立ち華北・河西・四川の主要勢力となった8国（前趙・成漢・後趙・前涼・前燕・前秦・後燕・後秦）を個別の王朝として収録。西秦・後涼・南涼・南燕・西涼・北涼・夏・北燕は省略",
+        "人数：苻健・苻生・苻堅・苻丕・苻登・苻崇の6人",
+        "暗殺：苻生（苻堅の政変）・苻堅（姚萇による縊殺）。苻丕・苻登・苻崇は戦死",
+        "即位年齢・生存率は概算",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "乱世補正：エンジンに戦死・亡国（国力に依らない）の結末がないため、年あたりの廃位確率に他勢力による排除（戦死・捕囚・降伏）を含め、平均在位と合うように 1/平均在位 − 暗殺率 − 年齢による死亡率 まで引き上げている"
+      ]
+    }
+  ]
+}

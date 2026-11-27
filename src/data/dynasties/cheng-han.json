@@ -1,0 +1,63 @@
+{
+  "id": "cheng-han",
+  "name": "成漢",
+  "region": "china",
+  "surname": "李",
+  "convention": "china_shigo",
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "all",
+      "label": "成漢",
+      "from": 304,
+      "to": 347,
+      "rulerCount": 5,
+      "avgReign": 9,
+      "annual": {
+        "assassination": 0.022,
+        "deposition": 0.044,
+        "war": 0.25,
+        "rebellion": 0.12,
+        "plague": 0.04,
+        "famine": 0.07
+      },
+      "startParams": {
+        "treasury": 40,
+        "military": 40,
+        "popularity": 45,
+        "court": 35,
+        "health": 55,
+        "heir": 35
+      },
+      "accessionAge": {
+        "min": 20,
+        "max": 46,
+        "mean": 32
+      },
+      "routes": {
+        "founder": 0.2,
+        "hereditary": 0.4,
+        "usurped": 0.4
+      },
+      "stats": {
+        "survive5": 40,
+        "survive10": 20,
+        "assassinatedPct": 20,
+        "deposedPct": 20
+      },
+      "tags": [
+        "chaos"
+      ],
+      "sources": [
+        "Wikipedia: 五胡十六国時代",
+        "晋書（載記）・十六国春秋・資治通鑑",
+        "五胡十六国のうち、3人以上の君主が立ち華北・河西・四川の主要勢力となった8国（前趙・成漢・後趙・前涼・前燕・前秦・後燕・後秦）を個別の王朝として収録。西秦・後涼・南涼・南燕・西涼・北涼・夏・北燕は省略",
+        "人数：李雄・李班・李期・李寿・李勢の5人",
+        "暗殺：李班（李期による）。廃位：李期（李寿による）。李勢は東晋に降伏（亡国）",
+        "即位年齢・生存率は概算",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "乱世補正：エンジンに戦死・亡国（国力に依らない）の結末がないため、年あたりの廃位確率に他勢力による排除（戦死・捕囚・降伏）を含め、平均在位と合うように 1/平均在位 − 暗殺率 − 年齢による死亡率 まで引き上げている"
+      ]
+    }
+  ]
+}

@@ -43,9 +43,10 @@ describe('game data', () => {
 
   it('detects bad probability, weight, duplicate ids and reversed range', () => {
     const d = clone();
-    d.dynasties[0].periods[0].annual.war = 1.5;
-    d.dynasties[0].periods[0].rulerCount = 0;
-    d.dynasties[0].periods[1].from = d.dynasties[0].periods[1].to + 1;
+    const multi = d.dynasties.find((x) => x.periods.length >= 2)!;
+    multi.periods[0].annual.war = 1.5;
+    multi.periods[0].rulerCount = 0;
+    multi.periods[1].from = multi.periods[1].to + 1;
     d.events[0].weight = 0;
     d.events[1].id = d.events[0].id;
     d.events[2].choices[1].id = d.events[2].choices[0].id;

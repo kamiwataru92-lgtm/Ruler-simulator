@@ -9,7 +9,7 @@
     {
       "id": "former",
       "label": "前漢",
-      "from": -206,
+      "from": -202,
       "to": 8,
       "rulerCount": 14,
       "avgReign": 15,
@@ -50,6 +50,7 @@
       ],
       "sources": [
         "Wikipedia: 前漢（皇帝一覧）",
+        "Wikipedia (en): List of emperors of the Han dynasty（2026-11-28確認：前漢15人のうち孺子嬰は皇帝でない注記付き）",
         "史記・漢書（本紀）",
         "人数：高祖〜平帝の14人（前少帝・後少帝・劉賀を含み、即位していない孺子嬰は除く）",
         "廃位：前少帝・後少帝・劉賀。平帝の毒殺説は数えない",
@@ -100,6 +101,7 @@
       ],
       "sources": [
         "Wikipedia: 後漢（皇帝一覧）",
+        "Wikipedia (en): List of emperors of the Han dynasty（2026-11-28確認：後漢14人）",
         "後漢書（本紀）",
         "人数：光武帝〜献帝の14人（北郷侯劉懿を含む）",
         "暗殺：質帝（梁冀による毒殺）。廃位：少帝弁・献帝（禅譲）",

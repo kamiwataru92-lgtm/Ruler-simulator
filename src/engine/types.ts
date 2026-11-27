@@ -47,6 +47,7 @@ export interface Dynasty {
   surname?: string;
   convention: NamingConvention;
   shigoBaseLength?: number; // 長い諡号の基本の字数
+  ordinalOffset?: number; // 第何代の数え始め（例：日本は欽明を第29代にするため28）
   namesFile: string; // data/names/ のファイル名
   periods: Period[];
 }

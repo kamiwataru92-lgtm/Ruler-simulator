@@ -17,11 +17,29 @@ describe('fate', () => {
     expect(z.assassination).toBeGreaterThan(0);
     expect(z.deposition).toBeGreaterThan(0);
   });
-  it('low court raises assassination 4x', () => {
+  it('court 50 below the period start raises assassination 4x', () => {
+    const p = makePeriod({ startParams: { ...all(50), court: 80 } });
+    const lo = fateProbabilities(makeState({ params: { ...all(50), court: 30 } }), p).assassination;
+    const start = fateProbabilities(makeState({ params: { ...all(50), court: 80 } }), p).assassination;
+    expect(lo / start).toBeCloseTo(4, 5);
+  });
+  it('at the period start state the annual rates apply unchanged', () => {
+    const sp = { treasury: 40, military: 40, popularity: 40, court: 25, health: 70, heir: 40 };
+    const p = makePeriod({ startParams: sp });
+    const f = fateProbabilities(makeState({ age: 30, params: { ...sp } }), p);
+    expect(f.assassination).toBeCloseTo(p.annual.assassination, 10);
+    expect(f.deposition).toBeCloseTo(p.annual.deposition, 10);
+    const better = fateProbabilities(makeState({ age: 30, params: { ...sp, court: 50, health: 95 } }), p);
+    expect(better.assassination).toBeCloseTo(p.annual.assassination / 2, 10);
+    expect(better.death).toBeCloseTo(f.death / 2, 10);
+  });
+  it('death never falls with age and rises for the old', () => {
     const p = makePeriod();
-    const lo = fateProbabilities(makeState({ params: { ...all(50), court: 0 } }), p).assassination;
-    const mid = fateProbabilities(makeState({ params: all(50) }), p).assassination;
-    expect(lo / mid).toBeCloseTo(4, 5);
+    const d = (age: number) => fateProbabilities(makeState({ age }), p).death;
+    for (let a = 0; a < 90; a++) expect(d(a + 1)).toBeGreaterThanOrEqual(d(a));
+    expect(d(10)).toBeLessThan(d(25));
+    expect(d(45)).toBeLessThan(d(65));
+    expect(d(65)).toBeLessThan(d(80));
   });
   it('child ruler deposed more', () => {
     const p = makePeriod();

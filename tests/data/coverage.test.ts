@@ -8,6 +8,8 @@ import type { Dynasty } from '../../src/engine/types';
 const data = loadGameData();
 const byId = (id: string): Dynasty => data.dynasties.find((d) => d.id === id)!;
 
+const SIXTEEN = ['former-zhao', 'cheng-han', 'later-zhao', 'former-liang', 'former-yan', 'former-qin', 'later-yan', 'later-qin'];
+
 const BYOGO_REQUIRED = ['founder', 'great', 'ordinary', 'tragic', 'fall'];
 const SHIGO_REQUIRED = ['martial', 'civil', 'reform', 'diplomacy', 'building', 'ordinary', 'tragic', 'tyrant'];
 const EPITHET_REQUIRED = [...SHIGO_REQUIRED.slice(0, 5), 'great', 'ordinary', 'tragic', 'tyrant', 'demoted'];
@@ -42,10 +44,12 @@ describe('dynasty coverage', () => {
     expect(validateGameData(data)).toEqual([]);
   });
 
-  it('ten dynasties across four regions', () => {
-    expect(data.dynasties.map((d) => d.id).sort()).toEqual(
-      ['england', 'france', 'han', 'japan', 'joseon', 'ming', 'rome', 'sixteen-kingdoms', 'song', 'tang'],
-    );
+  it('at least ten dynasties across four regions', () => {
+    expect(data.dynasties.length).toBeGreaterThanOrEqual(10);
+    const ids = data.dynasties.map((d) => d.id);
+    for (const id of ['england', 'france', 'han', 'japan', 'joseon', 'ming', 'rome', 'song', 'tang', ...SIXTEEN]) {
+      expect(ids).toContain(id);
+    }
     expect(new Set(data.dynasties.map((d) => d.region))).toEqual(new Set(['china', 'korea', 'japan', 'west']));
   });
 
@@ -73,13 +77,18 @@ describe('dynasty coverage', () => {
   it('naming conventions and shigo lengths follow the brief', () => {
     const conv = Object.fromEntries(data.dynasties.map((d) => [d.id, [d.convention, d.shigoBaseLength]]));
     expect(conv.han[0]).toBe('china_shigo');
-    expect(conv['sixteen-kingdoms'][0]).toBe('china_shigo');
+    for (const id of SIXTEEN) expect(conv[id][0], id).toBe('china_shigo');
     expect(conv.tang).toEqual(['china_byogo', 7]);
     expect(conv.song).toEqual(['china_byogo', 12]);
     expect(conv.ming).toEqual(['china_byogo_or_era', 16]);
     expect(conv.joseon[0]).toBe('korea');
     expect(conv.japan[0]).toBe('japan');
-    expect(byId('sixteen-kingdoms').periods.every((p) => p.tags.includes('chaos'))).toBe(true);
+    for (const id of SIXTEEN) {
+      const d = byId(id);
+      expect(d.periods.every((p) => p.tags.includes('chaos')), id).toBe(true);
+      expect(d.surname, id).toBeTruthy();
+    }
+    expect(new Set(SIXTEEN.map((id) => byId(id).name)).size).toBe(SIXTEEN.length);
     expect(byId('rome').periods.find((p) => p.id === 'crisis')!.tags).toContain('chaos');
   });
 
