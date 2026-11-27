@@ -52,3 +52,11 @@ describe('game data', () => {
     expect(validateGameData(d).length).toBeGreaterThanOrEqual(5);
   });
 });
+
+describe('names pool keys', () => {
+  it('rejects unknown byogo key', () => {
+    const d = loadGameData();
+    d.names.china = { ...d.names.china, byogo: { bogus: ['x'] } };
+    expect(validateGameData(d).some((e) => e.includes('unknown key "bogus"'))).toBe(true);
+  });
+});

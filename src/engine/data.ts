@@ -9,6 +9,8 @@ export interface NamePool {
   shigo?: Record<string, string[]>;
   beautyChars?: string[];
   epithets?: Record<string, string[]>;
+  places?: string[];
+  japanTsuigo?: string[];
 }
 // byogo / shigo / epithets のキーは PosthumousTitle['verdict'] または DeedKey
 export type NamePoolKey = PosthumousTitle['verdict'] | DeedKey;
@@ -38,6 +40,11 @@ export function loadGameData(): GameData {
   }
   return { dynasties, names, events };
 }
+
+const BYOGO_KEYS = ['founder', 'great', 'reform', 'ordinary', 'tragic', 'fall'];
+const DEED_KEYS = ['martial', 'civil', 'reform', 'diplomacy', 'building'];
+const SHIGO_KEYS = [...DEED_KEYS, 'ordinary', 'tragic', 'tyrant'];
+const EPITHET_KEYS = [...DEED_KEYS, 'great', 'ordinary', 'tragic', 'tyrant', 'demoted'];
 
 const PARAM_KEYS: ParamKey[] = ['treasury', 'military', 'popularity', 'court', 'health', 'heir'];
 const RISK_KEYS: RiskKey[] = ['assassination', 'deposition', 'war', 'rebellion', 'plague', 'famine'];
@@ -77,6 +84,19 @@ export function validateGameData(d: GameData): string[] {
     for (let i = 1; i < sorted.length; i++) {
       if (sorted[i].from <= sorted[i - 1].to) {
         errs.push(`dynasty ${dy.id}: periods ${sorted[i - 1].id} and ${sorted[i].id} overlap`);
+      }
+    }
+  }
+
+  for (const [file, pool] of Object.entries(d.names)) {
+    const checks: [string, Record<string, string[]> | undefined, string[]][] = [
+      ['byogo', pool.byogo, BYOGO_KEYS],
+      ['shigo', pool.shigo, SHIGO_KEYS],
+      ['epithets', pool.epithets, EPITHET_KEYS],
+    ];
+    for (const [name, rec, allowed] of checks) {
+      for (const k of Object.keys(rec ?? {})) {
+        if (!allowed.includes(k)) errs.push(`names ${file}: ${name} has unknown key "${k}"`);
       }
     }
   }
