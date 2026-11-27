@@ -1,0 +1,159 @@
+import { describe, expect, it } from 'vitest';
+import { loadGameData, validateGameData } from '../../src/engine/data';
+import { applyChoice } from '../../src/engine/events';
+import { fastForward, newGame } from '../../src/engine/game';
+import { posthumousTitle } from '../../src/engine/posthumous';
+import { restoreRng } from '../../src/engine/rng';
+import type { EventCategory, GameEvent, GameState, Region } from '../../src/engine/types';
+
+const data = loadGameData();
+const events = data.events;
+
+const files = import.meta.glob('../../src/data/events/*.json', { eager: true }) as Record<
+  string,
+  { default: GameEvent[] }
+>;
+
+const CATEGORIES: EventCategory[] = ['war', 'court', 'domestic', 'diplomacy', 'succession', 'disaster', 'culture', 'personal'];
+const REGIONS: Region[] = ['china', 'korea', 'japan', 'west'];
+
+const isGeneric = (e: GameEvent): boolean => !e.regions && !e.dynasties && !e.periodTags;
+const regionOfDynasty = (id: string): Region => data.dynasties.find((d) => d.id === id)!.region;
+function eventRegions(e: GameEvent): Region[] {
+  const rs = new Set<Region>(e.regions ?? []);
+  for (const id of e.dynasties ?? []) rs.add(regionOfDynasty(id));
+  return [...rs];
+}
+
+type Policy = (ev: GameEvent, s: GameState) => string;
+
+function play(seed: number, policy: Policy): { s: GameState; choices: number } {
+  let s = newGame(data, seed);
+  let choices = 0;
+  const start = s.year;
+  while (!s.ending && s.year - start < 500) {
+    s = fastForward(s, data, 200);
+    while (s.pending.length > 0 && !s.ending) {
+      const ev = events.find((e) => e.id === s.pending[0])!;
+      s = applyChoice(s, ev, policy(ev, s));
+      choices++;
+    }
+  }
+  return { s, choices };
+}
+
+function callName(s: GameState): string {
+  const d = data.dynasties.find((x) => x.id === s.accession.dynastyId)!;
+  return posthumousTitle(s, d, data.names[d.namesFile], restoreRng(s.rngState)).callName;
+}
+
+describe('event content', () => {
+  it('all events valid', () => {
+    expect(validateGameData(data)).toEqual([]);
+  });
+
+  it('every category has at least 8 generic events', () => {
+    for (const c of CATEGORIES) {
+      const n = events.filter((e) => isGeneric(e) && e.category === c).length;
+      expect(n, c).toBeGreaterThanOrEqual(8);
+    }
+  });
+
+  it('every region has 15+ specific events', () => {
+    for (const r of REGIONS) {
+      const n = events.filter((e) => eventRegions(e).includes(r)).length;
+      expect(n, r).toBeGreaterThanOrEqual(15);
+    }
+  });
+
+  it('regent events exist', () => {
+    expect(events.filter((e) => e.when?.flags?.includes('regent')).length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('each event has 2-4 choices', () => {
+    for (const e of events) {
+      expect(e.choices.length, e.id).toBeGreaterThanOrEqual(2);
+      expect(e.choices.length, e.id).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('event ids are prefixed by their file', () => {
+    const prefix: Record<string, string> = { china: 'cn-', korea: 'kr-', japan: 'jp-', west: 'west-', chaos: 'chaos-' };
+    expect(Object.keys(files).some((p) => p.endsWith('/sample.json'))).toBe(false);
+    for (const [path, mod] of Object.entries(files)) {
+      const base = /([^/]+)\.json$/.exec(path)![1];
+      const g = /^generic-(\w+)$/.exec(base);
+      const want = g ? `gen-${g[1]}-` : prefix[base];
+      expect(want, base).toBeDefined();
+      for (const e of mod.default) {
+        expect(e.id.startsWith(want), e.id).toBe(true);
+        if (g) expect(e.category, e.id).toBe(g[1]);
+      }
+    }
+  });
+
+  it('no duplicated texts, all Japanese', () => {
+    const texts = events.flatMap((e) => [e.text, ...e.choices.map((c) => c.result)]);
+    expect(texts.length - new Set(texts).size).toBe(0);
+    const labels = events.flatMap((e) => e.choices.map((c) => c.label));
+    for (const t of [...texts, ...labels]) {
+      expect(/[぀-ヿ一-鿿]/.test(t), t).toBe(true);
+      expect(/[A-Za-z]/.test(t.replace(/\{(dynasty|name|era|year|reign|age)\}/g, '')), t).toBe(false);
+    }
+  });
+
+  it('effects are moderate and endings are signposted', () => {
+    for (const e of events) {
+      for (const c of e.choices) {
+        for (const v of Object.values(c.effect.params ?? {})) expect(Math.abs(v ?? 0), `${e.id}/${c.id}`).toBeLessThanOrEqual(30);
+        for (const v of Object.values(c.effect.deeds ?? {})) expect(v ?? 0, `${e.id}/${c.id}`).toBeLessThanOrEqual(20);
+        if (c.effect.ending) expect(c.label, `${e.id}/${c.id}`).toMatch(/（.+）/);
+      }
+    }
+  });
+
+  it('follow-up flags are set somewhere', () => {
+    const set = new Set(events.flatMap((e) => e.choices.flatMap((c) => c.effect.setFlags ?? [])));
+    for (const e of events) {
+      for (const f of e.when?.flags ?? []) {
+        if (f !== 'regent') expect(set.has(f), `${e.id} needs ${f}`).toBe(true);
+      }
+    }
+  });
+
+  it('has an era-change event, chaos and late events, and risk-keyed disasters and wars', () => {
+    expect(events.some((e) => e.choices.some((c) => c.effect.setFlags?.includes('kaigen')))).toBe(true);
+    expect(events.filter((e) => e.periodTags?.includes('chaos')).length).toBeGreaterThanOrEqual(15);
+    expect(events.filter((e) => e.periodTags?.includes('late')).length).toBeGreaterThanOrEqual(8);
+    expect(events.some((e) => e.category === 'disaster' && e.riskKey === 'plague')).toBe(true);
+    expect(events.some((e) => e.category === 'disaster' && e.riskKey === 'famine')).toBe(true);
+    expect(events.some((e) => e.category === 'war' && e.riskKey === 'war')).toBe(true);
+    expect(events.some((e) => e.riskKey === 'rebellion')).toBe(true);
+    expect(events.filter((e) => e.category === 'succession' && e.choices.some((c) => c.effect.params?.heir)).length).toBeGreaterThanOrEqual(8);
+  });
+
+  it('simulated runs vary', () => {
+    const names = new Set<string>();
+    let total = 0;
+    for (let seed = 1; seed <= 100; seed++) {
+      const { s, choices } = play(seed, (ev) => ev.choices[0].id);
+      expect(s.ending, `seed ${seed}`).toBeDefined();
+      names.add(callName(s));
+      total += choices;
+    }
+    expect(names.size).toBeGreaterThanOrEqual(30);
+    const avg = total / 100;
+    expect(avg).toBeGreaterThanOrEqual(15);
+    expect(avg).toBeLessThanOrEqual(80);
+  });
+
+  it('random play reaches every verdict', () => {
+    const verdicts = new Set<string>();
+    for (let seed = 1; seed <= 300; seed++) {
+      const { s } = play(seed, (ev, st) => ev.choices[restoreRng(st.rngState ^ seed).int(0, ev.choices.length - 1)].id);
+      const d = data.dynasties.find((x) => x.id === s.accession.dynastyId)!;
+      verdicts.add(posthumousTitle(s, d, data.names[d.namesFile], restoreRng(s.rngState)).verdict);
+    }
+    expect([...verdicts].sort()).toEqual(['demoted', 'great', 'ordinary', 'tragic', 'tyrant']);
+  });
+});
