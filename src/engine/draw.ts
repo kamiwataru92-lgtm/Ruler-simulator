@@ -44,7 +44,10 @@ export function drawAccession(
     period.rulerCount - 1,
     Math.floor(((year - period.from) / span) * period.rulerCount),
   );
-  const ordinal = (dynasty.ordinalOffset ?? 0) + before + pos + 1;
+  const ordinal =
+    period.ordinalStart !== undefined
+      ? period.ordinalStart + pos
+      : (dynasty.ordinalOffset ?? 0) + before + pos + 1;
 
   const route: AccessionRoute = ordinal === 1 ? 'founder' : drawRoute(period, rng);
   return { dynastyId: dynasty.id, periodId: period.id, year, age, route, ordinal };

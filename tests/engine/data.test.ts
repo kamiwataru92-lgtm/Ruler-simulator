@@ -104,6 +104,25 @@ describe('period and dynasty hardening', () => {
   });
 });
 
+describe('ordinal numbering fields', () => {
+  it('rejects non-integer or negative ordinalOffset and non-positive ordinalStart', () => {
+    const d = clone();
+    d.dynasties[0].ordinalOffset = -1;
+    d.dynasties[1].ordinalOffset = 2.5;
+    d.dynasties[2].periods[0].ordinalStart = 0;
+    d.dynasties[3].periods[0].ordinalStart = 1.5;
+    const errs = validateGameData(d);
+    expect(errs.filter((e) => e.includes('ordinalOffset'))).toHaveLength(2);
+    expect(errs.filter((e) => e.includes('ordinalStart'))).toHaveLength(2);
+  });
+  it('accepts valid values', () => {
+    const d = clone();
+    d.dynasties[0].ordinalOffset = 0;
+    d.dynasties[1].periods[0].ordinalStart = 1;
+    expect(validateGameData(d).some((e) => e.includes('ordinal'))).toBe(false);
+  });
+});
+
 describe('names pool keys', () => {
   it('detects duplicate eraChars', () => {
     const d = loadGameData();

@@ -66,12 +66,19 @@ export function validateGameData(d: GameData): string[] {
       errs.push(`dynasty ${dy.id}: surname is required for ${dy.convention}`);
     }
 
+    const off = dy.ordinalOffset;
+    if (off !== undefined && !(Number.isInteger(off) && off >= 0)) {
+      errs.push(`dynasty ${dy.id}: ordinalOffset must be a non-negative integer (${off})`);
+    }
     const periodIds = new Set<string>();
     for (const p of dy.periods) {
       const at = `dynasty ${dy.id} period ${p.id}`;
       if (periodIds.has(p.id)) errs.push(`dynasty ${dy.id}: duplicate period id ${p.id}`);
       periodIds.add(p.id);
       if (p.from > p.to) errs.push(`${at}: from > to`);
+      if (p.ordinalStart !== undefined && !(Number.isInteger(p.ordinalStart) && p.ordinalStart >= 1)) {
+        errs.push(`${at}: ordinalStart must be a positive integer (${p.ordinalStart})`);
+      }
       if (!(p.rulerCount > 0)) errs.push(`${at}: rulerCount must be > 0`);
       if (p.sources.length === 0) errs.push(`${at}: sources is empty`);
       for (const k of PARAM_KEYS) {

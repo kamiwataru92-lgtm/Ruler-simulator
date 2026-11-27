@@ -39,6 +39,7 @@ export interface Period {
   stats: { survive5: number; survive10: number; assassinatedPct: number; deposedPct: number }; // 0-100
   tags: string[]; // 例: 'chaos', 'late'
   sources: string[];
+  ordinalStart?: number; // この期間の最初の君主が第何代か（指定時は前の期間からの通し番号より優先）
 }
 export interface Dynasty {
   id: string;
@@ -47,7 +48,7 @@ export interface Dynasty {
   surname?: string;
   convention: NamingConvention;
   shigoBaseLength?: number; // 長い諡号の基本の字数
-  ordinalOffset?: number; // 第何代の数え始め（例：日本は欽明を第29代にするため28）
+  ordinalOffset?: number; // 通し番号に足す数（期間に ordinalStart が無いときに使う）
   namesFile: string; // data/names/ のファイル名
   periods: Period[];
 }

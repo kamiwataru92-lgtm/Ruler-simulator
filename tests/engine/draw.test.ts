@@ -89,10 +89,35 @@ describe('drawAccession', () => {
     }
   });
 
-  it('japan starts at 欽明 = 29th', () => {
+  it('period ordinalStart overrides the running count', () => {
+    const d = dynasty('a', [period('p1', 100, 199, 10), { ...period('p2', 300, 309, 3), ordinalStart: 60 }]);
+    const rng = createRng(7);
+    for (let i = 0; i < 2000; i++) {
+      const a = drawAccession([d], rng);
+      if (a.periodId === 'p2') {
+        expect(a.ordinal).toBeGreaterThanOrEqual(60);
+        expect(a.ordinal).toBeLessThanOrEqual(62);
+        expect(a.route).not.toBe('founder');
+      } else {
+        expect(a.ordinal).toBeLessThanOrEqual(10);
+      }
+    }
+  });
+
+  it('japan ordinals follow the real 代数 in each period', () => {
     const { dynasties } = loadGameData();
-    const jp = dynasties.find((x) => x.id === 'japan')!;
-    expect(jp.ordinalOffset).toBe(28);
+    const range: Record<string, [number, number]> = { ancient: [29, 54], 'engi-tenryaku': [60, 62], kenmu: [96, 96] };
+    const rng = createRng(8);
+    const seen = new Set<string>();
+    for (let i = 0; i < 3000; i++) {
+      const a = drawAccession(dynasties, rng, { dynastyId: 'japan' });
+      const [lo, hi] = range[a.periodId];
+      expect(a.ordinal, a.periodId).toBeGreaterThanOrEqual(lo);
+      expect(a.ordinal, a.periodId).toBeLessThanOrEqual(hi);
+      expect(a.route).not.toBe('founder');
+      seen.add(a.periodId);
+    }
+    expect(seen).toEqual(new Set(Object.keys(range)));
   });
 
   it('throws on unknown dynastyId', () => {
