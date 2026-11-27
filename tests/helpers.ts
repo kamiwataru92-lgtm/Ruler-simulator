@@ -1,4 +1,4 @@
-import type { GameState, Period } from '../src/engine/types';
+import type { Dynasty, GameEvent, GameState, Period } from '../src/engine/types';
 
 export function makeState(overrides: Partial<GameState> = {}): GameState {
   return {
@@ -47,6 +47,29 @@ export function makePeriod(overrides: Partial<Period> = {}): Period {
     stats: { survive5: 80, survive10: 60, assassinatedPct: 5, deposedPct: 5 },
     tags: [],
     sources: [],
+    ...overrides,
+  };
+}
+
+export function makeDynasty(overrides: Partial<Dynasty> = {}): Dynasty {
+  return {
+    id: 'tang',
+    name: '唐',
+    region: 'china',
+    convention: 'china_byogo',
+    namesFile: 'tang',
+    periods: [],
+    ...overrides,
+  };
+}
+
+export function makeEvent(overrides: Partial<GameEvent> = {}): GameEvent {
+  return {
+    id: 'ev1',
+    category: 'court',
+    weight: 1,
+    text: 'text',
+    choices: [{ id: 'a', label: 'A', result: 'r', effect: {} }],
     ...overrides,
   };
 }
