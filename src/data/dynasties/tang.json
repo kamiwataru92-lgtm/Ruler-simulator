@@ -1,0 +1,41 @@
+{
+  "id": "tang",
+  "name": "唐",
+  "region": "china",
+  "surname": "李",
+  "convention": "china_byogo",
+  "shigoBaseLength": 7,
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "early",
+      "label": "前期（建国〜安史の乱前）",
+      "from": 618,
+      "to": 755,
+      "rulerCount": 7,
+      "avgReign": 18,
+      "annual": { "assassination": 0.01, "deposition": 0.015, "war": 0.08, "rebellion": 0.03, "plague": 0.02, "famine": 0.04 },
+      "startParams": { "treasury": 60, "military": 70, "popularity": 60, "court": 50, "health": 70, "heir": 50 },
+      "accessionAge": { "min": 18, "max": 50, "mean": 30 },
+      "routes": { "founder": 0.15, "hereditary": 0.5, "usurped": 0.2, "brother": 0.15 },
+      "stats": { "survive5": 95, "survive10": 85, "assassinatedPct": 5, "deposedPct": 25 },
+      "tags": ["early"],
+      "sources": ["Wikipedia: 唐の皇帝一覧", "概算（在位年数は旧唐書・新唐書の紀年に基づく）"]
+    },
+    {
+      "id": "late",
+      "label": "後期（安史の乱〜滅亡）",
+      "from": 756,
+      "to": 907,
+      "rulerCount": 14,
+      "avgReign": 11,
+      "annual": { "assassination": 0.03, "deposition": 0.03, "war": 0.1, "rebellion": 0.06, "plague": 0.02, "famine": 0.05 },
+      "startParams": { "treasury": 35, "military": 40, "popularity": 40, "court": 30, "health": 55, "heir": 45 },
+      "accessionAge": { "min": 14, "max": 45, "mean": 28 },
+      "routes": { "hereditary": 0.55, "brother": 0.2, "installed": 0.25 },
+      "stats": { "survive5": 85, "survive10": 65, "assassinatedPct": 20, "deposedPct": 15 },
+      "tags": ["late"],
+      "sources": ["Wikipedia: 唐の皇帝一覧", "概算（宦官による擁立・弑逆の件数は旧唐書・新唐書による）"]
+    }
+  ]
+}

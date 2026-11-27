@@ -1,0 +1,39 @@
+{
+  "id": "rome",
+  "name": "ローマ帝国",
+  "region": "west",
+  "convention": "west",
+  "namesFile": "west",
+  "periods": [
+    {
+      "id": "principate",
+      "label": "元首政期（アウグストゥス〜セウェルス朝）",
+      "from": -27,
+      "to": 234,
+      "rulerCount": 26,
+      "avgReign": 10,
+      "annual": { "assassination": 0.02, "deposition": 0.01, "war": 0.08, "rebellion": 0.03, "plague": 0.02, "famine": 0.03 },
+      "startParams": { "treasury": 60, "military": 65, "popularity": 55, "court": 50, "health": 65, "heir": 40 },
+      "accessionAge": { "min": 16, "max": 65, "mean": 40 },
+      "routes": { "founder": 0.04, "hereditary": 0.3, "installed": 0.4, "usurped": 0.26 },
+      "stats": { "survive5": 88, "survive10": 68, "assassinatedPct": 30, "deposedPct": 10 },
+      "tags": ["early"],
+      "sources": ["Wikipedia: ローマ皇帝の一覧", "概算（在位年数は暫定的な数え方による）"]
+    },
+    {
+      "id": "crisis",
+      "label": "軍人皇帝時代",
+      "from": 235,
+      "to": 284,
+      "rulerCount": 26,
+      "avgReign": 2,
+      "annual": { "assassination": 0.25, "deposition": 0.05, "war": 0.2, "rebellion": 0.15, "plague": 0.06, "famine": 0.06 },
+      "startParams": { "treasury": 25, "military": 55, "popularity": 30, "court": 25, "health": 60, "heir": 25 },
+      "accessionAge": { "min": 30, "max": 60, "mean": 45 },
+      "routes": { "usurped": 0.7, "installed": 0.2, "hereditary": 0.1 },
+      "stats": { "survive5": 25, "survive10": 5, "assassinatedPct": 65, "deposedPct": 5 },
+      "tags": ["chaos"],
+      "sources": ["Wikipedia: ローマ皇帝の一覧", "Wikipedia: 3世紀の危機", "概算（短期・併立する皇帝の扱いにより数は前後する）"]
+    }
+  ]
+}
