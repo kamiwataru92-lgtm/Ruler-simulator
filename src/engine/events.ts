@@ -56,8 +56,9 @@ export function applyChoice(s: GameState, ev: GameEvent, choiceId: string): Game
   for (const k of Object.keys(fx.deeds ?? {}) as (keyof GameState['hidden']['deeds'])[]) {
     n.hidden.deeds[k] = Math.max(0, n.hidden.deeds[k] + (fx.deeds?.[k] ?? 0));
   }
-  if (fx.tyranny) n.hidden.tyranny = clamp100(n.hidden.tyranny + fx.tyranny);
-  if (fx.misrule) n.hidden.misrule = clamp100(n.hidden.misrule + fx.misrule);
+  // 暴虐・失政は上限なしで積み上げる（長い治世は posthumous.ts で年数に応じて換算する）
+  if (fx.tyranny) n.hidden.tyranny = Math.max(0, n.hidden.tyranny + fx.tyranny);
+  if (fx.misrule) n.hidden.misrule = Math.max(0, n.hidden.misrule + fx.misrule);
   for (const r of fx.risk ?? []) {
     n.risks.push({ key: r.key, mult: r.mult, untilReignYear: s.reignYear + r.years });
   }

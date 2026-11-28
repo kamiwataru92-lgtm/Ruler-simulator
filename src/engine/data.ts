@@ -11,6 +11,8 @@ export interface NamePool {
   epithets?: Record<string, string[]>;
   places?: string[];
   japanTsuigo?: string[];
+  // 収録している王朝の実在の君主名。生成した名前がこれと同じなら作り直す
+  realNames?: string[];
 }
 // byogo / shigo / epithets のキーは PosthumousTitle['verdict'] または DeedKey
 export type NamePoolKey = PosthumousTitle['verdict'] | DeedKey;

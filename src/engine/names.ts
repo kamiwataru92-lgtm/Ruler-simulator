@@ -16,7 +16,18 @@ function twoCharGiven(pool: NamePool, rng: Rng): string {
   return pool.given[a] + pool.given[b];
 }
 
-export function generateRegnalName(d: Dynasty, pool: NamePool, _acc: Accession, rng: Rng): string {
+// 実在の君主と同じ名前にならないよう、realNames に当たったら作り直す
+const MAX_NAME_ATTEMPTS = 50;
+
+export function generateRegnalName(d: Dynasty, pool: NamePool, acc: Accession, rng: Rng): string {
+  const real = new Set(pool.realNames ?? []);
+  let name = buildRegnalName(d, pool, acc, rng);
+  for (let i = 1; i < MAX_NAME_ATTEMPTS && real.has(name); i++) name = buildRegnalName(d, pool, acc, rng);
+  if (real.has(name)) throw new Error(`names: ${d.id} の名前の素材が実在の君主名しか作れません`);
+  return name;
+}
+
+function buildRegnalName(d: Dynasty, pool: NamePool, _acc: Accession, rng: Rng): string {
   switch (d.region) {
     case 'west': {
       const name = pick(pool.westNames ?? [], rng, 'westNames');

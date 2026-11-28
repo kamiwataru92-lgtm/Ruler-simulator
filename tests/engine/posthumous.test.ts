@@ -22,6 +22,7 @@ function st(o: {
   ordinal?: number;
   regnalName?: string;
   eraName?: string;
+  years?: number; // 在位年数（崩御年 − 即位年）
 }): GameState {
   const base = makeState();
   const age = o.age ?? 40;
@@ -29,7 +30,7 @@ function st(o: {
     age,
     regnalName: o.regnalName ?? '',
     eraName: o.eraName,
-    accession: { ...base.accession, route: o.route ?? 'hereditary', ordinal: o.ordinal ?? 5 },
+    accession: { ...base.accession, route: o.route ?? 'hereditary', ordinal: o.ordinal ?? 5, year: 700 - (o.years ?? 1) },
     hidden: {
       deeds: { ...base.hidden.deeds, ...o.deeds },
       tyranny: o.tyranny ?? 0,
@@ -51,6 +52,19 @@ describe('judgeVerdict', () => {
     expect(judgeVerdict(st({ deeds: { martial: 60 } }))).toBe('great');
     expect(judgeVerdict(st({ deeds: { martial: 60 }, tyranny: 20, misrule: 10 }))).toBe('ordinary');
     expect(judgeVerdict(st({ deeds: { martial: 59 } }))).toBe('ordinary');
+  });
+
+  it('reigns up to 15 years are judged on the raw scores', () => {
+    expect(judgeVerdict(st({ years: 10, tyranny: 60 }))).toBe('tyrant');
+    expect(judgeVerdict(st({ years: 15, tyranny: 50 }))).toBe('tyrant');
+  });
+
+  it('long reigns are judged per 15 years, so longevity alone does not make a tyrant', () => {
+    expect(judgeVerdict(st({ years: 50, tyranny: 60 }))).toBe('ordinary');
+    expect(judgeVerdict(st({ years: 50, tyranny: 200 }))).toBe('tyrant');
+    expect(judgeVerdict(st({ years: 50, tyranny: 300 }))).toBe('demoted');
+    expect(judgeVerdict(st({ years: 45, deeds: { civil: 60 }, tyranny: 50, misrule: 30 }))).toBe('great');
+    expect(judgeVerdict(st({ years: 45, deeds: { civil: 60 }, tyranny: 60, misrule: 30 }))).toBe('ordinary');
   });
 });
 

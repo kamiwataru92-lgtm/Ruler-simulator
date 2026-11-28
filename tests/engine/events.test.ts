@@ -118,7 +118,7 @@ describe('applyChoice', () => {
       'a',
     );
     expect(r.hidden.deeds.martial).toBe(3);
-    expect(r.hidden.tyranny).toBe(100);
+    expect(r.hidden.tyranny).toBe(105); // 暴虐・失政は上限なし（長い治世の判定で使う）
     expect(r.hidden.misrule).toBe(0);
     expect(r.risks).toEqual([{ key: 'war', mult: 2, untilReignYear: 7 }]);
     expect(r.flags).toEqual(['y', 'z']);
