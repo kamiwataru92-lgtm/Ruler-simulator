@@ -40,10 +40,15 @@ describe('generateRegnalName', () => {
       expect(n).toMatch(/[1-4]世$/);
     }
   });
-  it('japan name is one char + 仁', () => {
+  it('japan name is one char + 仁 or two random chars, without a surname', () => {
     const jp: Dynasty = { ...tang, id: 'jp', region: 'japan', surname: undefined };
-    const n = generateRegnalName(jp, { given: ['世', '民'] }, acc(jp), createRng(1));
-    expect(n).toMatch(/^[世民]仁$/);
+    const forms = new Set<string>();
+    for (let seed = 1; seed <= 200; seed++) {
+      const n = generateRegnalName(jp, { given: ['世', '民', '和'] }, acc(jp), createRng(seed));
+      expect(n).toMatch(/^([世民和]仁|[世民和]{2})$/);
+      forms.add(n.endsWith('仁') ? 'jin' : 'two');
+    }
+    expect(forms).toEqual(new Set(['jin', 'two']));
   });
   it('is deterministic for a seed', () => {
     const p = data.names[tang.namesFile];

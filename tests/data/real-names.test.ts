@@ -6,41 +6,53 @@ import { makeState } from '../helpers';
 
 const data = loadGameData();
 const east = data.dynasties.filter((d) => d.region !== 'west');
-const realOf = (namesFile: string) => new Set(data.names[namesFile].realNames ?? []);
+const allRealGiven = new Set(['china', 'korea', 'japan'].flatMap((f) => data.names[f].realGivenNames ?? []));
+const allRealFull = new Set(['china', 'korea', 'japan'].flatMap((f) => data.names[f].realNames ?? []));
+const givenOf = (name: string, surname: string | undefined) =>
+  surname && name.startsWith(surname) ? name.slice(surname.length) : name;
 
-describe('generated names never match real rulers', () => {
+describe('names are random and never reuse a real ruler name', () => {
   it('real-name lists cover the famous cases', () => {
-    const all = new Set(['china', 'korea', 'japan'].flatMap((f) => [...realOf(f)]));
     for (const n of ['朱元璋', '趙匡胤', '李世民', '劉邦', '劉徹', '李隆基', '李成桂', '李芳遠', '睦仁', '裕仁', '明仁', '敦仁', '尊治']) {
-      expect(all.has(n), n).toBe(true);
+      expect(allRealFull.has(n), n).toBe(true);
+    }
+    for (const g of ['隆基', '世民', '元璋', '匡胤', '成桂', '邦', '睦仁', '裕仁']) {
+      expect(allRealGiven.has(g), g).toBe(true);
     }
   });
 
-  it('no name buildable from the pools is a real ruler name', () => {
+  it('name pools are large character sets, not lists of ready-made names', () => {
+    for (const f of ['china', 'korea', 'japan']) {
+      const pool = data.names[f];
+      expect(pool.given.length, f).toBeGreaterThanOrEqual(100);
+      expect(pool.given.every((c) => [...c].length === 1), f).toBe(true);
+      expect(pool.given2 ?? [], f).toEqual([]);
+    }
+  });
+
+  it('5000 draws per dynasty never produce a real ruler given name, whatever the surname', () => {
+    const acc = makeState().accession;
     for (const d of east) {
       const pool = data.names[d.namesFile];
-      const real = realOf(d.namesFile);
-      const built: string[] = [];
-      if (d.region === 'japan') {
-        for (const g of pool.given) built.push(`${g}仁`);
-      } else {
-        const s = d.surname ?? '';
-        for (const g of pool.given) built.push(s + g);
-        for (const a of pool.given) for (const b of pool.given) if (a !== b) built.push(s + a + b);
-        for (const g of pool.given2 ?? []) built.push(s + g);
+      const seen = new Set<string>();
+      for (let seed = 1; seed <= 5000; seed++) {
+        const name = generateRegnalName(d, pool, acc, createRng(seed));
+        const given = givenOf(name, d.surname);
+        expect(allRealGiven.has(given), `${d.id} ${name}`).toBe(false);
+        expect(allRealFull.has(name), `${d.id} ${name}`).toBe(false);
+        seen.add(name);
       }
-      const hits = built.filter((n) => real.has(n));
-      expect(hits, `${d.id}`).toEqual([]);
+      // 完全ランダムなので名前はほとんど重ならない
+      expect(seen.size, d.id).toBeGreaterThan(2000);
     }
   });
 
-  it('generateRegnalName avoids real names even if a pool contains one', () => {
-    const d = data.dynasties.find((x) => x.id === 'ming')!;
-    const pool = { ...data.names.china, given: ['檢', '炎'], given2: ['元璋'], realNames: ['朱元璋', '朱炎'] };
+  it('a given name equal to a real ruler given name is re-rolled even with a different surname', () => {
+    const d = data.dynasties.find((x) => x.id === 'former-liang')!; // 姓は張
+    const pool = { given: ['隆', '基'], realNames: [], realGivenNames: ['隆基', '基隆', '隆'] };
     const acc = makeState().accession;
     for (let seed = 1; seed <= 300; seed++) {
-      const n = generateRegnalName(d, pool, acc, createRng(seed));
-      expect(['朱元璋', '朱炎']).not.toContain(n);
+      expect(generateRegnalName(d, pool, acc, createRng(seed))).toBe('張基');
     }
   });
 });
