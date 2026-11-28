@@ -1,6 +1,7 @@
 import type { GameData } from './data';
 import { drawAccession } from './draw';
-import { selectEvents } from './events';
+import { confirmEra } from './era';
+import { applyChoice, selectEvents } from './events';
 import { rollFate } from './fate';
 import { generateEraName, generateRegnalName } from './names';
 import { createRng, restoreRng } from './rng';
@@ -131,4 +132,41 @@ export function fastForward(s: GameState, data: GameData, maxYears: number): Gam
     if (cur.eraPrompt && !prev.eraPrompt) break;
   }
   return cur;
+}
+
+// 10年早送り：指定の年数を一気に進める。途中の出来事は王がランダムに選び（その場で治世が
+// 終わる選択肢は、ほかに選択肢がある限り選ばない）、改元は学者の案をそのまま採用する。崩御したら止まる
+export function skipYears(s: GameState, data: GameData, years: number): GameState {
+  let cur = s;
+  let advanced = 0;
+  for (;;) {
+    if (cur.ending) break;
+    if (cur.eraPrompt) {
+      cur = confirmEra(cur, cur.eraPrompt.suggestion);
+      continue;
+    }
+    if (cur.pending.length > 0) {
+      cur = chooseAtRandom(cur, data);
+      continue;
+    }
+    if (advanced >= years) break;
+    cur = advanceYear(cur, data);
+    advanced++;
+  }
+  return cur;
+}
+
+function chooseAtRandom(s: GameState, data: GameData): GameState {
+  const ev = data.events.find((e) => e.id === s.pending[0]);
+  if (!ev) return { ...s, pending: s.pending.slice(1) };
+  const safe = ev.choices.filter((c) => !c.effect.ending);
+  const options = safe.length > 0 ? safe : ev.choices;
+  const rng = restoreRng(s.rngState);
+  const choice = options[rng.int(0, options.length - 1)];
+  const logged: GameState = {
+    ...s,
+    rngState: rng.state(),
+    log: [...s.log, { reignYear: s.reignYear, year: s.year, kind: 'event', text: `${ev.text}\n→「${choice.label}」（おまかせ）` }],
+  };
+  return applyChoice(logged, ev, choice.id);
 }
