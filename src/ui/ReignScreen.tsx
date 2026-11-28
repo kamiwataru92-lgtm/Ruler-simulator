@@ -9,23 +9,39 @@ interface Props {
   state: GameState;
   dynasty: Dynasty;
   event: GameEvent | undefined;
+  auto: boolean;
   onChoose: (choiceId: string) => void;
   onNextYear: () => void;
   onFastForward: () => void;
+  onToggleAuto: () => void;
   onConfirmEra: (name: string) => void;
 }
 
-export default function ReignScreen({ state, dynasty, event, onChoose, onNextYear, onFastForward, onConfirmEra }: Props) {
-  const endRef = useRef<HTMLDivElement>(null);
+// 画面全体はスクロールさせない。上の数値と下の操作欄は固定で、ログだけがスクロールする
+export default function ReignScreen({
+  state,
+  dynasty,
+  event,
+  auto,
+  onChoose,
+  onNextYear,
+  onFastForward,
+  onToggleAuto,
+  onConfirmEra,
+}: Props) {
+  const logRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    endRef.current?.scrollIntoView?.({ block: 'end', behavior: 'smooth' });
-  }, [state.log.length, event?.id, state.eraPrompt?.suggestion]);
+    const el = logRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [state.log.length]);
 
   return (
     <div className="screen reign-screen">
       <ParamBar state={state} />
-      <main>
+      <div className="log-scroll" ref={logRef}>
         <LogView state={state} dynasty={dynasty} />
+      </div>
+      <div className="dock">
         {state.eraPrompt ? (
           <section className="event-card era-card" aria-label="元号を定める">
             <p className="event-text">
@@ -44,17 +60,20 @@ export default function ReignScreen({ state, dynasty, event, onChoose, onNextYea
         ) : event ? (
           <EventCard state={state} dynasty={dynasty} event={event} onChoose={onChoose} />
         ) : (
-          <div className="actions">
-            <button type="button" className="primary" onClick={onNextYear}>
+          <div className="actions year-actions">
+            <button type="button" className="primary" onClick={onNextYear} disabled={auto}>
               次の年へ
             </button>
-            <button type="button" onClick={onFastForward}>
+            <button type="button" onClick={onToggleAuto} aria-pressed={auto}>
+              {auto ? 'オート停止' : 'オート'}
+            </button>
+            <button type="button" onClick={onFastForward} disabled={auto}>
               10年早送り
             </button>
           </div>
         )}
-        <div ref={endRef} />
-      </main>
+        {auto && (event || state.eraPrompt) && <p className="auto-note">オート中：選ぶと続きが進みます</p>}
+      </div>
     </div>
   );
 }
