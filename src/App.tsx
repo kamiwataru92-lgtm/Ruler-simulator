@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadGameData } from './engine/data';
-import { advanceYear, fastForward, newGame } from './engine/game';
+import { advanceYear, newGame, skipYears } from './engine/game';
 import { confirmEra } from './engine/era';
 import { applyChoice } from './engine/events';
 import { posthumousTitle } from './engine/posthumous';
@@ -119,7 +119,7 @@ export default function App() {
         onToggleAuto={() => setAuto((a) => !a)}
         onChoose={(id) => ev && update(applyChoice(game, ev, id))}
         onNextYear={() => update(advanceYear(game, DATA))}
-        onFastForward={() => update(fastForward(game, DATA, 10))}
+        onFastForward={() => update(skipYears(game, DATA, 10))}
         onConfirmEra={(name) => update(confirmEra(game, name))}
       />
     );

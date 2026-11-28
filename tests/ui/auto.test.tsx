@@ -103,3 +103,21 @@ describe('reign layout', () => {
     expect(log!.querySelector('.log')).not.toBeNull();
   });
 });
+
+describe('10-year skip', () => {
+  it('skips ten years in one tap, choosing events automatically', () => {
+    for (const seed of [42, 7, 11, 3, 19]) {
+      cleanup();
+      localStorage.clear();
+      const s = startReign(seed);
+      fireEvent.click(screen.getByRole('button', { name: '10年おまかせ' }));
+      const g = loadGame()!;
+      if (g.ending) continue;
+      expect(g.year).toBe(s.year + 10);
+      expect(screen.queryByRole('region', { name: '出来事' })).toBeNull();
+      expect(screen.getByRole('button', { name: '次の年へ' })).toBeTruthy();
+      return;
+    }
+    throw new Error('every seed ended during the skip');
+  });
+});

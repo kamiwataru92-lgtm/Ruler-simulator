@@ -170,13 +170,15 @@ describe('event content', () => {
   it('random play is long and varied', () => {
     const names = new Set<string>();
     let total = 0;
-    for (let seed = 1; seed <= 100; seed++) {
+    // 平均は乱数の流れで±1回ほど揺れるので、300回の試しで見る
+    const RUNS = 300;
+    for (let seed = 1; seed <= RUNS; seed++) {
       const { s, choices } = play(seed, (ev, st) => ev.choices[restoreRng(st.rngState ^ seed).int(0, ev.choices.length - 1)].id);
       names.add(callName(s));
       total += choices;
     }
     expect(names.size).toBeGreaterThanOrEqual(30);
-    expect(total / 100).toBeGreaterThanOrEqual(15);
+    expect(total / RUNS).toBeGreaterThanOrEqual(15);
   });
 
   it('simulated runs vary', () => {

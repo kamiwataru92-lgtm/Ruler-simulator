@@ -68,7 +68,7 @@ export default function ReignScreen({
               {auto ? 'オート停止' : 'オート'}
             </button>
             <button type="button" onClick={onFastForward} disabled={auto}>
-              10年早送り
+              10年おまかせ
             </button>
           </div>
         )}

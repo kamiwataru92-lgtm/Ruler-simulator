@@ -456,3 +456,6 @@ button[aria-pressed='true'] {
   color: var(--ink-soft);
   text-align: center;
 }
+.log-text {
+  white-space: pre-line;
+}
