@@ -57,6 +57,6 @@ npm run build    # dist/ に本番ビルド
 
 ## GitHub Pages で公開する
 
-1. GitHub にリポジトリを作る。名前は `king-simulator` にする（別名にする場合は `vite.config.ts` の `base` を `/<リポジトリ名>/` に変更）。
+1. このリポジトリ（`Ruler-simulator`）で公開する設定になっている。リポジトリ名を変える場合は `vite.config.ts` の `base` を `/<リポジトリ名>/` に変更する（大文字小文字も一致させる）。
 2. Settings → Pages → Source を **GitHub Actions** にする。
-3. `main` に push すると、`.github/workflows/deploy.yml` がテスト・ビルド・公開を行う。公開先は `https://<ユーザー名>.github.io/king-simulator/`。
+3. `main` に push すると、`.github/workflows/deploy.yml` がテスト・ビルド・公開を行う。公開先は `https://kamiwataru92-lgtm.github.io/Ruler-simulator/`。
