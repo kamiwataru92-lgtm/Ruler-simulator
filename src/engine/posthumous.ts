@@ -20,8 +20,18 @@ function deathAge(s: GameState): number {
   return s.ending?.age ?? s.age;
 }
 
+// 暴虐・失政は治世のあいだ積み上がるので、長い治世ほど不利になる。
+// 15年を超える治世は「15年あたりの量」に換算して、在位の長さだけで暴君にならないようにする
+export const REPUTATION_WINDOW_YEARS = 15;
+
+function badScores(s: GameState): { tyranny: number; misrule: number } {
+  const years = Math.max(1, (s.ending?.year ?? s.year) - s.accession.year);
+  const k = Math.min(1, REPUTATION_WINDOW_YEARS / years);
+  return { tyranny: s.hidden.tyranny * k, misrule: s.hidden.misrule * k };
+}
+
 export function judgeVerdict(s: GameState): Verdict {
-  const { tyranny, misrule } = s.hidden;
+  const { tyranny, misrule } = badScores(s);
   const kind = s.ending?.kind;
   if (kind === 'deposed' || tyranny >= 80) return 'demoted';
   if (tyranny >= 50) return 'tyrant';
@@ -82,7 +92,7 @@ function demotedCall(s: GameState, d: Dynasty, pool: NamePool, rng: Rng): string
       return `${place}廃帝`;
     default: {
       if (rng.next() < 0.5) return `${d.name}の${rng.next() < 0.5 ? '廃帝' : '少帝'}`;
-      const rank = s.hidden.tyranny >= 80 ? '侯' : rng.next() < 0.5 ? '王' : '公';
+      const rank = badScores(s).tyranny >= 80 ? '侯' : rng.next() < 0.5 ? '王' : '公';
       return `${place}${rank}`;
     }
   }
