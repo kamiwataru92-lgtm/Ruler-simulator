@@ -1,0 +1,165 @@
+{
+  "id": "joseon",
+  "name": "朝鮮",
+  "region": "korea",
+  "surname": "李",
+  "convention": "korea",
+  "namesFile": "korea",
+  "periods": [
+    {
+      "id": "early",
+      "label": "前期（太祖〜明宗）",
+      "from": 1392,
+      "to": 1566,
+      "rulerCount": 13,
+      "avgReign": 13.5,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.017,
+        "war": 0.04,
+        "rebellion": 0.03,
+        "plague": 0.03,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 55,
+        "military": 55,
+        "popularity": 55,
+        "court": 45,
+        "health": 60,
+        "heir": 50
+      },
+      "accessionAge": {
+        "min": 11,
+        "max": 57,
+        "mean": 26
+      },
+      "routes": {
+        "founder": 0.08,
+        "hereditary": 0.46,
+        "brother": 0.08,
+        "usurped": 0.15,
+        "installed": 0.23
+      },
+      "stats": {
+        "survive5": 62,
+        "survive10": 54,
+        "assassinatedPct": 0,
+        "deposedPct": 23
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: 李氏朝鮮（国王一覧）",
+        "Wikipedia (en): List of kings of Joseon（2026-11-28確認：27人）",
+        "朝鮮王朝実録",
+        "人数：太祖〜明宗の13人",
+        "廃位・強制退位：太祖（王子の乱後の譲位）・端宗（世祖による簒奪）・燕山君（中宗反正）。仁宗の毒殺説は数えない",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "mid",
+      "label": "中期（宣祖〜正祖）",
+      "from": 1567,
+      "to": 1799,
+      "rulerCount": 9,
+      "avgReign": 26,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.004,
+        "war": 0.05,
+        "rebellion": 0.03,
+        "plague": 0.03,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 40,
+        "military": 35,
+        "popularity": 45,
+        "court": 35,
+        "health": 55,
+        "heir": 50
+      },
+      "accessionAge": {
+        "min": 13,
+        "max": 33,
+        "mean": 25
+      },
+      "routes": {
+        "hereditary": 0.67,
+        "brother": 0.11,
+        "installed": 0.11,
+        "usurped": 0.11
+      },
+      "stats": {
+        "survive5": 89,
+        "survive10": 89,
+        "assassinatedPct": 0,
+        "deposedPct": 11
+      },
+      "tags": [
+        "middle"
+      ],
+      "sources": [
+        "Wikipedia: 李氏朝鮮（国王一覧）",
+        "朝鮮王朝実録",
+        "人数：宣祖・光海君・仁祖・孝宗・顕宗・粛宗・景宗・英祖・正祖の9人",
+        "廃位：光海君（仁祖反正）。景宗・正祖の毒殺説は数えない",
+        "壬辰倭乱・丁卯/丙子胡乱を含む",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "late",
+      "label": "後期（勢道政治〜大韓帝国）",
+      "from": 1800,
+      "to": 1910,
+      "rulerCount": 5,
+      "avgReign": 22,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.009,
+        "war": 0.06,
+        "rebellion": 0.05,
+        "plague": 0.04,
+        "famine": 0.06
+      },
+      "startParams": {
+        "treasury": 30,
+        "military": 25,
+        "popularity": 35,
+        "court": 25,
+        "health": 55,
+        "heir": 30
+      },
+      "accessionAge": {
+        "min": 7,
+        "max": 33,
+        "mean": 16
+      },
+      "routes": {
+        "hereditary": 0.6,
+        "installed": 0.4
+      },
+      "stats": {
+        "survive5": 80,
+        "survive10": 80,
+        "assassinatedPct": 0,
+        "deposedPct": 20
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia: 李氏朝鮮（国王一覧）",
+        "朝鮮王朝実録",
+        "人数：純祖・憲宗・哲宗・高宗・純宗の5人（朝鮮王朝27代の通例どおり大韓帝国期を含む）",
+        "強制退位：高宗（1907年、ハーグ密使事件後）。純宗は併合で廃位（亡国）",
+        "即位年齢：純祖10歳、憲宗7歳、高宗11歳",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}

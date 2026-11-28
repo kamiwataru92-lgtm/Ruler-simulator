@@ -1,0 +1,63 @@
+{
+  "id": "later-zhao",
+  "name": "後趙",
+  "region": "china",
+  "surname": "石",
+  "convention": "china_shigo",
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "all",
+      "label": "後趙",
+      "from": 319,
+      "to": 351,
+      "rulerCount": 7,
+      "avgReign": 4.5,
+      "annual": {
+        "assassination": 0.096,
+        "deposition": 0.081,
+        "war": 0.25,
+        "rebellion": 0.12,
+        "plague": 0.04,
+        "famine": 0.07
+      },
+      "startParams": {
+        "treasury": 40,
+        "military": 65,
+        "popularity": 25,
+        "court": 20,
+        "health": 55,
+        "heir": 30
+      },
+      "accessionAge": {
+        "min": 10,
+        "max": 45,
+        "mean": 29
+      },
+      "routes": {
+        "founder": 0.14,
+        "hereditary": 0.29,
+        "usurped": 0.57
+      },
+      "stats": {
+        "survive5": 29,
+        "survive10": 29,
+        "assassinatedPct": 43,
+        "deposedPct": 29
+      },
+      "tags": [
+        "chaos"
+      ],
+      "sources": [
+        "Wikipedia: 五胡十六国時代",
+        "晋書（載記）・十六国春秋・資治通鑑",
+        "五胡十六国のうち、3人以上の君主が立ち華北・河西・四川の主要勢力となった8国（前趙・成漢・後趙・前涼・前燕・前秦・後燕・後秦）を個別の王朝として収録。西秦・後涼・南涼・南燕・西涼・北涼・夏・北燕は省略",
+        "人数：石勒・石弘・石虎・石世・石遵・石鑑・石祗の7人",
+        "暗殺：石遵・石鑑・石祗。廃位：石弘・石世（いずれも廃位後に殺害）",
+        "即位年齢・生存率は概算",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "乱世補正：エンジンに戦死・亡国（国力に依らない）の結末がないため、年あたりの廃位確率に他勢力による排除（戦死・捕囚・降伏）を含め、平均在位と合うように 1/平均在位 − 暗殺率 − 年齢による死亡率 まで引き上げている"
+      ]
+    }
+  ]
+}

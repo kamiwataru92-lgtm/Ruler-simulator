@@ -1,0 +1,163 @@
+{
+  "id": "ming",
+  "name": "明",
+  "region": "china",
+  "surname": "朱",
+  "convention": "china_byogo_or_era",
+  "shigoBaseLength": 16,
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "early",
+      "label": "前期（洪武〜宣徳）",
+      "from": 1368,
+      "to": 1434,
+      "rulerCount": 5,
+      "avgReign": 13,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.015,
+        "war": 0.12,
+        "rebellion": 0.03,
+        "plague": 0.02,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 55,
+        "military": 75,
+        "popularity": 60,
+        "court": 45,
+        "health": 60,
+        "heir": 55
+      },
+      "accessionAge": {
+        "min": 21,
+        "max": 46,
+        "mean": 35
+      },
+      "routes": {
+        "founder": 0.2,
+        "hereditary": 0.6,
+        "usurped": 0.2
+      },
+      "stats": {
+        "survive5": 60,
+        "survive10": 60,
+        "assassinatedPct": 0,
+        "deposedPct": 20
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: 明（皇帝一覧）",
+        "Wikipedia (en): List of emperors of the Ming dynasty（2026-11-28確認：16人、英宗は1人と数える）",
+        "明史（本紀）",
+        "人数：洪武帝・建文帝・永楽帝・洪熙帝・宣徳帝の5人",
+        "廃位：建文帝（靖難の変）",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "mid",
+      "label": "中期（正統〜隆慶）",
+      "from": 1435,
+      "to": 1572,
+      "rulerCount": 7,
+      "avgReign": 20,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.007,
+        "war": 0.08,
+        "rebellion": 0.04,
+        "plague": 0.03,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 50,
+        "military": 50,
+        "popularity": 50,
+        "court": 40,
+        "health": 55,
+        "heir": 45
+      },
+      "accessionAge": {
+        "min": 8,
+        "max": 29,
+        "mean": 17
+      },
+      "routes": {
+        "hereditary": 0.71,
+        "brother": 0.14,
+        "installed": 0.15
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 71,
+        "assassinatedPct": 0,
+        "deposedPct": 14
+      },
+      "tags": [
+        "middle"
+      ],
+      "sources": [
+        "Wikipedia: 明（皇帝一覧）",
+        "明史（本紀）",
+        "人数：英宗（正統・天順を1人と数える）・景泰帝・成化帝・弘治帝・正徳帝・嘉靖帝・隆慶帝の7人",
+        "廃位：景泰帝（奪門の変）。嘉靖帝の壬寅宮変は未遂のため数えない",
+        "即位年齢：英宗は8歳",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "late",
+      "label": "後期（万暦〜崇禎）",
+      "from": 1573,
+      "to": 1644,
+      "rulerCount": 4,
+      "avgReign": 18,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.002,
+        "war": 0.12,
+        "rebellion": 0.08,
+        "plague": 0.05,
+        "famine": 0.08
+      },
+      "startParams": {
+        "treasury": 35,
+        "military": 35,
+        "popularity": 35,
+        "court": 30,
+        "health": 55,
+        "heir": 45
+      },
+      "accessionAge": {
+        "min": 9,
+        "max": 38,
+        "mean": 20
+      },
+      "routes": {
+        "hereditary": 0.75,
+        "brother": 0.25
+      },
+      "stats": {
+        "survive5": 75,
+        "survive10": 50,
+        "assassinatedPct": 0,
+        "deposedPct": 0
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia: 明（皇帝一覧）",
+        "明史（本紀）",
+        "人数：万暦帝・泰昌帝・天啓帝・崇禎帝の4人",
+        "泰昌帝の紅丸案は死因不明のため暗殺に数えない。崇禎帝は李自成の北京入城で自縊（亡国）",
+        "即位年齢：万暦帝9歳、天啓帝15歳、崇禎帝16歳",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}

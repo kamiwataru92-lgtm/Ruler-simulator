@@ -1,0 +1,160 @@
+{
+  "id": "france",
+  "name": "フランス王国",
+  "region": "west",
+  "convention": "west",
+  "namesFile": "west",
+  "periods": [
+    {
+      "id": "capet",
+      "label": "カペー朝",
+      "from": 987,
+      "to": 1327,
+      "rulerCount": 15,
+      "avgReign": 23,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.002,
+        "war": 0.08,
+        "rebellion": 0.04,
+        "plague": 0.03,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 40,
+        "military": 40,
+        "popularity": 50,
+        "court": 40,
+        "health": 55,
+        "heir": 60
+      },
+      "accessionAge": {
+        "min": 0,
+        "max": 47,
+        "mean": 22
+      },
+      "routes": {
+        "founder": 0.07,
+        "hereditary": 0.8,
+        "brother": 0.13
+      },
+      "stats": {
+        "survive5": 87,
+        "survive10": 60,
+        "assassinatedPct": 0,
+        "deposedPct": 0
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: フランス君主一覧",
+        "Wikipedia (en): List of French monarchs（2026-11-28確認：カペー15・ヴァロワ13・ブルボン5）",
+        "Wikipedia: カペー朝",
+        "人数：ユーグ・カペー〜シャルル4世の15人（生後5日で没したジャン1世を含む）",
+        "暗殺・廃位なし（「カペー家の奇跡」と呼ばれる男子相続の連続）",
+        "即位年齢：ジャン1世は生まれながらの王（0歳）",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "valois",
+      "label": "ヴァロワ朝",
+      "from": 1328,
+      "to": 1588,
+      "rulerCount": 13,
+      "avgReign": 20,
+      "annual": {
+        "assassination": 0.004,
+        "deposition": 0.002,
+        "war": 0.12,
+        "rebellion": 0.05,
+        "plague": 0.06,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 40,
+        "military": 45,
+        "popularity": 45,
+        "court": 45,
+        "health": 55,
+        "heir": 50
+      },
+      "accessionAge": {
+        "min": 10,
+        "max": 38,
+        "mean": 23
+      },
+      "routes": {
+        "installed": 0.08,
+        "hereditary": 0.77,
+        "brother": 0.15
+      },
+      "stats": {
+        "survive5": 92,
+        "survive10": 92,
+        "assassinatedPct": 8,
+        "deposedPct": 0
+      },
+      "tags": [
+        "middle"
+      ],
+      "sources": [
+        "Wikipedia: フランス君主一覧",
+        "Wikipedia: ヴァロワ朝",
+        "人数：フィリップ6世〜アンリ3世の13人",
+        "暗殺：アンリ3世（1589年、ジャック・クレマンによる）。百年戦争・ユグノー戦争を含む",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "bourbon",
+      "label": "ブルボン朝",
+      "from": 1589,
+      "to": 1792,
+      "rulerCount": 5,
+      "avgReign": 41,
+      "annual": {
+        "assassination": 0.005,
+        "deposition": 0.005,
+        "war": 0.1,
+        "rebellion": 0.03,
+        "plague": 0.03,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 45,
+        "military": 65,
+        "popularity": 50,
+        "court": 55,
+        "health": 60,
+        "heir": 55
+      },
+      "accessionAge": {
+        "min": 4,
+        "max": 35,
+        "mean": 14
+      },
+      "routes": {
+        "hereditary": 1
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 100,
+        "assassinatedPct": 20,
+        "deposedPct": 20
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia: フランス君主一覧",
+        "Wikipedia: ブルボン朝",
+        "人数：アンリ4世〜ルイ16世の5人（復古王政は除く）",
+        "暗殺：アンリ4世（1610年）。廃位：ルイ16世（1792年、のち処刑）",
+        "即位年齢：ルイ13世8歳、ルイ14世4歳、ルイ15世5歳",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}

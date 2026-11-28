@@ -1,0 +1,118 @@
+import { useRef, useState } from 'react';
+import { reignLength } from '../engine/stats';
+import { fillTemplate } from '../engine/text';
+import type { Dynasty, GameState, Period, PosthumousTitle } from '../engine/types';
+import { shareText } from '../share';
+import { dominantDeedLabel, ENDING_LABELS } from './labels';
+
+interface Props {
+  state: GameState;
+  dynasty: Dynasty;
+  period: Period;
+  title: PosthumousTitle;
+  rulerTotal: number;
+  onRestart: () => void;
+}
+
+export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, onRestart }: Props) {
+  const [copyMsg, setCopyMsg] = useState<string | null>(null);
+  const shareRef = useRef<HTMLTextAreaElement>(null);
+  const share = shareText(s, title, dynasty.name, rulerTotal);
+  const ending = s.ending;
+  const tendency = dominantDeedLabel(s);
+  const events = s.log.filter((e) => e.kind === 'event');
+  // 選択で治世が終わったときは、その結果文が結末の文と同じなので年表からは外す
+  const last = events.at(-1);
+  const timeline = ending && last && last.text === ending.text ? events.slice(0, -1) : events;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(share);
+      setCopyMsg('コピーしました');
+    } catch {
+      shareRef.current?.select();
+      setCopyMsg('自動でコピーできませんでした。選択されたテキストをコピーしてください');
+    }
+  };
+
+  return (
+    <main className="screen result-screen">
+      <p className="kicker">
+        {dynasty.name}の第{s.accession.ordinal}代君主　{s.regnalName}は
+      </p>
+      <h1 className="call-name">{title.callName}</h1>
+      <p className="recorded">として歴史に記録された。</p>
+      {title.fullShigo && <p className="full-shigo">{title.fullShigo}</p>}
+      {title.shigoLength !== undefined && <p className="shigo-length">諡号は{title.shigoLength}字に達した。</p>}
+
+      <dl className="facts">
+        <div>
+          <dt>在位</dt>
+          <dd>
+            {reignLength(s)}年（{s.accession.year}〜{ending?.year ?? s.year}年）
+          </dd>
+        </div>
+        <div>
+          <dt>享年</dt>
+          <dd>{ending?.age ?? s.age}歳</dd>
+        </div>
+        {ending && (
+          <div>
+            <dt>終わり方</dt>
+            <dd>{ENDING_LABELS[ending.kind]}</dd>
+          </div>
+        )}
+        <div>
+          <dt>治世の傾向</dt>
+          <dd>{tendency ?? '特になし'}</dd>
+        </div>
+      </dl>
+      {ending && <p className="ending-text">{fillTemplate(ending.text, s, dynasty)}</p>}
+
+      <section className="block" aria-label="統計との比較">
+        <h2>統計との比較</h2>
+        <ul className="stats">
+          <li>あなたの在位：{reignLength(s)}年</li>
+          <li>
+            {period.label}の平均在位：{period.avgReign}年
+          </li>
+          <li>同時代に暗殺された君主：{period.stats.assassinatedPct}%</li>
+        </ul>
+      </section>
+
+      <section className="block" aria-label="年表">
+        <h2>主な出来事</h2>
+        {timeline.length === 0 ? (
+          <p className="muted">記録に残る出来事はなかった。</p>
+        ) : (
+          <ol className="timeline">
+            {timeline.map((e, i) => (
+              <li key={i}>
+                <span className="log-year">{e.year}年</span>
+                <span>{fillTemplate(e.text, s, dynasty)}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
+      <section className="block" aria-label="シェア">
+        <h2>記録を残す</h2>
+        <textarea ref={shareRef} className="share" readOnly value={share} rows={6} />
+        <div className="actions">
+          <button type="button" onClick={() => void copy()}>
+            テキストをコピー
+          </button>
+          {copyMsg && (
+            <p className="copy-msg" role="status">
+              {copyMsg}
+            </p>
+          )}
+          <button type="button" className="primary" onClick={onRestart}>
+            もう一度即位する
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}

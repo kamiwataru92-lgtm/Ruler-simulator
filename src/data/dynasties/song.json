@@ -1,0 +1,115 @@
+{
+  "id": "song",
+  "name": "宋",
+  "region": "china",
+  "surname": "趙",
+  "convention": "china_byogo",
+  "shigoBaseLength": 12,
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "north",
+      "label": "北宋",
+      "from": 960,
+      "to": 1126,
+      "rulerCount": 9,
+      "avgReign": 19,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.006,
+        "war": 0.1,
+        "rebellion": 0.03,
+        "plague": 0.02,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 65,
+        "military": 40,
+        "popularity": 60,
+        "court": 60,
+        "health": 60,
+        "heir": 50
+      },
+      "accessionAge": {
+        "min": 9,
+        "max": 37,
+        "mean": 24
+      },
+      "routes": {
+        "founder": 0.11,
+        "hereditary": 0.56,
+        "brother": 0.22,
+        "installed": 0.11
+      },
+      "stats": {
+        "survive5": 78,
+        "survive10": 78,
+        "assassinatedPct": 0,
+        "deposedPct": 11
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: 宋 (王朝)（皇帝一覧）",
+        "Wikipedia (en): List of emperors of the Song dynasty（2026-11-28確認：北宋9・南宋9）",
+        "宋史（本紀）",
+        "人数：太祖〜欽宗の9人",
+        "暗殺なし（太祖の「斧声燭影」は風聞として数えない）。強制退位：徽宗（金の侵攻による譲位）。欽宗は靖康の変で拉致（亡国）",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "south",
+      "label": "南宋",
+      "from": 1127,
+      "to": 1279,
+      "rulerCount": 9,
+      "avgReign": 17,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.006,
+        "war": 0.12,
+        "rebellion": 0.04,
+        "plague": 0.03,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 55,
+        "military": 35,
+        "popularity": 50,
+        "court": 45,
+        "health": 55,
+        "heir": 35
+      },
+      "accessionAge": {
+        "min": 3,
+        "max": 42,
+        "mean": 20
+      },
+      "routes": {
+        "brother": 0.11,
+        "hereditary": 0.44,
+        "installed": 0.45
+      },
+      "stats": {
+        "survive5": 67,
+        "survive10": 56,
+        "assassinatedPct": 0,
+        "deposedPct": 11
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia: 南宋（皇帝一覧）",
+        "Wikipedia (en): List of emperors of the Song dynasty（2026-11-28確認）",
+        "宋史（本紀）",
+        "人数：高宗〜趙昺（衛王）の9人",
+        "強制退位：光宗（紹熙内禅）。恭帝は元に降伏、趙昺は厓山で入水（亡国）",
+        "即位年齢：恭帝・端宗・趙昺は幼帝",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}

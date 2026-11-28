@@ -1,0 +1,113 @@
+{
+  "id": "han",
+  "name": "漢",
+  "region": "china",
+  "surname": "劉",
+  "convention": "china_shigo",
+  "namesFile": "china",
+  "periods": [
+    {
+      "id": "former",
+      "label": "前漢",
+      "from": -202,
+      "to": 8,
+      "rulerCount": 14,
+      "avgReign": 15,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.014,
+        "war": 0.06,
+        "rebellion": 0.03,
+        "plague": 0.02,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 55,
+        "military": 60,
+        "popularity": 55,
+        "court": 50,
+        "health": 60,
+        "heir": 50
+      },
+      "accessionAge": {
+        "min": 2,
+        "max": 50,
+        "mean": 18
+      },
+      "routes": {
+        "founder": 0.07,
+        "hereditary": 0.5,
+        "installed": 0.43
+      },
+      "stats": {
+        "survive5": 79,
+        "survive10": 57,
+        "assassinatedPct": 0,
+        "deposedPct": 21
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia: 前漢（皇帝一覧）",
+        "Wikipedia (en): List of emperors of the Han dynasty（2026-11-28確認：前漢15人のうち孺子嬰は皇帝でない注記付き）",
+        "史記・漢書（本紀）",
+        "人数：高祖〜平帝の14人（前少帝・後少帝・劉賀を含み、即位していない孺子嬰は除く）",
+        "廃位：前少帝・後少帝・劉賀。平帝の毒殺説は数えない",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    },
+    {
+      "id": "latter",
+      "label": "後漢",
+      "from": 25,
+      "to": 220,
+      "rulerCount": 14,
+      "avgReign": 14,
+      "annual": {
+        "assassination": 0.005,
+        "deposition": 0.01,
+        "war": 0.06,
+        "rebellion": 0.05,
+        "plague": 0.03,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 45,
+        "military": 45,
+        "popularity": 45,
+        "court": 30,
+        "health": 50,
+        "heir": 30
+      },
+      "accessionAge": {
+        "min": 0,
+        "max": 30,
+        "mean": 12
+      },
+      "routes": {
+        "founder": 0.07,
+        "hereditary": 0.43,
+        "installed": 0.5
+      },
+      "stats": {
+        "survive5": 64,
+        "survive10": 64,
+        "assassinatedPct": 7,
+        "deposedPct": 14
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia: 後漢（皇帝一覧）",
+        "Wikipedia (en): List of emperors of the Han dynasty（2026-11-28確認：後漢14人）",
+        "後漢書（本紀）",
+        "人数：光武帝〜献帝の14人（北郷侯劉懿を含む）",
+        "暗殺：質帝（梁冀による毒殺）。廃位：少帝弁・献帝（禅譲）",
+        "即位年齢：殤帝は生後百余日、沖帝2歳、質帝8歳など幼帝が多い",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合"
+      ]
+    }
+  ]
+}
