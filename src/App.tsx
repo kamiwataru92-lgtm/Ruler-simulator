@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { loadGameData } from './engine/data';
 import { advanceYear, fastForward, newGame } from './engine/game';
 import { confirmEra } from './engine/era';
@@ -23,6 +23,9 @@ function titleFor(s: GameState): PosthumousTitle {
   return posthumousTitle(s, d, DATA.names[d.namesFile], restoreRng(s.rngState));
 }
 
+// オートで1年進む間隔（ミリ秒）
+export const AUTO_INTERVAL_MS = 1000;
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>('title');
   const [game, setGame] = useState<GameState | null>(() => {
@@ -34,6 +37,7 @@ export default function App() {
     return pending.length === s.pending.length ? s : { ...s, pending };
   });
   const [title, setTitle] = useState<PosthumousTitle | null>(null);
+  const [auto, setAuto] = useState(false);
 
   const update = (s: GameState) => {
     saveGame(s);
@@ -43,6 +47,19 @@ export default function App() {
       setScreen('result');
     }
   };
+
+  // オート：出来事・改元・崩御で止まり（年を進めないだけ）、解決したらまた進む
+  const canAutoAdvance =
+    auto && screen === 'reign' && game !== null && !game.ending && game.pending.length === 0 && !game.eraPrompt;
+  useEffect(() => {
+    if (!canAutoAdvance || !game) return;
+    const t = setTimeout(() => update(advanceYear(game, DATA)), AUTO_INTERVAL_MS);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- game が変わるたびに次の1年を予約し直す
+  }, [canAutoAdvance, game]);
+  useEffect(() => {
+    if (screen !== 'reign') setAuto(false);
+  }, [screen]);
 
   const start = () => {
     clearGame();
@@ -98,6 +115,8 @@ export default function App() {
         state={game}
         dynasty={dynasty}
         event={ev}
+        auto={auto}
+        onToggleAuto={() => setAuto((a) => !a)}
         onChoose={(id) => ev && update(applyChoice(game, ev, id))}
         onNextYear={() => update(advanceYear(game, DATA))}
         onFastForward={() => update(fastForward(game, DATA, 10))}
@@ -105,5 +124,5 @@ export default function App() {
       />
     );
   }
-  return <div className={`app theme-${theme}`}>{body}</div>;
+  return <div className={`app theme-${theme}${screen === 'reign' && game && dynasty ? ' app-reign' : ''}`}>{body}</div>;
 }
