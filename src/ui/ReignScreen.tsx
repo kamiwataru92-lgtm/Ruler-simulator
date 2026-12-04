@@ -89,7 +89,9 @@ export default function ReignScreen({
       <ParamBar state={s} />
       <section className="log-section">
         <h2 className="log-heading">治世の記録</h2>
-        <LogView state={s} dynasty={dynasty} />
+        <div className="log-box" role="region" aria-label="治世の記録（スクロールできます）" tabIndex={0}>
+          <LogView state={s} dynasty={dynasty} />
+        </div>
       </section>
       {sheetOpen && (
         <>

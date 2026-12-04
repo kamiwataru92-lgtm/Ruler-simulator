@@ -109,6 +109,29 @@ describe('UI flow', () => {
     expect(screen.getByText(`あなたの在位：${reignLength(s)}年`)).toBeTruthy();
   });
 
+  it('the result timeline scrolls inside its own box, so the sections below stay reachable', () => {
+    const data = loadGameData();
+    let s: GameState = newGame(data, 777);
+    for (let i = 0; i < 1000 && !s.ending; i++) {
+      s = fastForward(s, data, 200);
+      while (s.pending.length > 0 && !s.ending) {
+        const ev = data.events.find((e) => e.id === s.pending[0])!;
+        s = applyChoice(s, ev, ev.choices[0].id);
+      }
+    }
+    saveGame(s);
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+    fireEvent.click(screen.getByRole('button', { name: '続ける' }));
+    const box = screen.getByRole('region', { name: '主な出来事（スクロールできます）' });
+    expect(box.classList.contains('log-box')).toBe(true);
+    expect(box.querySelector('.timeline')).not.toBeNull();
+    expect(box.tabIndex).toBe(0);
+    // 枠のあとに統計・シェア・もう一度の操作が続く
+    const after = screen.getByRole('button', { name: 'もう一度即位する' });
+    expect(box.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('result timeline does not repeat the ending text of a choice that ended the reign', () => {
     const data = loadGameData();
     const s0 = newGame(data, 42);

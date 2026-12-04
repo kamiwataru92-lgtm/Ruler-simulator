@@ -194,4 +194,12 @@ describe('reign layout', () => {
     // 即位時の元号待ち（案が eraName に入っている）でも改元の文にしない
     expect(sheet.textContent).not.toContain('改元');
   });
+
+  it('the reign log scrolls inside its own box', () => {
+    startReign(settled(newGame(loadGameData(), 42)));
+    const box = screen.getByRole('region', { name: '治世の記録（スクロールできます）' });
+    expect(box.classList.contains('log-box')).toBe(true);
+    expect(box.querySelector('.log')).not.toBeNull();
+    expect(box.tabIndex).toBe(0);
+  });
 });
