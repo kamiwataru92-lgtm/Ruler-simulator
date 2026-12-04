@@ -98,14 +98,17 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
         {timeline.length === 0 ? (
           <p className="muted">記録に残る出来事はなかった。</p>
         ) : (
-          <ol className="timeline">
-            {timeline.map((e, i) => (
-              <li key={i}>
-                <span className="log-year">{e.year}年</span>
-                <span>{fillTemplate(e.text, s, dynasty)}</span>
-              </li>
-            ))}
-          </ol>
+          // 年表が長くても下の統計・操作に届くよう、年表は枠の中だけでスクロールする
+          <div className="log-box" role="region" aria-label="主な出来事（スクロールできます）" tabIndex={0}>
+            <ol className="timeline">
+              {timeline.map((e, i) => (
+                <li key={i}>
+                  <span className="log-year">{e.year}年</span>
+                  <span>{fillTemplate(e.text, s, dynasty)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         )}
       </section>
 

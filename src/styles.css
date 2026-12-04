@@ -693,3 +693,21 @@ button:disabled {
     }
   }
 }
+
+/* 記録・年表は枠の中だけでスクロールする（ページのスクロールとは別） */
+.log-box {
+  max-height: 45vh;
+  max-height: 45dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--paper-deep);
+  border-radius: 2px;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 85%, #fff);
+}
+.log-box:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
