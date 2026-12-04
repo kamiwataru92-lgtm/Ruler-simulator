@@ -31,6 +31,7 @@ describe('UI flow', () => {
     vi.spyOn(Date, 'now').mockReturnValue(20261128);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '即位する' }));
+    fireEvent.click(screen.getByRole('button', { name: 'スキップ' }));
     expect(screen.getByText(/歴代\d+人の君主のうちの1人/)).toBeTruthy();
     fireEvent.click(
       screen.queryByRole('button', { name: 'この元号で治世を始める' }) ??
@@ -38,10 +39,17 @@ describe('UI flow', () => {
     );
 
     let reached = false;
+    let sawDeathCard = false;
     for (let i = 0; i < 2000; i++) {
       if (screen.queryByText(/として歴史に記録された/)) {
         reached = true;
         break;
+      }
+      const cont = screen.queryByRole('button', { name: '続ける' });
+      if (cont) {
+        sawDeathCard = true;
+        fireEvent.click(cont);
+        continue;
       }
       const eraCard = screen.queryByRole('dialog', { name: '元号を定める' });
       const card = screen.queryByRole('dialog', { name: '出来事' });
@@ -55,6 +63,7 @@ describe('UI flow', () => {
       expect(loadGame()).not.toBeNull();
     }
     expect(reached).toBe(true);
+    expect(sawDeathCard).toBe(true);
     expect(screen.getByRole('button', { name: 'もう一度即位する' })).toBeTruthy();
     expect(screen.getByText(/あなたの在位：\d+年/)).toBeTruthy();
   });
@@ -95,6 +104,7 @@ describe('UI flow', () => {
     saveGame(s);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+    fireEvent.click(screen.getByRole('button', { name: '続ける' }));
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(expected);
     expect(screen.getByText(`あなたの在位：${reignLength(s)}年`)).toBeTruthy();
   });
@@ -160,6 +170,7 @@ describe('UI flow', () => {
     vi.spyOn(Date, 'now').mockReturnValue(4);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '即位する' }));
+    fireEvent.click(screen.getByRole('button', { name: 'スキップ' }));
     const card = screen.getByRole('region', { name: '元号を定める' });
     fireEvent.change(within(card).getByRole('textbox'), { target: { value: '天平感宝' } });
     fireEvent.click(within(card).getByRole('button', { name: 'この元号で治世を始める' }));

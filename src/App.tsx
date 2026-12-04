@@ -3,21 +3,25 @@ import { loadGameData } from './engine/data';
 import { advanceYear, currentPeriod, fastForward, newGame, skipYears } from './engine/game';
 import { confirmEra } from './engine/era';
 import { applyChoice } from './engine/events';
+import { endingHeadline } from './engine/info';
 import { posthumousTitle } from './engine/posthumous';
 import { restoreRng } from './engine/rng';
 import type { GameState, PosthumousTitle } from './engine/types';
 import { clearGame, loadGame, saveGame } from './save';
 import AccessionScreen from './ui/AccessionScreen';
 import { accessionPeriod, dynastyOf, rulerTotalOf, themeOf } from './ui/labels';
+import DeathCard from './ui/DeathCard';
 import ReignScreen from './ui/ReignScreen';
 import type { Speed } from './ui/SpeedControls';
 import ResultScreen from './ui/ResultScreen';
+import Roulette, { candidateOf, rouletteCandidates } from './ui/Roulette';
 import TitleScreen from './ui/TitleScreen';
 
 const DATA = loadGameData();
 const RULER_TOTAL = rulerTotalOf(DATA);
+const CANDIDATES = rouletteCandidates(DATA);
 
-type Screen = 'title' | 'accession' | 'reign' | 'result';
+type Screen = 'title' | 'roulette' | 'accession' | 'reign' | 'death' | 'result';
 
 function titleFor(s: GameState): PosthumousTitle {
   const d = dynastyOf(s, DATA);
@@ -46,7 +50,7 @@ export default function App() {
     setGame(s);
     if (s.ending) {
       setTitle(titleFor(s));
-      setScreen('result');
+      setScreen('death');
     }
   };
 
@@ -71,14 +75,14 @@ export default function App() {
     clearGame();
     setTitle(null);
     update(newGame(DATA, Date.now() >>> 0));
-    setScreen('accession');
+    setScreen('roulette');
   };
 
   const resume = () => {
     if (!game) return;
     if (game.ending) {
       setTitle(titleFor(game));
-      setScreen('result');
+      setScreen('death');
     } else {
       enterReign();
     }
@@ -89,6 +93,16 @@ export default function App() {
   let body;
   if (screen === 'title' || !game || !dynasty) {
     body = <TitleScreen canContinue={game !== null} onStart={start} onContinue={resume} />;
+  } else if (screen === 'roulette') {
+    body = (
+      <Roulette
+        candidates={CANDIDATES}
+        final={candidateOf(dynasty, accessionPeriod(game, dynasty))}
+        onDone={() => setScreen('accession')}
+      />
+    );
+  } else if (screen === 'death' && game.ending) {
+    body = <DeathCard headline={endingHeadline(game)} onContinue={() => setScreen('result')} />;
   } else if (screen === 'accession') {
     body = (
       <AccessionScreen

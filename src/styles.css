@@ -631,3 +631,59 @@ button:disabled {
   font-size: 0.9375rem;
   line-height: 1.45;
 }
+
+/* 即位ルーレット・崩御の知らせ */
+.roulette-screen,
+.death-card {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+.roulette-name {
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+.roulette-name.stopped {
+  color: var(--accent);
+}
+.roulette-period {
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+}
+.death-card {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  padding: 0 16px;
+  cursor: pointer;
+  background: var(--paper-deep);
+}
+.death-title {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.death-sub {
+  color: var(--ink-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .death-card {
+    animation: death-in 0.8s ease-out;
+  }
+  @keyframes death-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
