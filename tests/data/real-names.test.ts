@@ -56,3 +56,13 @@ describe('names are random and never reuse a real ruler name', () => {
     }
   });
 });
+
+describe('japanese posthumous names follow the 後 convention', () => {
+  it('real emperor years cover every name in the tsuigo pool and the famous ones', () => {
+    const y = data.names.japan.realEmperorYears ?? {};
+    for (const n of ['陽成', '醍醐', '後醍醐', '桓武', '聖武', '天智', '天武', '村上', '白河', '後白河']) expect(y[n], n).toBeTypeOf('number');
+    // 追号の素材のうち、実在の天皇の名と同じものはすべて年が分かっている（小松・深草は後小松・後深草の元の名）
+    const unknown = (data.names.japan.japanTsuigo ?? []).filter((n) => y[n] === undefined && y[`後${n}`] === undefined);
+    expect(unknown).toEqual(['桃園', '東山'].filter((n) => (data.names.japan.japanTsuigo ?? []).includes(n)));
+  });
+});
