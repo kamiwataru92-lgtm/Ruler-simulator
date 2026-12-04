@@ -98,14 +98,37 @@ function demotedCall(s: GameState, d: Dynasty, pool: NamePool, rng: Rng): string
   }
 }
 
+// 日本の天皇は一つの系統なので同じ名を二度使わない。実在の同名の天皇より後に即位したなら「後」を付ける
+// （後醍醐・後一条と同じ）。「後〇〇」も先に実在するなら、その名は使わずに別の名を選ぶ
 function japanCall(s: GameState, verdict: Verdict, shigo: string | undefined, pool: NamePool, rng: Rng): string {
+  const years = pool.realEmperorYears ?? {};
+  const acceded = s.accession.year;
+  const resolve = (base: string): string | undefined => {
+    const real = years[base];
+    if (real === undefined || acceded <= real) return base;
+    const go = `後${base}`;
+    const realGo = years[go];
+    return realGo !== undefined && acceded > realGo ? undefined : go;
+  };
+  // 候補を乱数の位置から一巡して、最初に使えるものを返す
+  const firstUsable = (bases: string[]): string | undefined => {
+    if (bases.length === 0) return undefined;
+    const start = rng.int(0, bases.length - 1);
+    for (let i = 0; i < bases.length; i++) {
+      const name = resolve(bases[(start + i) % bases.length]);
+      if (name) return name;
+    }
+    return undefined;
+  };
+
   if (verdict === 'great' && shigo) {
     const sh = pool.shigo ?? {};
-    const others = [...(sh.ordinary ?? []), ...DEED_ORDER.flatMap((k) => sh[k] ?? [])].filter((c) => c !== shigo);
-    const second = pick(others, rng);
-    if (second) return `${shigo}${second}天皇`;
+    const others = [...new Set([...(sh.ordinary ?? []), ...DEED_ORDER.flatMap((k) => sh[k] ?? [])])].filter((c) => c !== shigo);
+    const name = firstUsable(others.map((c) => `${shigo}${c}`));
+    if (name) return `${name}天皇`;
   }
-  return `${pick(pool.japanTsuigo ?? pool.given, rng) ?? s.regnalName}天皇`;
+  const name = firstUsable(pool.japanTsuigo ?? pool.given);
+  return `${name ?? s.regnalName}天皇`;
 }
 
 function westEpithet(s: GameState, verdict: Verdict, pool: NamePool, rng: Rng): string | undefined {

@@ -191,6 +191,47 @@ describe('posthumousTitle', () => {
     expect(d.callName).toMatch(/廃帝$/);
   });
 
+  describe('japan: 後 for a name already used by an earlier real emperor', () => {
+    const jp = makeDynasty({ name: '日本', region: 'japan', convention: 'japan' });
+    const at = (year: number, o: Parameters<typeof st>[0] = {}): GameState => {
+      const s = st(o);
+      return { ...s, accession: { ...s.accession, year } };
+    };
+    const years = { 陽成: 876, 醍醐: 897, 後醍醐: 1318, 村上: 946, 後村上: 1339, 桓武: 781 };
+
+    it('adds 後 only when the ruler acceded after the real emperor of that name', () => {
+      const pool: NamePool = { ...cn, japanTsuigo: ['陽成'], realEmperorYears: years };
+      expect(posthumousTitle(at(900), jp, pool, createRng(1)).callName).toBe('後陽成天皇');
+      expect(posthumousTitle(at(850), jp, pool, createRng(1)).callName).toBe('陽成天皇');
+      expect(posthumousTitle(at(876), jp, pool, createRng(1)).callName).toBe('陽成天皇');
+    });
+
+    it('re-picks when the 後 name is also taken by an earlier real emperor', () => {
+      const pool: NamePool = { ...cn, japanTsuigo: ['醍醐', '村上'], realEmperorYears: years };
+      for (let seed = 1; seed <= 50; seed++) {
+        // 1334年の即位：醍醐・後醍醐はどちらも先に実在するので使えない。村上は先にあるが後村上(1339)はまだ
+        expect(posthumousTitle(at(1334), jp, pool, createRng(seed)).callName).toBe('後村上天皇');
+      }
+    });
+
+    it('applies to the two-character names of great emperors too', () => {
+      const pool: NamePool = {
+        ...cn,
+        japanTsuigo: ['醍醐'],
+        shigo: { martial: ['桓'], ordinary: ['武'] },
+        realEmperorYears: years,
+      };
+      const g = posthumousTitle(at(800, { deeds: { martial: 70 } }), jp, pool, createRng(1));
+      expect(g.callName).toBe('後桓武天皇');
+    });
+
+    it('falls back to the personal name when every candidate is taken', () => {
+      const pool: NamePool = { ...cn, japanTsuigo: ['醍醐'], realEmperorYears: years };
+      const s = at(1334, { regnalName: '瑞仁' });
+      expect(posthumousTitle(s, jp, pool, createRng(1)).callName).toBe('瑞仁天皇');
+    });
+  });
+
   it('west epithet reflects verdict', () => {
     const base = { regnalName: 'シャルル9世' };
     const t = posthumousTitle(st({ ...base, tyranny: 60 }), france, wp, createRng(1));
