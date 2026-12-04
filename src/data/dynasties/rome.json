@@ -3,7 +3,7 @@
   "name": "ローマ帝国",
   "region": "west",
   "convention": "west",
-  "namesFile": "west",
+  "namesFile": "rome",
   "periods": [
     {
       "id": "principate",

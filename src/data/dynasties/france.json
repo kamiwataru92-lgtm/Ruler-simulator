@@ -3,7 +3,7 @@
   "name": "フランス王国",
   "region": "west",
   "convention": "west",
-  "namesFile": "west",
+  "namesFile": "france",
   "periods": [
     {
       "id": "capet",

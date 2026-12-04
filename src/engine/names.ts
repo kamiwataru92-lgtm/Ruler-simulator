@@ -19,6 +19,11 @@ export function generateRegnalName(d: Dynasty, pool: NamePool, _acc: Accession, 
 function buildRegnalName(d: Dynasty, pool: NamePool, rng: Rng): { name: string; given: string } {
   switch (d.region) {
     case 'west': {
+      // ローマ皇帝は「〇世」と数えなかったので、個人名・家名で呼ぶ
+      if (pool.romanPraenomina && pool.romanCognomina) {
+        const name = `${pick(pool.romanPraenomina, rng, 'romanPraenomina')}・${pick(pool.romanCognomina, rng, 'romanCognomina')}`;
+        return { name, given: name };
+      }
       const name = `${pick(pool.westNames ?? [], rng, 'westNames')}${1 + rng.int(0, 3)}世`;
       return { name, given: name };
     }
