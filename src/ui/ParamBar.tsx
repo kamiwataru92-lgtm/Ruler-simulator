@@ -1,16 +1,10 @@
 import type { GameState } from '../engine/types';
 import { PARAM_LABELS, PARAM_ORDER } from './labels';
 
+// 数値カード：6項目を3列×2行、細いバー付き
 export default function ParamBar({ state: s }: { state: GameState }) {
   return (
-    <header className="param-bar">
-      <div className="param-head">
-        <span className="ruler">{s.regnalName}</span>
-        <span className="when">
-          {s.eraName && `${s.eraName}　`}西暦{s.year}年・在位{s.reignYear}年目・{s.age}歳
-        </span>
-        {s.flags.includes('regent') && <span className="badge">摂政あり</span>}
-      </div>
+    <section className="stats-card" aria-label="国の数値">
       <ul className="params">
         {PARAM_ORDER.map((k) => {
           const v = s.params[k];
@@ -25,6 +19,6 @@ export default function ParamBar({ state: s }: { state: GameState }) {
           );
         })}
       </ul>
-    </header>
+    </section>
   );
 }

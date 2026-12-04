@@ -1,18 +1,17 @@
 import { fillTemplate } from '../engine/text';
 import type { Dynasty, GameState } from '../engine/types';
 
+// 新しい順。左列にその記録のときの年齢（同じ年が続くときは最初の行にだけ出す）
 export default function LogView({ state: s, dynasty }: { state: GameState; dynasty: Dynasty }) {
+  const ageAt = (reignYear: number) => s.age - (s.reignYear - reignYear);
+  const entries = s.log.map((e, i) => ({ e, i })).reverse();
   return (
     <ol className="log">
-      {s.log.map((e, i) => {
-        const newYear = i === 0 || s.log[i - 1].reignYear !== e.reignYear;
+      {entries.map(({ e, i }, n) => {
+        const firstOfYear = n === 0 || entries[n - 1].e.reignYear !== e.reignYear;
         return (
-          <li key={i} className={`log-${e.kind}`}>
-            {newYear && (
-              <span className="log-year">
-                在位{e.reignYear}年目（{e.year}年）
-              </span>
-            )}
+          <li key={i} className={`log-${e.kind}${firstOfYear ? ' log-new-year' : ''}`}>
+            <span className={`log-age${firstOfYear ? '' : ' repeat'}`}>{ageAt(e.reignYear)}歳</span>
             <span className="log-text">{fillTemplate(e.text, s, dynasty)}</span>
           </li>
         );

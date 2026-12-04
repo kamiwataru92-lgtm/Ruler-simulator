@@ -35,6 +35,15 @@ describe('game data', () => {
     expect(validateGameData(d).length).toBeGreaterThan(0);
   });
 
+  it('rejects a period whose avgReign is not positive', () => {
+    for (const v of [0, -3]) {
+      const d = clone();
+      d.dynasties[0].periods[0].avgReign = v;
+      const errs = validateGameData(d);
+      expect(errs.some((e) => e.includes(`period ${d.dynasties[0].periods[0].id}: avgReign must be > 0`))).toBe(true);
+    }
+  });
+
   it('detects missing names file', () => {
     const d = clone();
     d.dynasties[0].namesFile = 'missing';
@@ -99,7 +108,7 @@ describe('period and dynasty hardening', () => {
 
   it('allows japan and west dynasties without surname', () => {
     const d = clone();
-    for (const dy of d.dynasties) if (dy.convention === 'japan' || dy.convention === 'west') delete dy.surname;
+    for (const dy of d.dynasties) if (dy.convention === 'japan' || dy.convention === 'west' || dy.convention === 'rome') delete dy.surname;
     expect(validateGameData(d).some((e) => e.includes('surname'))).toBe(false);
   });
 });
@@ -156,5 +165,60 @@ describe('event field validation', () => {
     const errs = validateGameData(d);
     expect(errs.some((e) => e.includes('periodTag') && e.includes('cahos'))).toBe(true);
     expect(errs.some((e) => e.includes('"chaos"'))).toBe(false);
+  });
+});
+
+describe('capitals coverage', () => {
+  const ming = (d: GameData) => d.dynasties.find((x) => x.id === 'ming')!.periods[0];
+
+  it('every real period has capitals covering from..to', () => {
+    for (const dy of loadGameData().dynasties) {
+      for (const p of dy.periods) {
+        expect(p.capitals.length, `${dy.id}/${p.id}`).toBeGreaterThan(0);
+        expect(p.capitals[0].from).toBe(p.from);
+        expect(p.capitals[p.capitals.length - 1].to).toBe(p.to);
+      }
+    }
+  });
+
+  it('detects missing capitals', () => {
+    const d = clone();
+    ming(d).capitals = [];
+    expect(validateGameData(d).some((e) => e.includes('ming') && e.includes('capitals'))).toBe(true);
+  });
+
+  it('detects a gap between capitals', () => {
+    const d = clone();
+    const p = ming(d);
+    p.capitals = [
+      { from: p.from, to: 1400, name: '応天府', modern: '南京' },
+      { from: 1402, to: p.to, name: '北京', modern: '北京' },
+    ];
+    expect(validateGameData(d).some((e) => e.includes('capitals'))).toBe(true);
+  });
+
+  it('detects overlapping or unsorted capitals', () => {
+    const d = clone();
+    const p = ming(d);
+    p.capitals = [
+      { from: 1421, to: p.to, name: '北京', modern: '北京' },
+      { from: p.from, to: 1420, name: '応天府', modern: '南京' },
+    ];
+    expect(validateGameData(d).some((e) => e.includes('capitals'))).toBe(true);
+  });
+
+  it('detects capitals not matching the period bounds', () => {
+    const d = clone();
+    const p = ming(d);
+    p.capitals = [{ from: p.from + 1, to: p.to - 1, name: '北京', modern: '北京' }];
+    const errs = validateGameData(d).filter((e) => e.includes('capitals'));
+    expect(errs.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('detects empty capital names', () => {
+    const d = clone();
+    const p = ming(d);
+    p.capitals = [{ from: p.from, to: p.to, name: '', modern: '北京' }];
+    expect(validateGameData(d).some((e) => e.includes('capitals'))).toBe(true);
   });
 });

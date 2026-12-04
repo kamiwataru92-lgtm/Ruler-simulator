@@ -8,9 +8,10 @@ interface Props {
   onChoose: (choiceId: string) => void;
 }
 
+// 中身だけ。外枠（下に固定したシート、role="dialog"）は ReignScreen が付ける
 export default function EventCard({ state, dynasty, event, onChoose }: Props) {
   return (
-    <section className="event-card" aria-label="出来事">
+    <div className="event-card">
       <p className="event-text">{fillTemplate(event.text, state, dynasty)}</p>
       <div className="choices">
         {event.choices.map((c) => (
@@ -19,6 +20,6 @@ export default function EventCard({ state, dynasty, event, onChoose }: Props) {
           </button>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

@@ -10,7 +10,8 @@ import west from '../../src/data/names/france.json';
 const cn = china as NamePool;
 const wp = west as NamePool;
 const tang = makeDynasty({ shigoBaseLength: 7 });
-const rome = makeDynasty({ id: 'rome', name: 'ローマ', region: 'west', convention: 'west', namesFile: 'west' });
+const france = makeDynasty({ id: 'france', name: 'フランス', region: 'west', convention: 'west', namesFile: 'france' });
+const rome = makeDynasty({ id: 'rome', name: 'ローマ帝国', region: 'west', convention: 'rome', namesFile: 'rome' });
 
 function st(o: {
   ending?: EndingKind;
@@ -192,14 +193,51 @@ describe('posthumousTitle', () => {
 
   it('west epithet reflects verdict', () => {
     const base = { regnalName: 'シャルル9世' };
-    const t = posthumousTitle(st({ ...base, tyranny: 60 }), rome, wp, createRng(1));
+    const t = posthumousTitle(st({ ...base, tyranny: 60 }), france, wp, createRng(1));
     expect(wp.epithets!.tyrant).toContain(t.epithet);
     expect(t.callName).toBe(`シャルル9世 ${t.epithet}`);
-    const d = posthumousTitle(st({ ...base, ending: 'deposed' }), rome, wp, createRng(1));
+    const d = posthumousTitle(st({ ...base, ending: 'deposed' }), france, wp, createRng(1));
     expect(wp.epithets!.demoted).toContain(d.epithet);
     expect(d.demoted).toBe(true);
-    const g = posthumousTitle(st({ ...base, deeds: { martial: 70 } }), rome, wp, createRng(1));
+    const g = posthumousTitle(st({ ...base, deeds: { martial: 70 } }), france, wp, createRng(1));
     expect(g.verdict).toBe('great');
     expect(wp.epithets!.martial ?? wp.epithets!.great).toContain(g.epithet);
+  });
+
+  describe('roman emperors get a posthumous fate instead of an epithet', () => {
+    const base = { regnalName: 'ガイウス・セウェルス' };
+    it('great → deified as 神君', () => {
+      const t = posthumousTitle(st({ ...base, deeds: { civil: 70 } }), rome, wp, createRng(1));
+      expect(t.verdict).toBe('great');
+      expect(t.romanFate).toBe('deified');
+      expect(t.callName).toBe('神君ガイウス・セウェルス');
+      expect(t.epithet).toBeUndefined();
+    });
+    it('ordinary and tragic → nothing', () => {
+      for (const o of [st(base), st({ ...base, ending: 'assassinated' })]) {
+        const t = posthumousTitle(o, rome, wp, createRng(1));
+        expect(['ordinary', 'tragic']).toContain(t.verdict);
+        expect(t.romanFate).toBe('none');
+        expect(t.callName).toBe('ガイウス・セウェルス');
+        expect(t.epithet).toBeUndefined();
+      }
+    });
+    it('tyrant and demoted → damnatio memoriae', () => {
+      const t = posthumousTitle(st({ ...base, tyranny: 60 }), rome, wp, createRng(1));
+      expect(t.verdict).toBe('tyrant');
+      expect(t.romanFate).toBe('damnatio');
+      expect(t.callName).toBe('ガイウス・セウェルス');
+      const d = posthumousTitle(st({ ...base, ending: 'deposed' }), rome, wp, createRng(1));
+      expect(d.verdict).toBe('demoted');
+      expect(d.demoted).toBe(true);
+      expect(d.romanFate).toBe('damnatio');
+      expect(d.callName).toBe('ガイウス・セウェルス');
+      expect(d.epithet).toBeUndefined();
+    });
+    it('france keeps epithets and has no roman fate', () => {
+      const t = posthumousTitle(st({ regnalName: 'シャルル9世' }), france, wp, createRng(1));
+      expect(t.romanFate).toBeUndefined();
+      expect(t.epithet).toBeDefined();
+    });
   });
 });

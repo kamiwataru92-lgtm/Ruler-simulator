@@ -47,6 +47,7 @@ export function makePeriod(overrides: Partial<Period> = {}): Period {
     stats: { survive5: 80, survive10: 60, assassinatedPct: 5, deposedPct: 5 },
     tags: [],
     sources: [],
+    capitals: [{ from: 600, to: 900, name: '長安', modern: '西安' }],
     ...overrides,
   };
 }

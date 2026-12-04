@@ -1,4 +1,13 @@
-import type { Dynasty, GameEvent, NamingConvention, ParamKey, PosthumousTitle, DeedKey, RiskKey } from './types';
+import type {
+  Dynasty,
+  GameEvent,
+  NamingConvention,
+  ParamKey,
+  Period,
+  PosthumousTitle,
+  DeedKey,
+  RiskKey,
+} from './types';
 
 export interface NamePool {
   given: string[];
@@ -58,6 +67,24 @@ const STAT_KEYS = ['survive5', 'survive10', 'assassinatedPct', 'deposedPct'] as 
 const SURNAME_CONVENTIONS: NamingConvention[] = ['china_shigo', 'china_byogo', 'china_byogo_or_era', 'korea'];
 const RISK_KEYS: RiskKey[] = ['assassination', 'deposition', 'war', 'rebellion', 'plague', 'famine'];
 
+function checkCapitals(p: Period, at: string, errs: string[]): void {
+  const caps = p.capitals ?? [];
+  if (caps.length === 0) {
+    errs.push(`${at}: capitals is empty`);
+    return;
+  }
+  if (caps[0].from !== p.from) errs.push(`${at}: capitals must start at ${p.from} (${caps[0].from})`);
+  const last = caps[caps.length - 1];
+  if (last.to !== p.to) errs.push(`${at}: capitals must end at ${p.to} (${last.to})`);
+  caps.forEach((c, i) => {
+    if (!c.name || !c.modern) errs.push(`${at}: capitals[${i}] needs name and modern`);
+    if (c.from > c.to) errs.push(`${at}: capitals[${i}] from > to`);
+    if (i > 0 && c.from !== caps[i - 1].to + 1) {
+      errs.push(`${at}: capitals[${i}] must start right after capitals[${i - 1}] (${c.from})`);
+    }
+  });
+}
+
 export function validateGameData(d: GameData): string[] {
   const errs: string[] = [];
   const dynastyIds = new Set<string>();
@@ -87,6 +114,7 @@ export function validateGameData(d: GameData): string[] {
         errs.push(`${at}: ordinalStart must be a positive integer (${p.ordinalStart})`);
       }
       if (!(p.rulerCount > 0)) errs.push(`${at}: rulerCount must be > 0`);
+      if (!(p.avgReign > 0)) errs.push(`${at}: avgReign must be > 0`);
       if (p.sources.length === 0) errs.push(`${at}: sources is empty`);
       for (const k of PARAM_KEYS) {
         const v = p.startParams[k];
@@ -110,6 +138,7 @@ export function validateGameData(d: GameData): string[] {
       if (!(min <= mean && mean <= max)) {
         errs.push(`${at}: accessionAge must satisfy min <= mean <= max (${min}, ${mean}, ${max})`);
       }
+      checkCapitals(p, at, errs);
       const routeSum = Object.values(p.routes).reduce((a, b) => a + (b ?? 0), 0);
       if (Math.abs(routeSum - 1) > 0.01) errs.push(`${at}: routes must sum to 1 (${routeSum})`);
     }

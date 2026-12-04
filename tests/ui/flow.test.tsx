@@ -9,7 +9,7 @@ import { fastForward, newGame } from '../../src/engine/game';
 import { posthumousTitle } from '../../src/engine/posthumous';
 import { restoreRng } from '../../src/engine/rng';
 import { reignLength } from '../../src/engine/stats';
-import type { GameState } from '../../src/engine/types';
+import type { GameState, PosthumousTitle } from '../../src/engine/types';
 import ResultScreen from '../../src/ui/ResultScreen';
 import { loadGame, saveGame } from '../../src/save';
 
@@ -31,6 +31,7 @@ describe('UI flow', () => {
     vi.spyOn(Date, 'now').mockReturnValue(20261128);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '即位する' }));
+    fireEvent.click(screen.getByRole('button', { name: 'スキップ' }));
     expect(screen.getByText(/歴代\d+人の君主のうちの1人/)).toBeTruthy();
     fireEvent.click(
       screen.queryByRole('button', { name: 'この元号で治世を始める' }) ??
@@ -38,23 +39,31 @@ describe('UI flow', () => {
     );
 
     let reached = false;
+    let sawDeathCard = false;
     for (let i = 0; i < 2000; i++) {
       if (screen.queryByText(/として歴史に記録された/)) {
         reached = true;
         break;
       }
-      const eraCard = screen.queryByRole('region', { name: '元号を定める' });
-      const card = screen.queryByRole('region', { name: '出来事' });
+      const cont = screen.queryByRole('button', { name: '続ける' });
+      if (cont) {
+        sawDeathCard = true;
+        fireEvent.click(cont);
+        continue;
+      }
+      const eraCard = screen.queryByRole('dialog', { name: '元号を定める' });
+      const card = screen.queryByRole('dialog', { name: '出来事' });
       if (eraCard) {
         fireEvent.click(within(eraCard).getByRole('button'));
       } else if (card) {
         fireEvent.click(within(card).getAllByRole('button')[0]);
       } else {
-        fireEvent.click(screen.getByRole('button', { name: '次の年へ' }));
+        fireEvent.click(screen.getByRole('button', { name: '次へ»' }));
       }
       expect(loadGame()).not.toBeNull();
     }
     expect(reached).toBe(true);
+    expect(sawDeathCard).toBe(true);
     expect(screen.getByRole('button', { name: 'もう一度即位する' })).toBeTruthy();
     expect(screen.getByText(/あなたの在位：\d+年/)).toBeTruthy();
   });
@@ -64,7 +73,7 @@ describe('UI flow', () => {
     saveGame(settled(newGame(data, 42)));
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
-    expect(screen.getByRole('button', { name: '次の年へ' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '次へ»' })).toBeTruthy();
     expect(screen.getByText('国庫')).toBeTruthy();
   });
 
@@ -74,8 +83,9 @@ describe('UI flow', () => {
     saveGame({ ...s, pending: ['no-such-event'] });
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
-    fireEvent.click(screen.getByRole('button', { name: '次の年へ' }));
-    expect(loadGame()?.year).toBe(s.year + 1);
+    expect(screen.queryByRole('dialog', { name: '出来事' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '次へ»' }));
+    expect(loadGame()!.year).toBeGreaterThan(s.year);
   });
 
   it('resuming an ended game shows the same call name as posthumousTitle', () => {
@@ -94,6 +104,7 @@ describe('UI flow', () => {
     saveGame(s);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+    fireEvent.click(screen.getByRole('button', { name: '続ける' }));
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(expected);
     expect(screen.getByText(`あなたの在位：${reignLength(s)}年`)).toBeTruthy();
   });
@@ -126,6 +137,52 @@ describe('UI flow', () => {
     expect(screen.getByText('橋を架けた。')).toBeTruthy();
   });
 
+  it('scrolls to the top whenever the screen changes', () => {
+    const scrollTo = vi.fn();
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, value: { scrollTo } });
+    try {
+      saveGame(settled(newGame(loadGameData(), 42)));
+      render(<App />);
+      scrollTo.mockClear();
+      fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    } finally {
+      Reflect.deleteProperty(document, 'scrollingElement');
+    }
+  });
+
+  describe('roman posthumous fate on the result screen', () => {
+    const data = loadGameData();
+    const rome = data.dynasties.find((x) => x.id === 'rome')!;
+    const s0 = newGame(data, 42, { dynastyId: 'rome' });
+    const s: GameState = { ...s0, ending: { kind: 'natural', year: s0.year, age: s0.age, text: '静かに息を引き取った。' } };
+    const show = (title: PosthumousTitle) =>
+      render(
+        <ResultScreen state={s} dynasty={rome} period={rome.periods[0]} title={title} rulerTotal={1} onRestart={() => {}} />,
+      );
+
+    it('deified: joined the gods', () => {
+      show({ callName: '神君ガイウス', demoted: false, verdict: 'great', romanFate: 'deified' });
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('神君ガイウス');
+      expect(screen.getByText('として神々の列に加えられた。')).toBeTruthy();
+      expect(screen.queryByText('として歴史に記録された。')).toBeNull();
+    });
+
+    it('none: recorded in history as usual', () => {
+      show({ callName: 'ガイウス', demoted: false, verdict: 'ordinary', romanFate: 'none' });
+      expect(screen.getByText('として歴史に記録された。')).toBeTruthy();
+    });
+
+    it('damnatio: the name is struck through and erased from inscriptions', () => {
+      show({ callName: 'ガイウス', demoted: true, verdict: 'demoted', romanFate: 'damnatio' });
+      const h1 = screen.getByRole('heading', { level: 1 });
+      expect(h1.textContent).toBe('ガイウス');
+      expect(h1.querySelector('s')).not.toBeNull();
+      expect(screen.getByText('元老院は記録抹殺刑を決議した。碑文からあなたの名前が削られた。')).toBeTruthy();
+      expect(screen.queryByText('として歴史に記録された。')).toBeNull();
+    });
+  });
+
   it('no continue button without a save', () => {
     render(<App />);
     expect(screen.queryByRole('button', { name: '続きから' })).toBeNull();
@@ -137,7 +194,7 @@ describe('UI flow', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
     // 即位画面ではなく治世画面から再開するが、元号待ちなので入力欄が出る
-    const card = screen.getByRole('region', { name: '元号を定める' });
+    const card = screen.getByRole('dialog', { name: '元号を定める' });
     const input = within(card).getByRole('textbox');
     fireEvent.change(input, { target: { value: 'abc' } });
     fireEvent.click(within(card).getByRole('button'));
@@ -148,7 +205,8 @@ describe('UI flow', () => {
     expect(loadGame()?.eraName).toBe('大楽');
     expect(loadGame()?.eraPrompt).toBeUndefined();
     expect(document.body.textContent).toContain('大楽　西暦');
-    expect(screen.getByRole('button', { name: '次の年へ' })).toBeTruthy();
+    expect(screen.queryByRole('dialog', { name: '元号を定める' })).toBeNull();
+    expect((screen.getByRole('button', { name: '次へ»' }) as HTMLButtonElement).disabled).toBe(false);
   });
 
   it('accession screen asks for the era and starts the reign with it', () => {
@@ -158,11 +216,13 @@ describe('UI flow', () => {
     vi.spyOn(Date, 'now').mockReturnValue(4);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '即位する' }));
+    fireEvent.click(screen.getByRole('button', { name: 'スキップ' }));
     const card = screen.getByRole('region', { name: '元号を定める' });
     fireEvent.change(within(card).getByRole('textbox'), { target: { value: '天平感宝' } });
     fireEvent.click(within(card).getByRole('button', { name: 'この元号で治世を始める' }));
     expect(loadGame()?.eraName).toBe('天平感宝');
-    expect(screen.getByRole('button', { name: '次の年へ' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '次へ»' })).toBeTruthy();
+    expect(screen.queryByRole('dialog', { name: '元号を定める' })).toBeNull();
   });
 
   it('kaigen during the reign asks for a new name that differs from the current one', () => {
@@ -176,7 +236,7 @@ describe('UI flow', () => {
     saveGame(s);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
-    const card = screen.getByRole('region', { name: '元号を定める' });
+    const card = screen.getByRole('dialog', { name: '元号を定める' });
     expect(card.textContent).toContain('大楽');
     const input = within(card).getByRole('textbox') as HTMLInputElement;
     expect(input.value).toBe('永楽');

@@ -1,30 +1,35 @@
 import { useEffect, useState } from 'react';
 import { loadGameData } from './engine/data';
-import { advanceYear, newGame, skipYears } from './engine/game';
+import { advanceYear, currentPeriod, fastForward, newGame, skipYears } from './engine/game';
 import { confirmEra } from './engine/era';
 import { applyChoice } from './engine/events';
+import { endingHeadline } from './engine/info';
 import { posthumousTitle } from './engine/posthumous';
 import { restoreRng } from './engine/rng';
 import type { GameState, PosthumousTitle } from './engine/types';
 import { clearGame, loadGame, saveGame } from './save';
 import AccessionScreen from './ui/AccessionScreen';
 import { accessionPeriod, dynastyOf, rulerTotalOf, themeOf } from './ui/labels';
+import DeathCard from './ui/DeathCard';
 import ReignScreen from './ui/ReignScreen';
+import type { Speed } from './ui/SpeedControls';
 import ResultScreen from './ui/ResultScreen';
+import Roulette, { candidateOf, rouletteCandidates } from './ui/Roulette';
 import TitleScreen from './ui/TitleScreen';
 
 const DATA = loadGameData();
 const RULER_TOTAL = rulerTotalOf(DATA);
+const CANDIDATES = rouletteCandidates(DATA);
 
-type Screen = 'title' | 'accession' | 'reign' | 'result';
+type Screen = 'title' | 'roulette' | 'accession' | 'reign' | 'death' | 'result';
 
 function titleFor(s: GameState): PosthumousTitle {
   const d = dynastyOf(s, DATA);
   return posthumousTitle(s, d, DATA.names[d.namesFile], restoreRng(s.rngState));
 }
 
-// オートで1年進む間隔（ミリ秒）
-export const AUTO_INTERVAL_MS = 1000;
+// 速度ごとの1年の長さ（ミリ秒）
+export const SPEED_MS: Record<Speed, number> = { 1: 3000, 2: 1500, 4: 750, 8: 375, 16: 187.5 };
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('title');
@@ -37,44 +42,54 @@ export default function App() {
     return pending.length === s.pending.length ? s : { ...s, pending };
   });
   const [title, setTitle] = useState<PosthumousTitle | null>(null);
-  const [auto, setAuto] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<Speed>(1);
+
+  // 画面が変わるたびにページの先頭へ戻す（jsdom には scrollingElement が無いので何もしない）
+  useEffect(() => {
+    document.scrollingElement?.scrollTo?.(0, 0);
+  }, [screen]);
 
   const update = (s: GameState) => {
     saveGame(s);
     setGame(s);
     if (s.ending) {
       setTitle(titleFor(s));
-      setScreen('result');
+      setScreen('death');
     }
   };
 
-  // オート：出来事・改元・崩御で止まり（年を進めないだけ）、解決したらまた進む
-  const canAutoAdvance =
-    auto && screen === 'reign' && game !== null && !game.ending && game.pending.length === 0 && !game.eraPrompt;
+  // 治世の時計：出来事・改元・崩御で止まり（年を進めないだけ。速度はそのまま）、解決したらまた進む
+  const canAdvance =
+    playing && screen === 'reign' && game !== null && !game.ending && game.pending.length === 0 && !game.eraPrompt;
   useEffect(() => {
-    if (!canAutoAdvance || !game) return;
-    const t = setTimeout(() => update(advanceYear(game, DATA)), AUTO_INTERVAL_MS);
+    if (!canAdvance || !game) return;
+    const t = setTimeout(() => update(advanceYear(game, DATA)), SPEED_MS[speed]);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- game が変わるたびに次の1年を予約し直す
-  }, [canAutoAdvance, game]);
-  useEffect(() => {
-    if (screen !== 'reign') setAuto(false);
-  }, [screen]);
+  }, [canAdvance, game, speed]);
+
+  // 治世画面に入るときは 1× で再生を始める
+  const enterReign = () => {
+    setPlaying(true);
+    setSpeed(1);
+    setScreen('reign');
+  };
 
   const start = () => {
     clearGame();
     setTitle(null);
     update(newGame(DATA, Date.now() >>> 0));
-    setScreen('accession');
+    setScreen('roulette');
   };
 
   const resume = () => {
     if (!game) return;
     if (game.ending) {
       setTitle(titleFor(game));
-      setScreen('result');
+      setScreen('death');
     } else {
-      setScreen('reign');
+      enterReign();
     }
   };
 
@@ -83,6 +98,16 @@ export default function App() {
   let body;
   if (screen === 'title' || !game || !dynasty) {
     body = <TitleScreen canContinue={game !== null} onStart={start} onContinue={resume} />;
+  } else if (screen === 'roulette') {
+    body = (
+      <Roulette
+        candidates={CANDIDATES}
+        final={candidateOf(dynasty, accessionPeriod(game, dynasty))}
+        onDone={() => setScreen('accession')}
+      />
+    );
+  } else if (screen === 'death' && game.ending) {
+    body = <DeathCard headline={endingHeadline(game)} onContinue={() => setScreen('result')} />;
   } else if (screen === 'accession') {
     body = (
       <AccessionScreen
@@ -90,10 +115,10 @@ export default function App() {
         dynasty={dynasty}
         period={accessionPeriod(game, dynasty)}
         rulerTotal={RULER_TOTAL}
-        onBegin={() => setScreen('reign')}
+        onBegin={enterReign}
         onConfirmEra={(name) => {
           update(confirmEra(game, name));
-          setScreen('reign');
+          enterReign();
         }}
       />
     );
@@ -114,15 +139,21 @@ export default function App() {
       <ReignScreen
         state={game}
         dynasty={dynasty}
+        period={currentPeriod(game, DATA)}
         event={ev}
-        auto={auto}
-        onToggleAuto={() => setAuto((a) => !a)}
+        playing={playing}
+        speed={speed}
+        onTogglePlay={() => setPlaying((p) => !p)}
+        onSpeed={(v) => {
+          setSpeed(v);
+          setPlaying(true);
+        }}
+        onNext={() => update(fastForward(game, DATA, 50))}
+        onSkip10={() => update(skipYears(game, DATA, 10))}
         onChoose={(id) => ev && update(applyChoice(game, ev, id))}
-        onNextYear={() => update(advanceYear(game, DATA))}
-        onFastForward={() => update(skipYears(game, DATA, 10))}
         onConfirmEra={(name) => update(confirmEra(game, name))}
       />
     );
   }
-  return <div className={`app theme-${theme}${screen === 'reign' && game && dynasty ? ' app-reign' : ''}`}>{body}</div>;
+  return <div className={`app theme-${theme}`}>{body}</div>;
 }
