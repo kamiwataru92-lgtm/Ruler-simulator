@@ -115,6 +115,30 @@ export interface GameEvent {
   repeatable?: boolean;
   choices: Choice[];
 }
+export type PolicyCategory = 'war' | 'holdings' | 'build' | 'domestic' | 'diplomacy' | 'court';
+// 施策の結果。holdings は植民地・属国の増減（0 未満にはならない）
+export interface PolicyOutcome {
+  text: string;
+  effect: Effect & { holdings?: number };
+}
+// 施策（プレイヤーが国庫を使って自分から起こす行動）。条件は出来事と同じ考え方
+export interface Policy {
+  id: string;
+  category: PolicyCategory;
+  label: string;
+  description: string; // 効果のめやす
+  cost: number; // 国庫の点数
+  cooldown: number; // 使ったあと使えない年数
+  regions?: Region[];
+  dynasties?: string[];
+  periodTags?: string[];
+  minYear?: number;
+  maxYear?: number;
+  when?: GameEvent['when'];
+  chance?: 'military' | number; // 指定時は成否を判定する。'military' は軍事力で決まる
+  success: PolicyOutcome;
+  failure?: PolicyOutcome;
+}
 export interface Accession {
   dynastyId: string;
   periodId: string;

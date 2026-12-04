@@ -5,7 +5,11 @@ import type {
   NamingConvention,
   ParamKey,
   Period,
+  Policy,
+  PolicyCategory,
+  PolicyOutcome,
   PosthumousTitle,
+  Region,
   DeedKey,
   RiskKey,
 } from './types';
@@ -38,6 +42,7 @@ export interface GameData {
   dynasties: Dynasty[];
   names: Record<string, NamePool>;
   events: GameEvent[];
+  policies: Policy[];
 }
 
 const modules = import.meta.glob('../data/**/*.json', { eager: true }) as Record<
@@ -49,15 +54,17 @@ export function loadGameData(): GameData {
   const dynasties: Dynasty[] = [];
   const names: Record<string, NamePool> = {};
   const events: GameEvent[] = [];
+  const policies: Policy[] = [];
   for (const path of Object.keys(modules).sort()) {
     const data = modules[path].default;
-    const m = /\/data\/(dynasties|names|events)\/(.+)\.json$/.exec(path);
+    const m = /\/data\/(dynasties|names|events|policies)\/(.+)\.json$/.exec(path);
     if (!m) continue;
     if (m[1] === 'dynasties') dynasties.push(data as Dynasty);
     else if (m[1] === 'names') names[m[2]] = data as NamePool;
+    else if (m[1] === 'policies') policies.push(...(data as Policy[]));
     else events.push(...(data as GameEvent[]));
   }
-  return { dynasties, names, events };
+  return { dynasties, names, events, policies };
 }
 
 const BYOGO_KEYS = ['founder', 'great', 'reform', 'ordinary', 'tragic', 'fall'];
@@ -209,5 +216,77 @@ export function validateGameData(d: GameData): string[] {
       if (!periodTags.has(tag)) errs.push(`${at}: periodTag "${tag}" is not used by any period`);
     }
   }
+
+  const policyIds = new Set<string>();
+  for (const po of d.policies) {
+    const at = `policy ${po.id}`;
+    if (policyIds.has(po.id)) errs.push(`${at}: duplicate id`);
+    policyIds.add(po.id);
+    checkPolicy(po, at, dynastyIds, periodTags, errs);
+  }
   return errs;
+}
+
+const POLICY_CATEGORIES: PolicyCategory[] = ['war', 'holdings', 'build', 'domestic', 'diplomacy', 'court'];
+const REGIONS: Region[] = ['china', 'korea', 'japan', 'west'];
+// 治世が終わりうる施策は名前で予告する
+const ENDING_MARKS = ['（命がけ）', '（退位）'];
+
+function checkPolicy(po: Policy, at: string, dynastyIds: Set<string>, periodTags: Set<string>, errs: string[]): void {
+  if (!po.id) errs.push(`${at}: id is empty`);
+  if (!po.label) errs.push(`${at}: label is empty`);
+  if (!po.description) errs.push(`${at}: description is empty`);
+  if (!POLICY_CATEGORIES.includes(po.category)) errs.push(`${at}: unknown category "${String(po.category)}"`);
+  if (!(typeof po.cost === 'number' && po.cost > 0 && po.cost <= 100)) {
+    errs.push(`${at}: cost must be in (0, 100] (${String(po.cost)})`);
+  }
+  if (!(Number.isInteger(po.cooldown) && po.cooldown >= 1)) {
+    errs.push(`${at}: cooldown must be an integer >= 1 (${String(po.cooldown)})`);
+  }
+  for (const r of po.regions ?? []) if (!REGIONS.includes(r)) errs.push(`${at}: unknown region "${r}"`);
+  for (const id of po.dynasties ?? []) if (!dynastyIds.has(id)) errs.push(`${at}: unknown dynasty "${id}"`);
+  for (const tag of po.periodTags ?? []) {
+    if (!periodTags.has(tag)) errs.push(`${at}: periodTag "${tag}" is not used by any period`);
+  }
+  if (po.minYear !== undefined && po.maxYear !== undefined && po.minYear > po.maxYear) {
+    errs.push(`${at}: minYear > maxYear`);
+  }
+  const c = po.chance;
+  if (c !== undefined && c !== 'military' && !(typeof c === 'number' && c > 0 && c < 1)) {
+    errs.push(`${at}: chance must be 'military' or in (0, 1) (${String(c)})`);
+  }
+  if (c !== undefined && !po.failure) errs.push(`${at}: failure is required when chance is set`);
+  if (c === undefined && po.failure) errs.push(`${at}: failure without chance is never used`);
+  const outcomes: [string, PolicyOutcome | undefined][] = [
+    ['success', po.success],
+    ['failure', po.failure],
+  ];
+  for (const [name, o] of outcomes) {
+    if (!o) continue;
+    const oat = `${at} ${name}`;
+    if (!o.text) errs.push(`${oat}: text is empty`);
+    const fx = o.effect ?? {};
+    for (const [k, v] of Object.entries(fx.params ?? {})) {
+      if (!PARAM_KEYS.includes(k as ParamKey)) errs.push(`${oat}: unknown param "${k}"`);
+      if (!(typeof v === 'number' && Math.abs(v) <= 25)) errs.push(`${oat}: params.${k} must be within ±25 (${String(v)})`);
+    }
+    for (const [k, v] of Object.entries(fx.deeds ?? {})) {
+      if (!DEED_KEYS.includes(k)) errs.push(`${oat}: unknown deed "${k}"`);
+      if (!(typeof v === 'number' && v >= 0 && v <= 15)) errs.push(`${oat}: deeds.${k} must be 0-15 (${String(v)})`);
+    }
+    for (const k of ['tyranny', 'misrule'] as const) {
+      const v = fx[k];
+      if (v !== undefined && !(v >= 0 && v <= 30)) errs.push(`${oat}: ${k} must be 0-30 (${v})`);
+    }
+    if (fx.holdings !== undefined && !(Number.isInteger(fx.holdings) && Math.abs(fx.holdings) <= 3)) {
+      errs.push(`${oat}: holdings must be an integer within ±3 (${fx.holdings})`);
+    }
+    for (const r of fx.risk ?? []) {
+      if (!RISK_KEYS.includes(r.key)) errs.push(`${oat}: unknown risk "${String(r.key)}"`);
+      if (!(r.mult > 0 && r.years >= 1)) errs.push(`${oat}: risk ${r.key} needs mult > 0 and years >= 1`);
+    }
+    if (fx.ending && !ENDING_MARKS.some((m) => po.label.includes(m))) {
+      errs.push(`${at}: can end the reign, so the label must include ${ENDING_MARKS.join(' or ')}`);
+    }
+  }
 }
