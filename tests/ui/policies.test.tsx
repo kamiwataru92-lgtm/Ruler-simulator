@@ -147,6 +147,35 @@ describe('the 施策 sheet', () => {
     expect(within(group).getByRole('radio', { name: /中庸/ }).getAttribute('aria-checked')).toBe('false');
   });
 
+  it('locks play/pause and speed while open, and unlocks them on close', () => {
+    startReign(base());
+    openSheet();
+    // 開いている間は止まっている（再生ボタンは押せない）
+    const play = screen.getByRole('button', { name: '再生' }) as HTMLButtonElement;
+    expect(play.disabled).toBe(true);
+    for (const v of ['1×', '2×', '4×', '8×', '16×']) {
+      expect((screen.getByRole('button', { name: v }) as HTMLButtonElement).disabled, v).toBe(true);
+    }
+    expect((screen.getByRole('button', { name: '次へ»' }) as HTMLButtonElement).disabled).toBe(true);
+    closeSheet();
+    expect((screen.getByRole('button', { name: '一時停止' }) as HTMLButtonElement).disabled).toBe(false);
+    expect((screen.getByRole('button', { name: '4×' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('a policy that ends the reign closes the sheet and shows the death card, then the result', () => {
+    const s0 = base();
+    startReign({ ...s0, reignYear: 3 });
+    const dialog = openSheet();
+    fireEvent.click(within(dialog).getByRole('button', { name: /（退位）/ }));
+    const g = loadGame()!;
+    expect(g.ending?.kind).toBe('abdicated');
+    expect(screen.queryByRole('dialog', { name: '施策' })).toBeNull();
+    expect(document.querySelector('.death-card')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '続ける' }));
+    expect(document.querySelector('.death-card')).toBeNull();
+    expect(screen.getByRole('region', { name: '統計との比較' })).toBeTruthy();
+  });
+
   it('is disabled while an event sheet is open', () => {
     const s = base();
     startReign({ ...s, pending: [data.events[0].id] });

@@ -430,13 +430,20 @@ button:disabled {
 /* 操作 */
 .controls {
   display: flex;
-  align-items: stretch;
+  flex-direction: column;
   gap: 4px;
   margin-top: 8px;
 }
+/* 1段目：再生・速度、2段目：次へ・施策・その他（同じ幅）。どれも 44px 以上 */
+.controls-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
 .controls button.ctl {
   width: auto;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 6px;
   font-size: 0.8125rem;
   font-family: system-ui, sans-serif;
@@ -444,7 +451,7 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 .ctl-play {
-  flex: 0 0 40px;
+  flex: 0 0 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -474,31 +481,28 @@ button:disabled {
 }
 .speeds button.ctl {
   flex: 1 1 0;
-  min-width: 0;
-  padding: 0 1px;
+  min-width: 44px;
+  padding: 0 2px;
   white-space: nowrap;
-  letter-spacing: -0.02em;
 }
 .controls button[aria-pressed='true'] {
   background: var(--accent);
   color: var(--paper);
 }
-.ctl-next {
-  flex: none;
-  white-space: nowrap;
+.controls .controls-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.controls button.ctl-policies {
-  flex: none;
-  padding: 0 5px;
+.controls .controls-actions > button.ctl {
+  padding: 0;
   white-space: nowrap;
 }
 .more {
   position: relative;
-  flex: none;
   display: flex;
 }
 .more > button.ctl {
-  width: 32px;
+  width: 100%;
   padding: 0;
 }
 .more-menu {
@@ -806,7 +810,8 @@ button:disabled {
 .sheet button.policy-close {
   flex: none;
   width: auto;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 4px 12px;
   font-size: 0.875rem;
 }
@@ -823,7 +828,7 @@ button:disabled {
 }
 .sheet .policy-tabs button {
   flex: 1 1 0;
-  min-height: 38px;
+  min-height: 44px;
   padding: 4px 8px;
   border: 1px solid var(--gold);
   border-bottom: 0;

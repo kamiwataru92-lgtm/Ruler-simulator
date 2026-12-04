@@ -69,8 +69,43 @@ describe('policy data', () => {
     for (const p of ps) expect(p.dynasties, p.id).toEqual(['rome']);
   });
 
-  it('tribute and examinations only for china/korea', () => {
-    for (const re of [/朝貢/, /科挙/]) {
+  it('demanding tribute only for china (joseon was itself a tributary)', () => {
+    const ps = byLabel(/朝貢/);
+    expect(ps.length).toBeGreaterThan(0);
+    for (const p of ps) {
+      const rs = new Set([...(p.regions ?? []), ...(p.dynasties ?? []).map(regionOf)]);
+      expect([...rs], p.id).toEqual(['china']);
+    }
+  });
+
+  it('policies tied to a historical invention start no earlier than it', () => {
+    const minYears: Record<string, number> = { 'dom-shoen': 743, 'build-daibutsu': 752, 'build-cathedral': 1140 };
+    for (const [id, y] of Object.entries(minYears)) {
+      const p = policies.find((x) => x.id === id);
+      expect(p, id).toBeDefined();
+      expect(p!.minYear, id).toBe(y);
+    }
+  });
+
+  it('every param changed by a success is named in the description', () => {
+    const LABELS: Record<string, string> = {
+      treasury: '国庫',
+      military: '軍事力',
+      popularity: '民心',
+      court: '臣下の支持',
+      health: '健康',
+      heir: '後継者',
+    };
+    for (const p of policies) {
+      for (const [k, v] of Object.entries(p.success.effect.params ?? {})) {
+        if (!v) continue;
+        expect(p.description, `${p.id}: ${LABELS[k]}`).toContain(LABELS[k]);
+      }
+    }
+  });
+
+  it('examinations only for china/korea', () => {
+    for (const re of [/科挙/]) {
       const ps = byLabel(re);
       expect(ps.length, String(re)).toBeGreaterThan(0);
       for (const p of ps) {

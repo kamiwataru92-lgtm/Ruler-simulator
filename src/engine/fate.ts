@@ -27,12 +27,16 @@ export function holdingsRebellionMult(s: GameState): number {
   return Math.min(2, 1 + 0.15 * (s.holdings ?? 0));
 }
 
+// 危険を下げる効果を重ねても、掛け合わせた倍率は 0.3 より下がらない（上げる方は上限なし）
+export const MIN_RISK_MULT = 0.3;
+
 export function riskMult(s: GameState, key: RiskKey): number {
-  let mult = key === 'rebellion' ? holdingsRebellionMult(s) : 1;
+  let mult = 1;
   for (const r of s.risks) {
     if (r.key === key && r.untilReignYear >= s.reignYear) mult *= r.mult;
   }
-  return mult;
+  mult = Math.max(MIN_RISK_MULT, mult);
+  return key === 'rebellion' ? mult * holdingsRebellionMult(s) : mult;
 }
 
 export function fateProbabilities(s: GameState, p: Period): FateProbs {

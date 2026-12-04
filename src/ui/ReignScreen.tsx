@@ -90,6 +90,7 @@ export default function ReignScreen({
           speed={speed}
           busy={sheetOpen}
           policiesDisabled={blockingKind !== null || policiesOpen || s.ending !== undefined}
+          locked={policiesOpen}
           onPolicies={onOpenPolicies}
           onTogglePlay={onTogglePlay}
           onSpeed={onSpeed}
