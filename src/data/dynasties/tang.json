@@ -6,6 +6,11 @@
   "convention": "china_byogo",
   "shigoBaseLength": 7,
   "namesFile": "china",
+  "currency": {
+    "name": "銭",
+    "unit": "貫",
+    "perPoint": 100000
+  },
   "periods": [
     {
       "id": "early",

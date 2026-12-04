@@ -1,4 +1,5 @@
 import type {
+  Currency,
   Dynasty,
   GameEvent,
   NamingConvention,
@@ -87,6 +88,18 @@ function checkCapitals(p: Period, at: string, errs: string[]): void {
   });
 }
 
+function checkCurrency(c: Currency | undefined, at: string, errs: string[]): void {
+  if (!c) {
+    errs.push(`${at}: currency is required`);
+    return;
+  }
+  if (!c.name) errs.push(`${at}: currency.name is empty`);
+  if (typeof c.unit !== 'string') errs.push(`${at}: currency.unit must be a string`);
+  if (!(typeof c.perPoint === 'number' && c.perPoint > 0)) {
+    errs.push(`${at}: currency.perPoint must be > 0 (${String(c.perPoint)})`);
+  }
+}
+
 export function validateGameData(d: GameData): string[] {
   const errs: string[] = [];
   const dynastyIds = new Set<string>();
@@ -98,6 +111,7 @@ export function validateGameData(d: GameData): string[] {
       errs.push(`dynasty ${dy.id}: names file "${dy.namesFile}" not found`);
     }
     if (dy.periods.length === 0) errs.push(`dynasty ${dy.id}: no periods`);
+    checkCurrency(dy.currency, `dynasty ${dy.id}`, errs);
     if (SURNAME_CONVENTIONS.includes(dy.convention) && !dy.surname) {
       errs.push(`dynasty ${dy.id}: surname is required for ${dy.convention}`);
     }
@@ -141,6 +155,7 @@ export function validateGameData(d: GameData): string[] {
         errs.push(`${at}: accessionAge must satisfy min <= mean <= max (${min}, ${mean}, ${max})`);
       }
       checkCapitals(p, at, errs);
+      if (p.currency !== undefined) checkCurrency(p.currency, at, errs);
       const routeSum = Object.values(p.routes).reduce((a, b) => a + (b ?? 0), 0);
       if (Math.abs(routeSum - 1) > 0.01) errs.push(`${at}: routes must sum to 1 (${routeSum})`);
     }

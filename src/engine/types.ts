@@ -33,6 +33,13 @@ export interface Capital {
   name: string;
   modern: string;
 }
+// 通貨。国庫（0〜100 の点数）を表示用の金額に換算する。例：唐 { name: '銭', unit: '貫', perPoint: 100000 }
+export interface Currency {
+  name: string;
+  unit: string;
+  perPoint: number; // 国庫1点あたりの金額
+}
+export type Lifestyle = 'balanced' | 'diligent' | 'heirs' | 'military' | 'leisure';
 export interface Period {
   id: string;
   label: string;
@@ -49,6 +56,7 @@ export interface Period {
   sources: string[];
   capitals: Capital[]; // 期間の年の範囲を隙間なく覆う
   ordinalStart?: number; // この期間の最初の君主が第何代か（指定時は前の期間からの通し番号より優先）
+  currency?: Currency; // この期間だけ王朝の通貨と違うとき
 }
 export interface Dynasty {
   id: string;
@@ -59,6 +67,7 @@ export interface Dynasty {
   shigoBaseLength?: number; // 長い諡号の基本の字数
   ordinalOffset?: number; // 通し番号に足す数（期間に ordinalStart が無いときに使う）
   namesFile: string; // data/names/ のファイル名
+  currency: Currency;
   periods: Period[];
 }
 export interface Effect {
@@ -151,6 +160,11 @@ export interface GameState {
   pending: string[]; // 未回答のイベントID（先頭が表示中）
   log: LogEntry[];
   ending?: Ending;
+  // 以下は古いセーブにはない。なければ既定値（ストレス 20・中庸・属領 0・待ち時間なし）
+  stress?: number; // 0-100
+  lifestyle?: Lifestyle;
+  holdings?: number; // 植民地・属国の数
+  policyCooldowns?: Record<string, number>;
 }
 export interface PosthumousTitle {
   callName: string; // 例「唐の世宗」「シャルル9世 残虐王」

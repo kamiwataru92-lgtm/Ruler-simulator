@@ -4,6 +4,11 @@
   "region": "west",
   "convention": "west",
   "namesFile": "france",
+  "currency": {
+    "name": "銀貨",
+    "unit": "リーブル",
+    "perPoint": 1000000
+  },
   "periods": [
     {
       "id": "capet",
@@ -63,7 +68,12 @@
           "name": "パリ",
           "modern": "パリ"
         }
-      ]
+      ],
+      "currency": {
+        "name": "銀貨",
+        "unit": "リーブル",
+        "perPoint": 10000
+      }
     },
     {
       "id": "valois",
@@ -220,7 +230,12 @@
           "name": "パリ",
           "modern": "パリ"
         }
-      ]
+      ],
+      "currency": {
+        "name": "銀貨",
+        "unit": "リーブル",
+        "perPoint": 5000000
+      }
     }
   ]
 }

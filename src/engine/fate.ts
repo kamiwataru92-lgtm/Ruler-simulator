@@ -22,8 +22,13 @@ function baseDeath(age: number): number {
 
 const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x));
 
+// 植民地・属国は反乱を招く：×(1 + 0.15×数)、上限 ×2
+export function holdingsRebellionMult(s: GameState): number {
+  return Math.min(2, 1 + 0.15 * (s.holdings ?? 0));
+}
+
 export function riskMult(s: GameState, key: RiskKey): number {
-  let mult = 1;
+  let mult = key === 'rebellion' ? holdingsRebellionMult(s) : 1;
   for (const r of s.risks) {
     if (r.key === key && r.untilReignYear >= s.reignYear) mult *= r.mult;
   }

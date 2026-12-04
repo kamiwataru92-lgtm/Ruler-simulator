@@ -4,6 +4,11 @@
   "region": "west",
   "convention": "west",
   "namesFile": "england",
+  "currency": {
+    "name": "銀貨",
+    "unit": "ポンド",
+    "perPoint": 2000
+  },
   "periods": [
     {
       "id": "norman-plantagenet",
@@ -181,7 +186,12 @@
           "name": "ロンドン",
           "modern": "ロンドン"
         }
-      ]
+      ],
+      "currency": {
+        "name": "銀貨",
+        "unit": "ポンド",
+        "perPoint": 20000
+      }
     }
   ]
 }
