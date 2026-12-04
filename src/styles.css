@@ -711,3 +711,46 @@ button:disabled {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+
+/* タイトル画面のアイコン選択 */
+.icon-picker {
+  margin: 28px 0 0;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--paper-deep);
+  border-radius: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.icon-picker legend {
+  padding: 0 6px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.icon-picker label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 72px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.icon-picker label.selected {
+  border-color: var(--accent);
+}
+.icon-picker input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.icon-picker label:has(input:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.icon-picker img {
+  image-rendering: pixelated;
+}

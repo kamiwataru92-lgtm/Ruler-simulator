@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { CROWNS, applyIcon, crownSvg, loadIconChoice, saveIconChoice } from './icons';
+
 interface Props {
   canContinue: boolean;
   onStart: () => void;
@@ -5,6 +8,12 @@ interface Props {
 }
 
 export default function TitleScreen({ canContinue, onStart, onContinue }: Props) {
+  const [icon, setIcon] = useState(loadIconChoice);
+  const choose = (id: string) => {
+    setIcon(id);
+    saveIconChoice(id);
+    applyIcon(id);
+  };
   return (
     <main className="screen title-screen">
       <p className="kicker">歴史のどこかに、あなたの玉座がある</p>
@@ -23,6 +32,16 @@ export default function TitleScreen({ canContinue, onStart, onContinue }: Props)
           </button>
         )}
       </div>
+      <fieldset className="icon-picker" role="radiogroup" aria-label="アイコン">
+        <legend>アイコン</legend>
+        {CROWNS.map((c) => (
+          <label key={c.id} className={c.id === icon ? 'selected' : undefined}>
+            <input type="radio" name="icon" value={c.id} checked={c.id === icon} onChange={() => choose(c.id)} />
+            <img src={`data:image/svg+xml,${encodeURIComponent(crownSvg(c.id))}`} alt="" width={48} height={48} />
+            <span>{c.label}</span>
+          </label>
+        ))}
+      </fieldset>
     </main>
   );
 }
