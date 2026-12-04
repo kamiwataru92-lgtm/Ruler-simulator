@@ -2,7 +2,7 @@ import type { InfoRow } from '../engine/info';
 
 export default function InfoPanel({ title, rows }: { title: string; rows: InfoRow[] }) {
   return (
-    <details className="info-panel" open>
+    <details className="info-panel">
       <summary>{title}</summary>
       <dl>
         {rows.map((r) => (

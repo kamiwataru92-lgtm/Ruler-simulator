@@ -20,10 +20,13 @@ const hasKeys = (rec: Record<string, string[]> | undefined, keys: string[]): str
 
 function missingKeys(d: Dynasty, pool: NamePool): string[] {
   const miss: string[] = [];
-  if (d.convention === 'west') {
+  if (d.convention === 'west' || d.convention === 'rome') {
     if (!nonEmpty(pool.westNames) && !(nonEmpty(pool.romanPraenomina) && nonEmpty(pool.romanCognomina)))
       miss.push('westNames');
-    miss.push(...hasKeys(pool.epithets, EPITHET_REQUIRED).map((k) => `epithets.${k}`));
+    // ローマ皇帝はあだ名ではなく神格化・記録抹殺刑で残る
+    if (d.convention === 'rome') {
+      if (pool.epithets !== undefined) miss.push('epithets (rome must not have)');
+    } else miss.push(...hasKeys(pool.epithets, EPITHET_REQUIRED).map((k) => `epithets.${k}`));
     return miss;
   }
   if (!nonEmpty(pool.given)) miss.push('given');
@@ -46,6 +49,12 @@ function missingKeys(d: Dynasty, pool: NamePool): string[] {
 describe('dynasty coverage', () => {
   it('real data passes validation', () => {
     expect(validateGameData(data)).toEqual([]);
+  });
+
+  it('rome uses the roman convention; france and england keep west epithets', () => {
+    expect(byId('rome').convention).toBe('rome');
+    expect(byId('france').convention).toBe('west');
+    expect(byId('england').convention).toBe('west');
   });
 
   it('at least ten dynasties across four regions', () => {

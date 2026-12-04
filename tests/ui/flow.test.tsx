@@ -9,7 +9,7 @@ import { fastForward, newGame } from '../../src/engine/game';
 import { posthumousTitle } from '../../src/engine/posthumous';
 import { restoreRng } from '../../src/engine/rng';
 import { reignLength } from '../../src/engine/stats';
-import type { GameState } from '../../src/engine/types';
+import type { GameState, PosthumousTitle } from '../../src/engine/types';
 import ResultScreen from '../../src/ui/ResultScreen';
 import { loadGame, saveGame } from '../../src/save';
 
@@ -135,6 +135,52 @@ describe('UI flow', () => {
     );
     expect(screen.getAllByText(endText)).toHaveLength(1);
     expect(screen.getByText('橋を架けた。')).toBeTruthy();
+  });
+
+  it('scrolls to the top whenever the screen changes', () => {
+    const scrollTo = vi.fn();
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, value: { scrollTo } });
+    try {
+      saveGame(settled(newGame(loadGameData(), 42)));
+      render(<App />);
+      scrollTo.mockClear();
+      fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    } finally {
+      Reflect.deleteProperty(document, 'scrollingElement');
+    }
+  });
+
+  describe('roman posthumous fate on the result screen', () => {
+    const data = loadGameData();
+    const rome = data.dynasties.find((x) => x.id === 'rome')!;
+    const s0 = newGame(data, 42, { dynastyId: 'rome' });
+    const s: GameState = { ...s0, ending: { kind: 'natural', year: s0.year, age: s0.age, text: '静かに息を引き取った。' } };
+    const show = (title: PosthumousTitle) =>
+      render(
+        <ResultScreen state={s} dynasty={rome} period={rome.periods[0]} title={title} rulerTotal={1} onRestart={() => {}} />,
+      );
+
+    it('deified: joined the gods', () => {
+      show({ callName: '神君ガイウス', demoted: false, verdict: 'great', romanFate: 'deified' });
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('神君ガイウス');
+      expect(screen.getByText('として神々の列に加えられた。')).toBeTruthy();
+      expect(screen.queryByText('として歴史に記録された。')).toBeNull();
+    });
+
+    it('none: recorded in history as usual', () => {
+      show({ callName: 'ガイウス', demoted: false, verdict: 'ordinary', romanFate: 'none' });
+      expect(screen.getByText('として歴史に記録された。')).toBeTruthy();
+    });
+
+    it('damnatio: the name is struck through and erased from inscriptions', () => {
+      show({ callName: 'ガイウス', demoted: true, verdict: 'demoted', romanFate: 'damnatio' });
+      const h1 = screen.getByRole('heading', { level: 1 });
+      expect(h1.textContent).toBe('ガイウス');
+      expect(h1.querySelector('s')).not.toBeNull();
+      expect(screen.getByText('元老院は記録抹殺刑を決議した。碑文からあなたの名前が削られた。')).toBeTruthy();
+      expect(screen.queryByText('として歴史に記録された。')).toBeNull();
+    });
   });
 
   it('no continue button without a save', () => {

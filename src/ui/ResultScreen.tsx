@@ -40,8 +40,21 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
       <p className="kicker">
         {dynasty.name}の第{s.accession.ordinal}代君主　{s.regnalName}は
       </p>
-      <h1 className="call-name">{title.callName}</h1>
-      <p className="recorded">として歴史に記録された。</p>
+      {title.romanFate === 'damnatio' ? (
+        <>
+          <h1 className="call-name damnatio">
+            <s>{title.callName}</s>
+          </h1>
+          <p className="recorded">元老院は記録抹殺刑を決議した。碑文からあなたの名前が削られた。</p>
+        </>
+      ) : (
+        <>
+          <h1 className="call-name">{title.callName}</h1>
+          <p className="recorded">
+            {title.romanFate === 'deified' ? 'として神々の列に加えられた。' : 'として歴史に記録された。'}
+          </p>
+        </>
+      )}
       {title.fullShigo && <p className="full-shigo">{title.fullShigo}</p>}
       {title.shigoLength !== undefined && <p className="shigo-length">諡号は{title.shigoLength}字に達した。</p>}
 

@@ -85,6 +85,12 @@ p {
   color: var(--accent);
   letter-spacing: 0.06em;
 }
+.call-name.damnatio {
+  color: var(--ink-soft);
+}
+.call-name.damnatio s {
+  text-decoration-thickness: 0.12em;
+}
 .recorded {
   margin-top: 4px;
 }

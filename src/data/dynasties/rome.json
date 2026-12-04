@@ -2,7 +2,7 @@
   "id": "rome",
   "name": "ローマ帝国",
   "region": "west",
-  "convention": "west",
+  "convention": "rome",
   "namesFile": "rome",
   "periods": [
     {

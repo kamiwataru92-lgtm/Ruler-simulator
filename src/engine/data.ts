@@ -114,6 +114,7 @@ export function validateGameData(d: GameData): string[] {
         errs.push(`${at}: ordinalStart must be a positive integer (${p.ordinalStart})`);
       }
       if (!(p.rulerCount > 0)) errs.push(`${at}: rulerCount must be > 0`);
+      if (!(p.avgReign > 0)) errs.push(`${at}: avgReign must be > 0`);
       if (p.sources.length === 0) errs.push(`${at}: sources is empty`);
       for (const k of PARAM_KEYS) {
         const v = p.startParams[k];

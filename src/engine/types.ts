@@ -23,7 +23,8 @@ export type NamingConvention =
   | 'china_byogo_or_era'
   | 'korea'
   | 'japan'
-  | 'west';
+  | 'west'
+  | 'rome'; // ローマ皇帝：あだ名ではなく、死後に神格化か記録抹殺刑
 
 // 都。from..to はその都に朝廷があった年（両端を含む）。name は当時の呼び方、modern は現在の地名
 export interface Capital {
@@ -158,6 +159,8 @@ export interface PosthumousTitle {
   byogo?: string;
   shigo?: string;
   epithet?: string;
+  // ローマ皇帝の死後：神格化／何もなし／記録抹殺刑（ダムナティオ・メモリアエ）
+  romanFate?: 'deified' | 'none' | 'damnatio';
   demoted: boolean;
   verdict: 'great' | 'ordinary' | 'tragic' | 'tyrant' | 'demoted';
 }

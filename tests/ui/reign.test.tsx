@@ -139,16 +139,17 @@ describe('reign layout', () => {
     expect(document.querySelector('.address')!.textContent).toMatch(/^唐・.+（現在の.+）$/);
   });
 
-  it('shows ruler info rows in an open details panel', () => {
+  it('shows ruler info rows in details panels that start closed', () => {
     const s = startReign(settled(newGame(data, 42)));
     const d = data.dynasties.find((x) => x.id === s.accession.dynastyId)!;
     const panel = screen.getByText('君主').closest('details')!;
-    expect(panel.open).toBe(true);
+    // 最初の画面に数値と最新の記録が入るよう、情報欄は閉じた状態で始まる
+    expect(panel.open).toBe(false);
+    expect(screen.getByText('国').closest('details')!.open).toBe(false);
     for (const row of rulerInfo(s, d, currentPeriod(s, data))) {
       expect(within(panel).getByText(row.label)).toBeTruthy();
       expect(within(panel).getByText(row.value)).toBeTruthy();
     }
-    expect(screen.getByText('国').closest('details')!.open).toBe(true);
   });
 
   it('shows six stats in a card', () => {

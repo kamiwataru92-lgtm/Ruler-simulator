@@ -45,6 +45,11 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
 
+  // 画面が変わるたびにページの先頭へ戻す（jsdom には scrollingElement が無いので何もしない）
+  useEffect(() => {
+    document.scrollingElement?.scrollTo?.(0, 0);
+  }, [screen]);
+
   const update = (s: GameState) => {
     saveGame(s);
     setGame(s);

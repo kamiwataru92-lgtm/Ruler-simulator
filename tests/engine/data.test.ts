@@ -35,6 +35,15 @@ describe('game data', () => {
     expect(validateGameData(d).length).toBeGreaterThan(0);
   });
 
+  it('rejects a period whose avgReign is not positive', () => {
+    for (const v of [0, -3]) {
+      const d = clone();
+      d.dynasties[0].periods[0].avgReign = v;
+      const errs = validateGameData(d);
+      expect(errs.some((e) => e.includes(`period ${d.dynasties[0].periods[0].id}: avgReign must be > 0`))).toBe(true);
+    }
+  });
+
   it('detects missing names file', () => {
     const d = clone();
     d.dynasties[0].namesFile = 'missing';
@@ -99,7 +108,7 @@ describe('period and dynasty hardening', () => {
 
   it('allows japan and west dynasties without surname', () => {
     const d = clone();
-    for (const dy of d.dynasties) if (dy.convention === 'japan' || dy.convention === 'west') delete dy.surname;
+    for (const dy of d.dynasties) if (dy.convention === 'japan' || dy.convention === 'west' || dy.convention === 'rome') delete dy.surname;
     expect(validateGameData(d).some((e) => e.includes('surname'))).toBe(false);
   });
 });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export type Speed = 1 | 2 | 4 | 8 | 16;
 export const SPEEDS: Speed[] = [1, 2, 4, 8, 16];
@@ -15,6 +15,32 @@ interface Props {
 
 export default function SpeedControls({ playing, speed, busy, onTogglePlay, onSpeed, onNext, onSkip10 }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  // 出来事・元号のシートが出たらメニューは閉じる（描画中に state を直す React の定石）
+  const [prevBusy, setPrevBusy] = useState(busy);
+  if (busy !== prevBusy) {
+    setPrevBusy(busy);
+    if (busy) setMenuOpen(false);
+  }
+
+  // 開いている間は、外側を押すか Escape で閉じる
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!moreRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
     <div className="controls">
       <button
@@ -41,7 +67,7 @@ export default function SpeedControls({ playing, speed, busy, onTogglePlay, onSp
       <button type="button" className="ctl ctl-next" onClick={onNext} disabled={busy}>
         次へ»
       </button>
-      <div className="more">
+      <div className="more" ref={moreRef}>
         <button
           type="button"
           className="ctl"

@@ -119,6 +119,12 @@ export function posthumousTitle(s: GameState, d: Dynasty, pool: NamePool, rng: R
   const verdict = judgeVerdict(s);
   const demoted = verdict === 'demoted';
 
+  if (d.convention === 'rome') {
+    const romanFate = verdict === 'great' ? 'deified' : verdict === 'tyrant' || demoted ? 'damnatio' : 'none';
+    const callName = romanFate === 'deified' ? `神君${s.regnalName}` : s.regnalName;
+    return { callName, demoted, verdict, romanFate };
+  }
+
   if (d.convention === 'west') {
     const epithet = westEpithet(s, verdict, pool, rng);
     return { callName: epithet ? `${s.regnalName} ${epithet}` : s.regnalName, epithet, demoted, verdict };
