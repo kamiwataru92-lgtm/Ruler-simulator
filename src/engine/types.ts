@@ -25,6 +25,13 @@ export type NamingConvention =
   | 'japan'
   | 'west';
 
+// 都。from..to はその都に朝廷があった年（両端を含む）。name は当時の呼び方、modern は現在の地名
+export interface Capital {
+  from: number;
+  to: number;
+  name: string;
+  modern: string;
+}
 export interface Period {
   id: string;
   label: string;
@@ -39,6 +46,7 @@ export interface Period {
   stats: { survive5: number; survive10: number; assassinatedPct: number; deposedPct: number }; // 0-100
   tags: string[]; // 例: 'chaos', 'late'
   sources: string[];
+  capitals: Capital[]; // 期間の年の範囲を隙間なく覆う
   ordinalStart?: number; // この期間の最初の君主が第何代か（指定時は前の期間からの通し番号より優先）
 }
 export interface Dynasty {

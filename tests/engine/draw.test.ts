@@ -19,6 +19,7 @@ function period(id: string, from: number, to: number, rulerCount: number): Perio
     stats: { survive5: 80, survive10: 60, assassinatedPct: 5, deposedPct: 5 },
     tags: [],
     sources: [],
+    capitals: [{ from, to, name: 'x', modern: 'x' }],
   };
 }
 
