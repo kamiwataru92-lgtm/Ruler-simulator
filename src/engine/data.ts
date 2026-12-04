@@ -13,6 +13,9 @@ export interface NamePool {
   japanTsuigo?: string[];
   // 収録している王朝の実在の君主名。生成した名前がこれと同じなら作り直す
   realNames?: string[];
+  // ローマ皇帝の名前（個人名・家名を組み合わせる。「〇世」とは数えない）
+  romanPraenomina?: string[];
+  romanCognomina?: string[];
   // 実在の君主の諱（名の部分）。姓が違っても名がこれと同じなら作り直す
   realGivenNames?: string[];
 }

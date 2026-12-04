@@ -5,7 +5,7 @@ import type { NamePool } from '../../src/engine/data';
 import type { DeedKey, EndingKind, GameState } from '../../src/engine/types';
 import { makeDynasty, makeState } from '../helpers';
 import china from '../../src/data/names/china.json';
-import west from '../../src/data/names/west.json';
+import west from '../../src/data/names/france.json';
 
 const cn = china as NamePool;
 const wp = west as NamePool;

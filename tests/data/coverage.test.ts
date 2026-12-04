@@ -21,7 +21,8 @@ const hasKeys = (rec: Record<string, string[]> | undefined, keys: string[]): str
 function missingKeys(d: Dynasty, pool: NamePool): string[] {
   const miss: string[] = [];
   if (d.convention === 'west') {
-    if (!nonEmpty(pool.westNames)) miss.push('westNames');
+    if (!nonEmpty(pool.westNames) && !(nonEmpty(pool.romanPraenomina) && nonEmpty(pool.romanCognomina)))
+      miss.push('westNames');
     miss.push(...hasKeys(pool.epithets, EPITHET_REQUIRED).map((k) => `epithets.${k}`));
     return miss;
   }

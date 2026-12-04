@@ -33,11 +33,41 @@ describe('generateRegnalName', () => {
       if (n.length === 3) expect(n[1]).not.toBe(n[2]);
     }
   });
-  it('west name has regnal number', () => {
-    for (let s = 1; s <= 50; s++) {
-      const n = generateRegnalName(rome, data.names[rome.namesFile], acc(rome), createRng(s));
-      expect(n).toMatch(/^.+ ?\d+世$/);
-      expect(n).toMatch(/[1-4]世$/);
+  it('french and english kings have a name of their own country and a regnal number', () => {
+    const french = new Set(data.names.france.westNames);
+    const english = new Set(data.names.england.westNames);
+    for (const [id, own, other] of [['france', french, english], ['england', english, french]] as const) {
+      const d = data.dynasties.find((x) => x.id === id)!;
+      expect(d.namesFile).toBe(id);
+      for (let s = 1; s <= 100; s++) {
+        const n = generateRegnalName(d, data.names[d.namesFile], acc(d), createRng(s));
+        const m = n.match(/^(.+?)([1-4])世$/);
+        expect(m, n).not.toBeNull();
+        expect(own.has(m![1]), `${id}: ${n}`).toBe(true);
+        expect(other.has(m![1]), `${id}: ${n}`).toBe(false);
+      }
+    }
+  });
+  it('roman emperors get a Latin praenomen and cognomen, no regnal number, never a real emperor name', () => {
+    const pool = data.names[rome.namesFile];
+    expect(rome.namesFile).toBe('rome');
+    const real = new Set(pool.realNames ?? []);
+    const seen = new Set<string>();
+    for (let s = 1; s <= 500; s++) {
+      const n = generateRegnalName(rome, pool, acc(rome), createRng(s));
+      const [p, c] = n.split('・');
+      expect(pool.romanPraenomina).toContain(p);
+      expect(pool.romanCognomina).toContain(c);
+      expect(n).not.toMatch(/世$/);
+      expect(real.has(n), n).toBe(false);
+      seen.add(n);
+    }
+    expect(seen.size).toBeGreaterThan(200);
+  });
+  it('no western pool mixes in Latin names for France or England', () => {
+    const latin = new Set([...(data.names.rome.romanPraenomina ?? []), ...(data.names.rome.romanCognomina ?? [])]);
+    for (const f of ['france', 'england']) {
+      expect(data.names[f].westNames!.filter((n) => latin.has(n)), f).toEqual([]);
     }
   });
   it('japan name is one char + 仁 or two random chars, without a surname', () => {
