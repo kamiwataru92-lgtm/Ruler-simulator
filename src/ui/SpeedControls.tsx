@@ -6,14 +6,26 @@ export const SPEEDS: Speed[] = [1, 2, 4, 8, 16];
 interface Props {
   playing: boolean;
   speed: Speed;
-  busy: boolean; // 出来事・元号の入力待ち（次へ・おまかせは使えない）
+  busy: boolean; // 出来事・元号の入力待ち、または施策のシートを開いている（次へ・おまかせは使えない）
+  policiesDisabled: boolean; // 出来事・元号のシートが出ている、または治世が終わった
+  onPolicies: () => void;
   onTogglePlay: () => void;
   onSpeed: (speed: Speed) => void;
   onNext: () => void;
   onSkip10: () => void;
 }
 
-export default function SpeedControls({ playing, speed, busy, onTogglePlay, onSpeed, onNext, onSkip10 }: Props) {
+export default function SpeedControls({
+  playing,
+  speed,
+  busy,
+  policiesDisabled,
+  onPolicies,
+  onTogglePlay,
+  onSpeed,
+  onNext,
+  onSkip10,
+}: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
 
@@ -66,6 +78,9 @@ export default function SpeedControls({ playing, speed, busy, onTogglePlay, onSp
       </div>
       <button type="button" className="ctl ctl-next" onClick={onNext} disabled={busy}>
         次へ»
+      </button>
+      <button type="button" className="ctl ctl-policies" onClick={onPolicies} disabled={policiesDisabled}>
+        施策
       </button>
       <div className="more" ref={moreRef}>
         <button

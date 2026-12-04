@@ -9,6 +9,8 @@ const controls = (busy: boolean) => (
     playing
     speed={1}
     busy={busy}
+    policiesDisabled={busy}
+    onPolicies={noop}
     onTogglePlay={noop}
     onSpeed={noop}
     onNext={noop}

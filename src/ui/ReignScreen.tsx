@@ -2,12 +2,14 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { countryInfo, rulerInfo } from '../engine/info';
 import { addressLine } from '../engine/place';
 import { reignLength } from '../engine/stats';
-import type { Dynasty, GameEvent, GameState, Period } from '../engine/types';
+import type { PolicyOption } from '../engine/policies';
+import type { Dynasty, GameEvent, GameState, Lifestyle, Period } from '../engine/types';
 import EraInput from './EraInput';
 import EventCard from './EventCard';
 import InfoPanel from './InfoPanel';
 import LogView from './LogView';
 import ParamBar from './ParamBar';
+import PolicySheet from './PolicySheet';
 import Scene from './Scene';
 import SpeedControls, { type Speed } from './SpeedControls';
 
@@ -24,6 +26,11 @@ interface Props {
   onSkip10: () => void;
   onChoose: (choiceId: string) => void;
   onConfirmEra: (name: string) => void;
+  policyOptions: PolicyOption[] | null; // null なら施策のシートは閉じている
+  onOpenPolicies: () => void;
+  onClosePolicies: () => void;
+  onApplyPolicy: (policyId: string) => string;
+  onLifestyle: (l: Lifestyle) => void;
 }
 
 // ページ全体が普通にスクロールする。ヘッダーと操作は sticky で上に、
@@ -41,8 +48,16 @@ export default function ReignScreen({
   onSkip10,
   onChoose,
   onConfirmEra,
+  policyOptions,
+  onOpenPolicies,
+  onClosePolicies,
+  onApplyPolicy,
+  onLifestyle,
 }: Props) {
-  const sheetKind = s.eraPrompt ? 'era' : event ? `event:${event.id}` : null;
+  // 出来事・元号のシートが優先。施策のシートはそれらと同時には開かない
+  const blockingKind = s.eraPrompt ? 'era' : event ? `event:${event.id}` : null;
+  const policiesOpen = blockingKind === null && policyOptions !== null;
+  const sheetKind = blockingKind ?? (policiesOpen ? 'policies' : null);
   const sheetOpen = sheetKind !== null;
   const reignBar = Math.min(1, reignLength(s) / (2 * period.avgReign));
 
@@ -74,6 +89,8 @@ export default function ReignScreen({
           playing={playing}
           speed={speed}
           busy={sheetOpen}
+          policiesDisabled={blockingKind !== null || policiesOpen || s.ending !== undefined}
+          onPolicies={onOpenPolicies}
           onTogglePlay={onTogglePlay}
           onSpeed={onSpeed}
           onNext={onNext}
@@ -86,7 +103,7 @@ export default function ReignScreen({
         <InfoPanel title="君主" rows={rulerInfo(s, dynasty, period)} />
         <InfoPanel title="国" rows={countryInfo(s, dynasty, period)} />
       </div>
-      <ParamBar state={s} />
+      <ParamBar state={s} dynasty={dynasty} />
       <section className="log-section">
         <h2 className="log-heading">治世の記録</h2>
         <div className="log-box" role="region" aria-label="治世の記録（スクロールできます）" tabIndex={0}>
@@ -109,6 +126,17 @@ export default function ReignScreen({
                 current={s.eraPrompt.reason === 'kaigen' ? s.eraName : undefined}
                 submitLabel="この元号に改める"
                 onConfirm={onConfirmEra}
+              />
+            </div>
+          ) : policiesOpen && policyOptions ? (
+            <div className="sheet policy-sheet-frame" role="dialog" aria-label="施策" ref={sheetRef}>
+              <PolicySheet
+                state={s}
+                dynasty={dynasty}
+                options={policyOptions}
+                onApply={onApplyPolicy}
+                onLifestyle={onLifestyle}
+                onClose={onClosePolicies}
               />
             </div>
           ) : (

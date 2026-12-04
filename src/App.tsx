@@ -3,6 +3,8 @@ import { loadGameData } from './engine/data';
 import { advanceYear, currentPeriod, fastForward, newGame, skipYears } from './engine/game';
 import { confirmEra } from './engine/era';
 import { applyChoice } from './engine/events';
+import { setLifestyle } from './engine/lifestyle';
+import { applyPolicy, availablePolicies } from './engine/policies';
 import { endingHeadline } from './engine/info';
 import { posthumousTitle } from './engine/posthumous';
 import { restoreRng } from './engine/rng';
@@ -44,6 +46,9 @@ export default function App() {
   const [title, setTitle] = useState<PosthumousTitle | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
+  // 施策のシート。開いている間は時計を止め、閉じたら開く前に再生中だったときだけ再開する
+  const [policiesOpen, setPoliciesOpen] = useState(false);
+  const [resumeAfterPolicies, setResumeAfterPolicies] = useState(false);
 
   // 画面が変わるたびにページの先頭へ戻す（jsdom には scrollingElement が無いので何もしない）
   useEffect(() => {
@@ -54,6 +59,7 @@ export default function App() {
     saveGame(s);
     setGame(s);
     if (s.ending) {
+      setPoliciesOpen(false);
       setTitle(titleFor(s));
       setScreen('death');
     }
@@ -61,7 +67,13 @@ export default function App() {
 
   // 治世の時計：出来事・改元・崩御で止まり（年を進めないだけ。速度はそのまま）、解決したらまた進む
   const canAdvance =
-    playing && screen === 'reign' && game !== null && !game.ending && game.pending.length === 0 && !game.eraPrompt;
+    playing &&
+    !policiesOpen &&
+    screen === 'reign' &&
+    game !== null &&
+    !game.ending &&
+    game.pending.length === 0 &&
+    !game.eraPrompt;
   useEffect(() => {
     if (!canAdvance || !game) return;
     const t = setTimeout(() => update(advanceYear(game, DATA)), SPEED_MS[speed]);
@@ -71,6 +83,7 @@ export default function App() {
 
   // 治世画面に入るときは 1× で再生を始める
   const enterReign = () => {
+    setPoliciesOpen(false);
     setPlaying(true);
     setSpeed(1);
     setScreen('reign');
@@ -152,6 +165,22 @@ export default function App() {
         onSkip10={() => update(skipYears(game, DATA, 10))}
         onChoose={(id) => ev && update(applyChoice(game, ev, id))}
         onConfirmEra={(name) => update(confirmEra(game, name))}
+        policyOptions={policiesOpen ? availablePolicies(game, DATA) : null}
+        onOpenPolicies={() => {
+          setResumeAfterPolicies(playing);
+          setPlaying(false);
+          setPoliciesOpen(true);
+        }}
+        onClosePolicies={() => {
+          setPoliciesOpen(false);
+          if (resumeAfterPolicies) setPlaying(true);
+        }}
+        onApplyPolicy={(id) => {
+          const n = applyPolicy(game, DATA, id);
+          update(n);
+          return n.log[n.log.length - 1].text;
+        }}
+        onLifestyle={(l) => update(setLifestyle(game, l))}
       />
     );
   }
