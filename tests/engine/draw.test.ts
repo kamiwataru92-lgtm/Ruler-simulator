@@ -24,7 +24,15 @@ function period(id: string, from: number, to: number, rulerCount: number): Perio
 }
 
 function dynasty(id: string, periods: Period[]): Dynasty {
-  return { id, name: id, region: 'china', convention: 'china_shigo', namesFile: 'x.json', periods };
+  return {
+    id,
+    name: id,
+    region: 'china',
+    convention: 'china_shigo',
+    namesFile: 'x.json',
+    currency: { name: '銭', unit: '貫', perPoint: 1 },
+    periods,
+  };
 }
 
 describe('drawAccession', () => {

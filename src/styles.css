@@ -199,6 +199,14 @@ button.primary:hover {
 .params li.low .value {
   color: var(--accent);
 }
+.params .money {
+  grid-column: 1 / -1;
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* log（治世の記録：新しい順、左列に年齢） */
 .log {
@@ -422,13 +430,20 @@ button:disabled {
 /* 操作 */
 .controls {
   display: flex;
-  align-items: stretch;
+  flex-direction: column;
   gap: 4px;
   margin-top: 8px;
 }
+/* 1段目：再生・速度、2段目：次へ・施策・その他（同じ幅）。どれも 44px 以上 */
+.controls-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
 .controls button.ctl {
   width: auto;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 6px;
   font-size: 0.8125rem;
   font-family: system-ui, sans-serif;
@@ -436,7 +451,7 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 .ctl-play {
-  flex: 0 0 40px;
+  flex: 0 0 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -466,24 +481,28 @@ button:disabled {
 }
 .speeds button.ctl {
   flex: 1 1 0;
-  min-width: 0;
+  min-width: 44px;
   padding: 0 2px;
+  white-space: nowrap;
 }
 .controls button[aria-pressed='true'] {
   background: var(--accent);
   color: var(--paper);
 }
-.ctl-next {
-  flex: none;
+.controls .controls-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.controls .controls-actions > button.ctl {
+  padding: 0;
   white-space: nowrap;
 }
 .more {
   position: relative;
-  flex: none;
   display: flex;
 }
 .more > button.ctl {
-  width: 32px;
+  width: 100%;
   padding: 0;
 }
 .more-menu {
@@ -753,4 +772,152 @@ button:disabled {
 }
 .icon-picker img {
   image-rendering: pixelated;
+}
+
+/* 施策のシート：上に国庫と閉じる、下に種類ごとの一覧。中身はシートの中でスクロールする */
+.sheet.policy-sheet-frame {
+  max-height: 80vh;
+  max-height: 80dvh;
+  padding-top: 0;
+}
+.policy-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 6px;
+  background: var(--paper);
+}
+.policy-treasury {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.policy-treasury-label {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+.policy-treasury-money {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.sheet button.policy-close {
+  flex: none;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+}
+.policy-note {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.policy-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--gold);
+}
+.sheet .policy-tabs button {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--gold);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  color: var(--ink-soft);
+}
+.sheet .policy-tabs button[aria-selected='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.policy-group h3 {
+  font-size: 0.8125rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin: 10px 0 4px;
+}
+.policy-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lifestyles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sheet button.policy-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 0;
+  padding: 7px 10px;
+  text-align: left;
+  border-color: var(--gold);
+  background: #fbf7ee;
+}
+.sheet button.policy-item:disabled {
+  cursor: default;
+  opacity: 0.55;
+  background: var(--paper-deep);
+}
+.sheet button.policy-item[aria-checked='true'] {
+  border: 2px solid var(--accent);
+}
+.policy-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.policy-label {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.policy-desc {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.policy-chance {
+  font-size: 0.6875rem;
+  color: var(--gold);
+}
+.policy-reason {
+  font-size: 0.6875rem;
+  color: var(--accent);
+}
+.policy-cost {
+  flex: none;
+  max-width: 40%;
+  font-size: 0.8125rem;
+  text-align: right;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.policy-stress {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.policy-result {
+  padding: 8px 0 4px;
+}
+.policy-result p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
 }

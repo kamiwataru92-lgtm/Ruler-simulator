@@ -152,11 +152,12 @@ describe('reign layout', () => {
     }
   });
 
-  it('shows six stats in a card', () => {
+  it('shows six stats and the stress in a card', () => {
     startReign(settled(newGame(data, 42)));
     const card = document.querySelector('.stats-card')!;
-    expect(card.querySelectorAll('li')).toHaveLength(6);
+    expect(card.querySelectorAll('li')).toHaveLength(7);
     expect(within(card as HTMLElement).getByText('国庫')).toBeTruthy();
+    expect(within(card as HTMLElement).getByText('ストレス')).toBeTruthy();
   });
 
   it('lists the log newest first with the age at that entry', () => {

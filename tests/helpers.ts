@@ -59,6 +59,7 @@ export function makeDynasty(overrides: Partial<Dynasty> = {}): Dynasty {
     region: 'china',
     convention: 'china_byogo',
     namesFile: 'tang',
+    currency: { name: '銭', unit: '貫', perPoint: 100000 },
     periods: [],
     ...overrides,
   };

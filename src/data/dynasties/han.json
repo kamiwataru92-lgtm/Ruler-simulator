@@ -5,6 +5,11 @@
   "surname": "劉",
   "convention": "china_shigo",
   "namesFile": "china",
+  "currency": {
+    "name": "銭",
+    "unit": "枚",
+    "perPoint": 100000000
+  },
   "periods": [
     {
       "id": "former",
