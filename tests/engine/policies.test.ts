@@ -230,3 +230,15 @@ describe('applyPolicy', () => {
     expect(() => applyPolicy(s, withPolicies([pol()]), 'p1')).toThrow();
   });
 });
+
+describe('when the treasury is empty', () => {
+  it('raising money and abdicating stay usable at treasury 0', () => {
+    const data = loadGameData();
+    const base = makeState({ reignYear: 5 });
+    const s = { ...base, params: { ...base.params, treasury: 0 } };
+    const usable = new Set(availablePolicies(s, data).filter((x) => x.usable).map((x) => x.policy.id));
+    for (const id of ['dom-levy', 'dom-recoin', 'court-abdicate']) expect(usable.has(id), id).toBe(true);
+    const after = applyPolicy(s, data, 'dom-levy');
+    expect(after.params.treasury).toBe(20);
+  });
+});

@@ -143,7 +143,12 @@
           "name": "パリ",
           "modern": "パリ"
         }
-      ]
+      ],
+      "currency": {
+        "name": "銀貨",
+        "unit": "リーブル",
+        "perPoint": 200000
+      }
     },
     {
       "id": "bourbon",

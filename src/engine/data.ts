@@ -237,8 +237,8 @@ function checkPolicy(po: Policy, at: string, dynastyIds: Set<string>, periodTags
   if (!po.label) errs.push(`${at}: label is empty`);
   if (!po.description) errs.push(`${at}: description is empty`);
   if (!POLICY_CATEGORIES.includes(po.category)) errs.push(`${at}: unknown category "${String(po.category)}"`);
-  if (!(typeof po.cost === 'number' && po.cost > 0 && po.cost <= 100)) {
-    errs.push(`${at}: cost must be in (0, 100] (${String(po.cost)})`);
+  if (!(typeof po.cost === 'number' && Number.isInteger(po.cost) && po.cost >= 0 && po.cost <= 100)) {
+    errs.push(`${at}: cost must be an integer in [0, 100] (${String(po.cost)})`);
   }
   if (!(Number.isInteger(po.cooldown) && po.cooldown >= 1)) {
     errs.push(`${at}: cooldown must be an integer >= 1 (${String(po.cooldown)})`);

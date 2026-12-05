@@ -100,7 +100,7 @@ export default function PolicySheet({ state: s, dynasty, options, onApply, onLif
                             {p.chance === 'military' && <span className="policy-chance">勝率 {winPct}%</span>}
                             {reason && <span className="policy-reason">{reason}</span>}
                           </span>
-                          <span className="policy-cost">{formatMoney(p.cost, currency)}</span>
+                          <span className="policy-cost">{p.cost === 0 ? "費用なし" : formatMoney(p.cost, currency)}</span>
                         </button>
                       </li>
                     ))}

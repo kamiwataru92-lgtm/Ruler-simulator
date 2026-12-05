@@ -6,8 +6,8 @@
   "convention": "china_shigo",
   "namesFile": "china",
   "currency": {
-    "name": "五銖銭",
-    "unit": "銭",
+    "name": "銭",
+    "unit": "枚",
     "perPoint": 100000000
   },
   "periods": [

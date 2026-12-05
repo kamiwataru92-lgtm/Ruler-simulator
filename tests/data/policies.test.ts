@@ -141,7 +141,8 @@ describe('validateGameData for policies', () => {
   const withChance = (d: GameData): Policy => d.policies.find((p) => p.chance !== undefined)!;
   const cases: [string, (d: GameData) => void][] = [
     ['duplicate id', (d) => d.policies.push(structuredClone(first(d)))],
-    ['cost 0', (d) => (first(d).cost = 0)],
+    ['negative cost', (d) => (first(d).cost = -1)],
+    ['non-integer cost', (d) => (first(d).cost = 1.5)],
     ['cooldown 0', (d) => (first(d).cooldown = 0)],
     ['non-integer cooldown', (d) => (first(d).cooldown = 1.5)],
     ['unknown category', (d) => ((first(d) as { category: string }).category = 'magic')],

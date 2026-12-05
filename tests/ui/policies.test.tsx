@@ -92,6 +92,17 @@ describe('the 施策 sheet', () => {
     expect(within(dialog).getByRole('heading', { name: '戦争' })).toBeTruthy();
   });
 
+  it('with an empty treasury, raising a levy is free and still usable', () => {
+    const s = base();
+    startReign({ ...s, params: { ...s.params, treasury: 0 } });
+    const dialog = openSheet();
+    const levy = within(dialog).getByRole('button', { name: /臨時の税を課す/ });
+    expect((levy as HTMLButtonElement).disabled).toBe(false);
+    expect(levy.textContent).toContain('費用なし');
+    fireEvent.click(levy);
+    expect(loadGame()!.params.treasury).toBe(20);
+  });
+
   it('shows the win chance for war policies', () => {
     const s = base();
     startReign({ ...s, params: { ...s.params, military: 50 } });
