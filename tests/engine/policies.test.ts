@@ -242,3 +242,15 @@ describe('when the treasury is empty', () => {
     expect(after.params.treasury).toBe(20);
   });
 });
+
+describe('child rulers', () => {
+  it('cannot lead an army or abdicate before 15', () => {
+    const data = loadGameData();
+    const child = makeState({ age: 12, reignYear: 5 });
+    const adult = makeState({ age: 15, reignYear: 5 });
+    for (const id of ['war-lead', 'court-abdicate']) {
+      expect(ids(child, data), id).not.toContain(id);
+      expect(ids(adult, data), id).toContain(id);
+    }
+  });
+});
