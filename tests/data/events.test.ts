@@ -206,3 +206,24 @@ describe('event content', () => {
     expect([...verdicts].sort()).toEqual(['demoted', 'great', 'ordinary', 'tragic', 'tyrant']);
   });
 });
+
+describe('region-specific words only appear where they fit', () => {
+  // 地域の指定がない出来事・施策は、どの国の君主にも出る。片方の地域にしかない言葉を使わない
+  const EAST_ONLY = ['朝貢', '皇帝', '宦官', '科挙', '天命', '冊封', '後宮', '天子', '詔', '勅', '朕', '皇太子', '節度使', '両班'];
+  const WEST_ONLY = ['教皇', '司教', '修道院', '騎士', '元老院', '伯爵', '公爵', '男爵', '十字軍', '大聖堂', '王太子'];
+  const data = loadGameData();
+  const entries = [...data.events, ...data.policies].filter((e) => !e.regions && !e.dynasties);
+
+  it('generic events and policies use region-neutral words', () => {
+    const hits = entries.flatMap((e) => {
+      const blob = JSON.stringify(e);
+      return [...EAST_ONLY, ...WEST_ONLY].filter((w) => blob.includes(w)).map((w) => `${e.id}: ${w}`);
+    });
+    expect(hits).toEqual([]);
+  });
+
+  it('western rulers can still be asked for tribute, in their own words', () => {
+    const west = data.events.filter((e) => e.regions?.includes('west') && JSON.stringify(e).includes('貢納'));
+    expect(west.length).toBeGreaterThan(0);
+  });
+});
