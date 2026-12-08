@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadGameData, type GameData } from '../../src/engine/data';
 import { fateProbabilities, riskMult } from '../../src/engine/fate';
-import { advanceYear, newGame } from '../../src/engine/game';
+import { BASE_INCOME, advanceYear, newGame } from '../../src/engine/game';
 import {
   LIFESTYLES,
   applyYearlyLifestyle,
@@ -125,6 +125,21 @@ describe('setLifestyle', () => {
     expect(n.lifestyle).toBe('diligent');
     expect(n.log.at(-1)?.text).toBe('暮らし方を「勤勉」にした。');
   });
+  it('switching several times in the same year leaves only the last log line', () => {
+    let s = base();
+    const before = s.log.length;
+    s = setLifestyle(s, 'diligent');
+    s = setLifestyle(s, 'leisure');
+    s = setLifestyle(s, 'military');
+    expect(s.log.length).toBe(before + 1);
+    expect(s.log.at(-1)?.text).toBe('暮らし方を「軍務」にした。');
+  });
+  it('a switch in a later year gets its own log line', () => {
+    let s = setLifestyle(base(), 'diligent');
+    s = { ...s, year: s.year + 1, reignYear: s.reignYear + 1 };
+    s = setLifestyle(s, 'leisure');
+    expect(s.log.filter((e) => e.text.startsWith('暮らし方を')).length).toBe(2);
+  });
   it('choosing the current lifestyle changes nothing', () => {
     const s = base();
     expect(setLifestyle(s, 'balanced')).toBe(s);
@@ -133,6 +148,14 @@ describe('setLifestyle', () => {
 
 describe('advanceYear integration', () => {
   const data: GameData = { ...loadGameData(), events: [] };
+  it('the treasury gains a small base income every year', () => {
+    let s = newGame(data, 42);
+    s = { ...s, eraPrompt: undefined, params: { ...s.params, treasury: 30 } };
+    const n = advanceYear(s, data);
+    if (!n.ending) expect(n.params.treasury).toBe(30 + BASE_INCOME);
+    const full = advanceYear({ ...s, params: { ...s.params, treasury: 100 } }, data);
+    if (!full.ending) expect(full.params.treasury).toBe(100);
+  });
   it('applies the lifestyle each year (before fate)', () => {
     let s = newGame(data, 42);
     s = { ...s, eraPrompt: undefined, lifestyle: 'diligent', stress: 20 };
@@ -140,10 +163,10 @@ describe('advanceYear integration', () => {
     expect(n.stress).toBe(28);
     expect(n.params.court).toBe(Math.min(100, s.params.court + 3));
   });
-  it('balanced from a fresh game only lowers stress', () => {
+  it('balanced from a fresh game only lowers stress (plus the base income)', () => {
     const s = { ...newGame(data, 7), eraPrompt: undefined };
     const n = advanceYear(s, data);
     expect(n.stress).toBe(17);
-    expect(n.params).toEqual(s.params);
+    expect(n.params).toEqual({ ...s.params, treasury: Math.min(100, s.params.treasury + BASE_INCOME) });
   });
 });

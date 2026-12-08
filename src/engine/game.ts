@@ -84,6 +84,9 @@ export function newGame(data: GameData, seed: number, opts?: { dynastyId?: strin
   return s;
 }
 
+// 毎年、国庫に入る基本の税収（点）
+export const BASE_INCOME = 2;
+
 export function advanceYear(s: GameState, data: GameData): GameState {
   if (s.ending || s.pending.length > 0) return s;
   const aged = structuredClone(s);
@@ -92,6 +95,8 @@ export function advanceYear(s: GameState, data: GameData): GameState {
   aged.age += 1;
   // 暮らし方・ストレス・属領の1年分は、運命判定の前に反映する
   const n = applyYearlyLifestyle(aged);
+  // 毎年の基本の税収。国庫が 0 に張り付いたままにならないように
+  n.params.treasury = Math.min(100, n.params.treasury + BASE_INCOME);
   const rng = restoreRng(n.rngState);
   n.risks = n.risks.filter((r) => r.untilReignYear >= n.reignYear);
   if (n.age >= 15) n.flags = n.flags.filter((f) => f !== 'regent');
