@@ -4,6 +4,11 @@
   "region": "japan",
   "convention": "japan",
   "namesFile": "japan",
+  "currency": {
+    "name": "稲",
+    "unit": "束",
+    "perPoint": 400000
+  },
   "periods": [
     {
       "id": "ancient",
@@ -249,7 +254,12 @@
           "modern": "京都"
         }
       ],
-      "ordinalStart": 96
+      "ordinalStart": 96,
+      "currency": {
+        "name": "銭",
+        "unit": "貫",
+        "perPoint": 10000
+      }
     }
   ]
 }

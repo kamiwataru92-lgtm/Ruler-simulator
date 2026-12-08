@@ -5,6 +5,11 @@
   "surname": "李",
   "convention": "korea",
   "namesFile": "korea",
+  "currency": {
+    "name": "米",
+    "unit": "石",
+    "perPoint": 20000
+  },
   "periods": [
     {
       "id": "early",

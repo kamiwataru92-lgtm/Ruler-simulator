@@ -4,6 +4,11 @@
   "region": "west",
   "convention": "rome",
   "namesFile": "rome",
+  "currency": {
+    "name": "黄銅貨",
+    "unit": "セステルティウス",
+    "perPoint": 10000000
+  },
   "periods": [
     {
       "id": "principate",

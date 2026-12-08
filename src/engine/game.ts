@@ -3,6 +3,7 @@ import { drawAccession } from './draw';
 import { confirmEra } from './era';
 import { applyChoice, selectEvents } from './events';
 import { rollFate } from './fate';
+import { applyYearlyLifestyle } from './lifestyle';
 import { generateEraName, generateRegnalName } from './names';
 import { createRng, restoreRng } from './rng';
 import { milestoneStat } from './stats';
@@ -85,11 +86,13 @@ export function newGame(data: GameData, seed: number, opts?: { dynastyId?: strin
 
 export function advanceYear(s: GameState, data: GameData): GameState {
   if (s.ending || s.pending.length > 0) return s;
-  const n = structuredClone(s);
+  const aged = structuredClone(s);
+  aged.year += 1;
+  aged.reignYear += 1;
+  aged.age += 1;
+  // 暮らし方・ストレス・属領の1年分は、運命判定の前に反映する
+  const n = applyYearlyLifestyle(aged);
   const rng = restoreRng(n.rngState);
-  n.year += 1;
-  n.reignYear += 1;
-  n.age += 1;
   n.risks = n.risks.filter((r) => r.untilReignYear >= n.reignYear);
   if (n.age >= 15) n.flags = n.flags.filter((f) => f !== 'regent');
 

@@ -80,6 +80,32 @@ describe('fate', () => {
     expect(riskMult(s, 'war')).toBeCloseTo(3, 5);
     expect(riskMult(s, 'plague')).toBe(1);
   });
+  it('riskMult caps stacked reductions at 0.3 but not increases', () => {
+    const down = makeState({
+      risks: [
+        { key: 'war', mult: 0.4, untilReignYear: 5 },
+        { key: 'war', mult: 0.5, untilReignYear: 5 },
+        { key: 'war', mult: 0.6, untilReignYear: 5 },
+      ],
+    });
+    expect(riskMult(down, 'war')).toBeCloseTo(0.3, 5);
+    const up = makeState({
+      risks: [
+        { key: 'war', mult: 3, untilReignYear: 5 },
+        { key: 'war', mult: 4, untilReignYear: 5 },
+      ],
+    });
+    expect(riskMult(up, 'war')).toBeCloseTo(12, 5);
+    // 属領の倍率は下限のあとに掛かる
+    const reb = makeState({
+      holdings: 2,
+      risks: [
+        { key: 'rebellion', mult: 0.2, untilReignYear: 5 },
+        { key: 'rebellion', mult: 0.5, untilReignYear: 5 },
+      ],
+    });
+    expect(riskMult(reb, 'rebellion')).toBeCloseTo(0.3 * 1.3, 5);
+  });
   it('clamps to 0.9', () => {
     const s = makeState({
       params: { ...all(0), popularity: 0 },

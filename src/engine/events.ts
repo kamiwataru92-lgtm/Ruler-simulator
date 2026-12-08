@@ -1,7 +1,24 @@
 import { riskMult } from './fate';
-import type { Dynasty, GameEvent, GameState, ParamKey, Period, Rng } from './types';
+import type { Dynasty, Effect, GameEvent, GameState, ParamKey, Period, Rng } from './types';
 
 const clamp100 = (x: number): number => Math.min(100, Math.max(0, x));
+
+// 出来事・施策の when 条件（params の範囲・在位年数・年齢・フラグ）
+export function whenMatches(s: GameState, w: GameEvent['when']): boolean {
+  if (!w) return true;
+  if (w.params) {
+    for (const k of Object.keys(w.params) as ParamKey[]) {
+      const r = w.params[k];
+      if (r && (s.params[k] < r[0] || s.params[k] > r[1])) return false;
+    }
+  }
+  if (w.minReignYear !== undefined && s.reignYear < w.minReignYear) return false;
+  if (w.minAge !== undefined && s.age < w.minAge) return false;
+  if (w.maxAge !== undefined && s.age > w.maxAge) return false;
+  if (w.flags && !w.flags.every((f) => s.flags.includes(f))) return false;
+  if (w.notFlags && w.notFlags.some((f) => s.flags.includes(f))) return false;
+  return true;
+}
 
 export function eligibleEvents(s: GameState, pool: GameEvent[], d: Dynasty, p: Period): GameEvent[] {
   return pool.filter((e) => {
@@ -12,20 +29,7 @@ export function eligibleEvents(s: GameState, pool: GameEvent[], d: Dynasty, p: P
     if (s.pending.includes(e.id)) return false;
     // 年号のない君主（朝鮮・大化以前の日本など）には、年号を前提にした出来事を出さない
     if (e.text.includes('{era}') && !s.eraName) return false;
-    const w = e.when;
-    if (!w) return true;
-    if (w.params) {
-      for (const k of Object.keys(w.params) as ParamKey[]) {
-        const r = w.params[k];
-        if (r && (s.params[k] < r[0] || s.params[k] > r[1])) return false;
-      }
-    }
-    if (w.minReignYear !== undefined && s.reignYear < w.minReignYear) return false;
-    if (w.minAge !== undefined && s.age < w.minAge) return false;
-    if (w.maxAge !== undefined && s.age > w.maxAge) return false;
-    if (w.flags && !w.flags.every((f) => s.flags.includes(f))) return false;
-    if (w.notFlags && w.notFlags.some((f) => s.flags.includes(f))) return false;
-    return true;
+    return whenMatches(s, e.when);
   });
 }
 
@@ -44,12 +48,8 @@ export function selectEvents(s: GameState, pool: GameEvent[], d: Dynasty, p: Per
   return picked;
 }
 
-export function applyChoice(s: GameState, ev: GameEvent, choiceId: string): GameState {
-  const choice = ev.choices.find((c) => c.id === choiceId);
-  if (!choice) throw new Error(`unknown choice: ${ev.id}/${choiceId}`);
-  const fx = choice.effect;
-  const n: GameState = structuredClone(s);
-
+// 効果を n に書き込む（n は呼び出し側で複製済みのもの）。出来事の選択肢と施策で共通
+export function applyEffect(n: GameState, fx: Effect, reignYear: number): void {
   for (const k of Object.keys(fx.params ?? {}) as ParamKey[]) {
     n.params[k] = clamp100(n.params[k] + (fx.params?.[k] ?? 0));
   }
@@ -60,14 +60,21 @@ export function applyChoice(s: GameState, ev: GameEvent, choiceId: string): Game
   if (fx.tyranny) n.hidden.tyranny = Math.max(0, n.hidden.tyranny + fx.tyranny);
   if (fx.misrule) n.hidden.misrule = Math.max(0, n.hidden.misrule + fx.misrule);
   for (const r of fx.risk ?? []) {
-    n.risks.push({ key: r.key, mult: r.mult, untilReignYear: s.reignYear + r.years });
+    n.risks.push({ key: r.key, mult: r.mult, untilReignYear: reignYear + r.years });
   }
   for (const f of fx.setFlags ?? []) if (!n.flags.includes(f)) n.flags.push(f);
   if (fx.clearFlags) n.flags = n.flags.filter((f) => !fx.clearFlags!.includes(f));
+}
+
+export function applyChoice(s: GameState, ev: GameEvent, choiceId: string): GameState {
+  const choice = ev.choices.find((c) => c.id === choiceId);
+  if (!choice) throw new Error(`unknown choice: ${ev.id}/${choiceId}`);
+  const n: GameState = structuredClone(s);
+  applyEffect(n, choice.effect, s.reignYear);
 
   if (!n.usedEvents.includes(ev.id)) n.usedEvents.push(ev.id);
   n.pending = n.pending.filter((id) => id !== ev.id);
   n.log.push({ reignYear: s.reignYear, year: s.year, text: choice.result, kind: 'event' });
-  if (fx.ending) n.ending = { kind: fx.ending, year: s.year, age: s.age, text: choice.result };
+  if (choice.effect.ending) n.ending = { kind: choice.effect.ending, year: s.year, age: s.age, text: choice.result };
   return n;
 }
