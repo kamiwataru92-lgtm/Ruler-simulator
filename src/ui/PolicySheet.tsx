@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { LIFESTYLES, lifestyleOf, stressOf } from '../engine/lifestyle';
 import { currencyAt, formatMoney, treasuryText } from '../engine/money';
 import { warChance, type PolicyCategory, type PolicyOption } from '../engine/policies';
@@ -32,9 +32,31 @@ export default function PolicySheet({ state: s, dynasty, options, onApply, onLif
   const currency = currencyAt(dynasty, s.year);
   const current = lifestyleOf(s);
   const winPct = Math.round(warChance(s) * 100);
+  // 結果から「続ける」で戻ったとき、一覧のスクロール位置を元に戻す
+  const rootRef = useRef<HTMLDivElement>(null);
+  const savedScroll = useRef<number | null>(null);
+  const scroller = () => rootRef.current?.closest<HTMLElement>('.sheet') ?? null;
+  useLayoutEffect(() => {
+    const el = scroller();
+    if (result === null && el && savedScroll.current !== null) {
+      el.scrollTop = savedScroll.current;
+      savedScroll.current = null;
+    }
+  }, [result]);
+  const apply = (id: string) => {
+    savedScroll.current = scroller()?.scrollTop ?? null;
+    setResult(onApply(id));
+  };
+  const stats: [string, number][] = [
+    ['民心', s.params.popularity],
+    ['軍事力', s.params.military],
+    ['臣下の支持', s.params.court],
+    ['健康', s.params.health],
+    ['ストレス', stressOf(s)],
+  ];
 
   return (
-    <div className="policy-sheet">
+    <div className="policy-sheet" ref={rootRef}>
       <div className="policy-head">
         <p className="policy-treasury">
           <span className="policy-treasury-label">国庫</span>
@@ -44,6 +66,14 @@ export default function PolicySheet({ state: s, dynasty, options, onApply, onLif
           閉じる
         </button>
       </div>
+      <ul className="policy-stats" aria-label="いまの国の状態">
+        {stats.map(([label, value]) => (
+          <li key={label}>
+            <span className="policy-stat-label">{label}</span>
+            <span className="policy-stat-value">{value}</span>
+          </li>
+        ))}
+      </ul>
       <p className="policy-note">選んでいるあいだ、時間は止まっています。</p>
       <div className="policy-tabs" role="tablist" aria-label="施策の種類">
         {(
@@ -92,7 +122,7 @@ export default function PolicySheet({ state: s, dynasty, options, onApply, onLif
                           type="button"
                           className="policy-item"
                           disabled={!usable}
-                          onClick={() => setResult(onApply(p.id))}
+                          onClick={() => apply(p.id)}
                         >
                           <span className="policy-main">
                             <span className="policy-label">{p.label}</span>

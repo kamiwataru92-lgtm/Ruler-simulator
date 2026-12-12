@@ -209,4 +209,30 @@ describe('stats card', () => {
     expect(within(stats).getByText('ストレス')).toBeTruthy();
     expect(within(stats).getByText('ストレス').closest('li')!.textContent).toContain('20');
   });
+
+  it('shows the key numbers inside the sheet and updates them right after a policy', () => {
+    const s = base();
+    startReign({ ...s, params: { ...s.params, treasury: 0, popularity: 50 } });
+    const dialog = openSheet();
+    const stats = within(dialog).getByRole('list', { name: 'いまの国の状態' });
+    for (const label of ['民心', '軍事力', '臣下の支持', '健康', 'ストレス']) {
+      expect(within(stats).getByText(label)).toBeTruthy();
+    }
+    expect(within(stats).getByText('50')).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: /臨時の税を課す/ }));
+    // 臨時の税：民心 −12
+    expect(within(stats).getByText('38')).toBeTruthy();
+  });
+
+  it('returns to the same place in the list after 続ける', () => {
+    const s = base();
+    startReign({ ...s, params: { ...s.params, treasury: 0 } });
+    const dialog = openSheet();
+    const frame = dialog.closest('.sheet') as HTMLElement;
+    frame.scrollTop = 420;
+    fireEvent.click(within(dialog).getByRole('button', { name: /臨時の税を課す/ }));
+    frame.scrollTop = 0; // 結果の表示で位置が変わったとする
+    fireEvent.click(within(dialog).getByRole('button', { name: '続ける' }));
+    expect(frame.scrollTop).toBe(420);
+  });
 });

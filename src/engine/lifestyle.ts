@@ -62,9 +62,9 @@ export function applyYearlyLifestyle(s: GameState): GameState {
 export function setLifestyle(s: GameState, l: Lifestyle): GameState {
   if (lifestyleOf(s) === l) return s;
   const label = LIFESTYLES.find((x) => x.id === l)!.label;
-  return {
-    ...s,
-    lifestyle: l,
-    log: [...s.log, { reignYear: s.reignYear, year: s.year, kind: 'event', text: `暮らし方を「${label}」にした。` }],
-  };
+  const entry = { reignYear: s.reignYear, year: s.year, kind: 'event' as const, text: `暮らし方を「${label}」にした。` };
+  // 同じ年に何度も切り替えたときは、最後の1行だけを残す
+  const last = s.log.at(-1);
+  const sameYearSwitch = last !== undefined && last.year === s.year && last.text.startsWith('暮らし方を「');
+  return { ...s, lifestyle: l, log: sameYearSwitch ? [...s.log.slice(0, -1), entry] : [...s.log, entry] };
 }
