@@ -4,6 +4,7 @@ import { riskMult } from './fate';
 import { capitalAt } from './place';
 import { createRng, restoreRng } from './rng';
 import type { GameState, Land, MapData, Period, Province, Rng, Territory } from './types';
+import { heldScore, overseasScore, startWorld } from './world';
 
 // 領土の地図。遠征・反乱・属国を動かす純粋関数。
 // 毎年の動きの乱数は seed と年から作るので、出来事や運命の抽選の並びには影響しない
@@ -65,8 +66,9 @@ export function capitalProvince(s: GameState, data: GameData): string | undefine
 export const RANKS = ['小国', '中堅国', '大国', '覇権国'] as const;
 export type Rank = (typeof RANKS)[number];
 
-export function rankOf(land: Land, map: MapData): Rank {
-  const n = Object.values(land).reduce((a, x) => a + (x.status === 'vassal' ? 0.5 : 1), 0) * map.scale;
+// overseas は海の向こうの広さ（world.ts の overseasScore）
+export function rankOf(land: Land, map: MapData, overseas = 0): Rank {
+  const n = Object.values(land).reduce((a, x) => a + (x.status === 'vassal' ? 0.5 : 1), 0) * map.scale + overseas;
   return RANKS[n < 3 ? 0 : n < 8 ? 1 : n < 14 ? 2 : 3];
 }
 
@@ -451,5 +453,10 @@ export function landSummary(s: GameState, data: GameData): LandSummary | undefin
   const start = startLand(s, data);
   const end = landOf(s, data);
   const names = (a: Land, b: Land): string[] => info.map.provinces.filter((p) => a[p.id] && !b[p.id]).map((p) => p.name);
-  return { startRank: rankOf(start, info.map), endRank: rankOf(end, info.map), gained: names(end, start), lost: names(start, end) };
+  return {
+    startRank: rankOf(start, info.map, heldScore(startWorld(s, data)?.held ?? {})),
+    endRank: rankOf(end, info.map, overseasScore(s, data)),
+    gained: names(end, start),
+    lost: names(start, end),
+  };
 }

@@ -46,9 +46,10 @@ const newWorld = (routes: string[], held: WorldState['held']): WorldState => ({
 });
 
 // 即位したときの状態。地図が開く前に即位した君主は、何も持たずに自分で広げる
-export function startWorld(s: GameState, data: GameData): WorldState {
-  const me = powerOf(s, data)!;
-  const w = data.world!;
+export function startWorld(s: GameState, data: GameData): WorldState | undefined {
+  const me = powerOf(s, data);
+  const w = data.world;
+  if (!me || !w) return undefined;
   const { auto } = w.history.powers[me];
   const { year } = s.accession;
   return newWorld(historicRoutes(w, me, Math.max(year, auto)), year >= auto ? historicHoldings(w, me, year) : {});
@@ -229,11 +230,11 @@ export function worldOptions(s: GameState, data: GameData, id: string): WorldOpt
   return out;
 }
 
-const changed = (n: GameState, id: string): void => {
+export const changed = (n: GameState, id: string): void => {
   n.worldChanged = [...new Set([...(n.worldChanged ?? []), id])];
 };
 
-const addUnrest = (w: WorldState, v: number): void => {
+export const addUnrest = (w: WorldState, v: number): void => {
   w.unrest = clamp(w.unrest + v, 0, 100);
 };
 
@@ -326,7 +327,7 @@ export function applyWorldAction(s: GameState, data: GameData, id: string, actio
         cur.owners[id] = { since: s.year };
         write(n, `${r.name}を引き払った。島は、もとの静けさを取り戻した。`);
       } else {
-        cur.owners[id] = { since: s.year, free: true };
+        if (!r.shared) cur.owners[id] = { since: s.year, free: true };
         add(n, 'court', -3);
         n.hidden.deeds.diplomacy += 5;
         write(n, `${r.name}の独立を認めた。式典は和やかで、借金の話だけが持ち越された。`);
@@ -404,6 +405,9 @@ export function worldTotals(s: GameState, data: GameData): WorldTotals {
 }
 
 // 国の格に足す、海の向こうの広さ
+export const heldScore = (held: WorldState['held']): number =>
+  Object.values(held).reduce((a, h) => a + (h.level === 'post' ? 0.2 : h.self ? 0.3 : 0.45), 0);
+
 export function overseasScore(s: GameState, data: GameData): number {
-  return Object.values(worldOf(s, data)?.held ?? {}).reduce((a, h) => a + (h.level === 'post' ? 0.2 : h.self ? 0.3 : 0.45), 0);
+  return heldScore(worldOf(s, data)?.held ?? {});
 }
