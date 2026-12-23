@@ -255,6 +255,7 @@ export interface WorldRegion {
   tradeOnly?: boolean; // 強大な国なので商館だけ
   shared?: boolean; // いくつもの国が並んで拠点を持てる
   settler?: boolean; // 入植者が多く、のちに独立を求める
+  epidemic?: boolean; // ヨーロッパから来た病で、人が大きく減った
   closed?: { from: number; to: number; except: PowerId[] }; // 国を閉ざしていた年
 }
 export interface WorldMap {

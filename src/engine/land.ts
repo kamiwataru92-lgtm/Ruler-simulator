@@ -1,8 +1,9 @@
+import { add, clamp, pick, tenths, write } from './change';
 import type { GameData } from './data';
 import { riskMult } from './fate';
 import { capitalAt } from './place';
 import { createRng, restoreRng } from './rng';
-import type { GameState, Land, LogEntry, MapData, Period, Province, Rng, Territory } from './types';
+import type { GameState, Land, MapData, Period, Province, Rng, Territory } from './types';
 
 // 領土の地図。遠征・反乱・属国を動かす純粋関数。
 // 毎年の動きの乱数は seed と年から作るので、出来事や運命の抽選の並びには影響しない
@@ -11,14 +12,6 @@ export const CAMPAIGN = { treasury: 10, military: 3, yearTreasury: 3, yearMilita
 export const SUPPRESS = { treasury: 6, military: 4 };
 export const APPEASE = { treasury: 12, chance: 0.7 };
 export const ANNEX = { treasury: 10, chance: 0.6 };
-
-const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x));
-const add = (n: GameState, key: keyof GameState['params'], v: number): void => {
-  n.params[key] = clamp(n.params[key] + v, 0, 100);
-};
-const write = (n: GameState, text: string, kind: LogEntry['kind'] = 'event'): void => {
-  n.log.push({ reignYear: n.reignYear, year: n.year, text, kind });
-};
 
 export interface LandInfo {
   map: MapData;
@@ -94,8 +87,6 @@ export interface LandOption {
   reason?: string; // あれば今は使えない
 }
 
-const tenths = (x: number): string => `${Math.round(x * 10)}割`;
-
 // その州に対してできること
 export function landOptions(s: GameState, data: GameData, id: string): LandOption[] {
   const info = landInfo(s, data);
@@ -156,8 +147,6 @@ export function landOptions(s: GameState, data: GameData, id: string): LandOptio
     },
   ];
 }
-
-const pick = (rng: Rng, xs: string[]): string => xs[rng.int(0, xs.length - 1)];
 
 function gain(n: GameState, land: Land, id: string, status: 'own' | 'vassal'): void {
   land[id] = { status };

@@ -4,7 +4,7 @@
 //   native: 現地の国の強さ(1〜3), wealth: 豊かさ(1〜3), far: 遠さ(1〜3), goods: 産物,
 //   people: 現地の国や人びと（空なら無人島）, known: ヨーロッパの船が初めて着いた年, note: 一言,
 //   max: 中心点からこの度数まで（省略時は下の max）, clip: この範囲の中だけ [西, 東, 南, 北] }
-// tradeOnly: 強大な国なので商館だけ。shared: いくつもの国が並んで拠点を持てる。settler: 入植者が多く、のちに独立を求める
+// tradeOnly: 強大な国なので商館だけ。epidemic: ヨーロッパから来た病で人が大きく減った。shared: いくつもの国が並んで拠点を持てる。settler: 入植者が多く、のちに独立を求める
 // 数値と年はおおまかな推定。境は中心点からの近さで引いたもので、史実の領域ではない
 export const WORLD = {
   width: 236,
@@ -26,7 +26,7 @@ export const WORLD = {
     },
     canary: {
       name: 'カナリア諸島', label: ['カナリア', -19, 25.6], dots: [[-17.5, 28.4], [-15.6, 28.1], [-14, 28.8]], links: ['home', 'senegal', 'hispaniola', 'antilles'],
-      native: 1, wealth: 1, far: 1, goods: '砂糖', people: 'グアンチェの人びと', known: 1339,
+      native: 1, wealth: 1, far: 1, goods: '砂糖', people: 'グアンチェの人びと', known: 1339, epidemic: true,
       note: 'ここから西へ向かう風が吹いている。どこへ着くのかは、誰も知らない。',
     },
     senegal: {
@@ -46,7 +46,7 @@ export const WORLD = {
     },
     cape: {
       name: '喜望峰', label: ['喜望峰', 22, -31], at: [[19.5, -33], [24, -32.5]], links: ['mozambique', 'madagascar', 'brazil_s'],
-      native: 1, wealth: 1, far: 2, goods: '水と野菜', people: 'コイコイの人びと', known: 1488,
+      native: 1, wealth: 1, far: 2, goods: '水と野菜', people: 'コイコイの人びと', known: 1488, epidemic: true,
       note: '船乗りはここで水と野菜を積む。もとの名は「嵐の岬」。改名の効果は、天気には及ばない。',
     },
     mozambique: {
@@ -137,102 +137,102 @@ export const WORLD = {
     },
     australia: {
       name: 'オーストラリア', label: ['オーストラリア', 143, -29], at: [[150, -32.5], [146, -37], [151.5, -26.5], [140, -35.5], [147, -21]], links: [],
-      native: 1, wealth: 1, far: 3, goods: '羊毛', people: 'アボリジナルの人びと', known: 1606,
+      native: 1, wealth: 1, far: 3, goods: '羊毛', people: 'アボリジナルの人びと', known: 1606, epidemic: true,
       note: 'あまりに遠いので、本国は囚人を送ることを思いついた。',
     },
     newfoundland: {
       name: 'ニューファンドランド', label: ['ニューファンドランド', -44, 53], at: [[-56, 48.7], [-59, 52.5]], links: ['home', 'canada', 'newengland'],
-      native: 1, wealth: 1, far: 1, goods: '鱈', people: 'ベオスックの人びと', known: 1497,
+      native: 1, wealth: 1, far: 1, goods: '鱈', people: 'ベオスックの人びと', known: 1497, epidemic: true,
       note: '籠を下ろすだけで鱈が捕れるという。寒さについては、報告書の最後に小さく書いてある。',
     },
     canada: {
       name: 'カナダ', label: ['カナダ', -74, 49.5], at: [[-71, 47], [-76, 45.8], [-65, 46], [-72, 51], [-82, 47.5]], links: ['newengland', 'louisiana'],
-      native: 2, wealth: 1, far: 2, goods: '毛皮', people: 'ヒューロンとイロコイの人びと', known: 1534, settler: true,
+      native: 2, wealth: 1, far: 2, goods: '毛皮', people: 'ヒューロンとイロコイの人びと', known: 1534, epidemic: true, settler: true,
       note: '冬は長く、川は凍る。それでも人が来るのは、本国でビーバーの帽子がはやっているからである。',
     },
     newengland: {
       name: 'ニューイングランド', label: ['ニューイングランド', -48.5, 47.4], at: [[-71.6, 43.4], [-69, 44.8]], links: ['hudson'],
-      native: 1, wealth: 1, far: 2, goods: '木材と魚', people: 'ワンパノアグの人びと', known: 1524, settler: true,
+      native: 1, wealth: 1, far: 2, goods: '木材と魚', people: 'ワンパノアグの人びと', known: 1524, epidemic: true, settler: true,
       note: '信仰の自由を求めて来た人びとは、着いた翌年から、よその信仰を追い出し始めた。',
     },
     hudson: {
       name: 'ハドソン川', label: ['ハドソン川', -60, 42.2], at: [[-74.6, 41.4]], links: ['virginia'],
-      native: 1, wealth: 1, far: 2, goods: '毛皮', people: 'レナペの人びと', known: 1524, settler: true,
+      native: 1, wealth: 1, far: 2, goods: '毛皮', people: 'レナペの人びと', known: 1524, epidemic: true, settler: true,
       note: '河口の細長い島は、布と小間物と引きかえに「買った」ことになっている。',
     },
     virginia: {
       name: 'ヴァージニア', label: ['ヴァージニア', -63.5, 37], at: [[-78.3, 37.6], [-80, 34.6]], links: ['florida', 'antilles'],
-      native: 2, wealth: 2, far: 2, goods: 'タバコ', people: 'ポウハタンの人びと', known: 1524, settler: true,
+      native: 2, wealth: 2, far: 2, goods: 'タバコ', people: 'ポウハタンの人びと', known: 1524, epidemic: true, settler: true,
       note: '最初の入植者は金を探して飢えた。救ったのは現地の人びとと、煙の出る草である。',
     },
     florida: {
       name: 'フロリダ', label: ['フロリダ', -71.5, 31], at: [[-81.6, 28], [-83, 30.8], [-86, 31]], links: ['cuba', 'louisiana', 'hispaniola'],
-      native: 2, wealth: 1, far: 2, goods: '見張りの港', people: 'ティムクアの人びと', known: 1513,
+      native: 2, wealth: 1, far: 2, goods: '見張りの港', people: 'ティムクアの人びと', known: 1513, epidemic: true,
       note: '若返りの泉があるという噂がある。見つけた者がいないことは、墓の数で分かる。',
     },
     louisiana: {
       name: 'ルイジアナ', label: ['ルイジアナ', -92, 36], at: [[-91, 31], [-91, 35.5], [-90, 40.5], [-96, 31]], links: ['mexico', 'cuba'],
-      native: 2, wealth: 1, far: 2, goods: '毛皮と綿花', people: 'ナチェズの人びと', known: 1541,
+      native: 2, wealth: 1, far: 2, goods: '毛皮と綿花', people: 'ナチェズの人びと', known: 1541, epidemic: true,
       note: '大河がどこから来るのか、誰も知らない。知らないまま、すべて自分のものだと言い出す者が必ずいる。',
     },
     mexico: {
       name: 'メキシコ', label: ['メキシコ', -103, 22.5], at: [[-99, 19.4], [-103, 23], [-96, 17], [-107, 27.5], [-90, 19.5]], links: ['centralam', 'cuba'],
-      native: 3, wealth: 3, far: 2, goods: '銀', people: 'アステカ帝国', known: 1517, settler: true,
+      native: 3, wealth: 3, far: 2, goods: '銀', people: 'アステカ帝国', known: 1517, epidemic: true, settler: true,
       note: '湖の上の都は、本国のどの町よりも大きかった。初めて見た者は、夢かと思ったと書いている。',
     },
     centralam: {
       name: '中央アメリカ', label: ['中央アメリカ', -96, 11.5], at: [[-90, 15], [-86, 13], [-83.6, 10], [-80, 8.6]], links: ['cuba', 'peru', 'granada'],
-      native: 2, wealth: 1, far: 2, goods: '藍とカカオ', people: 'マヤの国々', known: 1502, settler: true,
+      native: 2, wealth: 1, far: 2, goods: '藍とカカオ', people: 'マヤの国々', known: 1502, epidemic: true, settler: true,
       note: '細い陸地の向こうに、もう一つ海がある。運河の話は、このころから出ている。',
     },
     cuba: {
       name: 'キューバ', label: ['キューバ', -81.5, 18.6], at: [[-79, 22], [-76.2, 20.6], [-82.6, 22.8]], links: ['hispaniola'],
-      native: 1, wealth: 2, far: 2, goods: '砂糖とタバコ', people: 'タイノの人びと', known: 1492,
+      native: 1, wealth: 2, far: 2, goods: '砂糖とタバコ', people: 'タイノの人びと', known: 1492, epidemic: true,
       note: '新大陸の船が集まる港。海賊も、同じ理由で集まる。',
     },
     hispaniola: {
       name: 'イスパニョーラ島', label: ['イスパニョーラ', -60.5, 21.4], at: [[-71, 19]], links: ['antilles', 'granada'],
-      native: 1, wealth: 3, far: 2, goods: '砂糖', people: '島のタイノの人びと', known: 1492, settler: true,
+      native: 1, wealth: 3, far: 2, goods: '砂糖', people: '島のタイノの人びと', known: 1492, epidemic: true, settler: true,
       note: '島の人びとは、船が来るまで天然痘を知らなかった。',
     },
     antilles: {
       name: '小アンティル諸島', label: ['小アンティル', -53.5, 15.4], dots: [[-62, 17.4], [-61.5, 15.8], [-61, 14.4], [-60.2, 13], [-69, 12.2]], links: ['guiana', 'granada'],
-      native: 1, wealth: 2, far: 2, goods: '砂糖', people: 'カリナゴの人びと', known: 1493, shared: true,
+      native: 1, wealth: 2, far: 2, goods: '砂糖', people: 'カリナゴの人びと', known: 1493, epidemic: true, shared: true,
       note: '島ごとに旗が違い、ときどき朝になると旗が変わっている。砂糖だけは、どの島でも同じ味がする。',
     },
     granada: {
       name: 'ヌエバ・グラナダ', label: ['ヌエバ・グラナダ', -73, 6], at: [[-74, 4.6], [-73.5, 9], [-67, 8.6], [-78.4, 0.5]], links: ['guiana', 'peru'],
-      native: 2, wealth: 2, far: 2, goods: '金とエメラルド', people: 'ムイスカの国々', known: 1499, settler: true,
+      native: 2, wealth: 2, far: 2, goods: '金とエメラルド', people: 'ムイスカの国々', known: 1499, epidemic: true, settler: true,
       note: '全身に金の粉をぬる王がいるという。探しに行った者は、たいてい泥だらけで帰ってくる。',
     },
     guiana: {
       name: 'ギアナ', label: ['ギアナ', -51.5, 7], at: [[-58.6, 5.6], [-55.6, 4.6], [-52.8, 4]], links: ['brazil_ne'],
-      native: 1, wealth: 1, far: 2, goods: '砂糖', people: 'アラワクの人びと', known: 1498, shared: true,
+      native: 1, wealth: 1, far: 2, goods: '砂糖', people: 'アラワクの人びと', known: 1498, epidemic: true, shared: true,
       note: '海岸は泥、奥は密林。地図の空白がいちばん長く残った場所の一つ。',
     },
     brazil_ne: {
       name: 'ブラジル北東部', label: ['ブラジル北東', -39, -8], at: [[-37, -8.5], [-40, -5], [-40, -13], [-44.5, -4.5]], links: ['brazil_s'],
-      native: 1, wealth: 3, far: 2, goods: '砂糖', people: 'トゥピの人びと', known: 1500, settler: true,
+      native: 1, wealth: 3, far: 2, goods: '砂糖', people: 'トゥピの人びと', known: 1500, epidemic: true, settler: true,
       note: '赤い染料の木から国の名が付いた。木を切り終えると、砂糖の畑が始まった。',
     },
     brazil_s: {
       name: 'ブラジル南部', label: ['ブラジル南部', -46, -21.5], at: [[-43, -21], [-47.5, -22.8], [-44, -18], [-51, -26.5]], links: ['laplata'],
-      native: 2, wealth: 2, far: 2, goods: '金', people: 'グアラニーの人びと', known: 1502, settler: true,
+      native: 2, wealth: 2, far: 2, goods: '金', people: 'グアラニーの人びと', known: 1502, epidemic: true, settler: true,
       note: '奥地で金が見つかるまで、誰もここを急いで欲しがらなかった。',
     },
     peru: {
       name: 'ペルー', label: ['ペルー', -76, -11], at: [[-76, -11], [-72.5, -14.5], [-79, -6.5], [-67, -18]], links: ['chile'],
-      native: 3, wealth: 3, far: 3, goods: '銀', people: 'インカ帝国', known: 1526, settler: true,
+      native: 3, wealth: 3, far: 3, goods: '銀', people: 'インカ帝国', known: 1526, epidemic: true, settler: true,
       note: '山一つが銀でできている。山に入った人の数は記録があり、出てきた人の数は記録がない。',
     },
     chile: {
       name: 'チリ', label: ['チリ', -78, -35], at: [[-71, -33], [-72.6, -38], [-70.4, -28.5], [-73, -43]], links: ['laplata'],
-      native: 3, wealth: 1, far: 3, goods: '小麦', people: 'マプチェの人びと', known: 1536, settler: true,
+      native: 3, wealth: 1, far: 3, goods: '小麦', people: 'マプチェの人びと', known: 1536, epidemic: true, settler: true,
       note: '南の人びとは、どの帝国にも征服されたことがない。兵舎では、いちばん嫌がられる赴任先である。',
     },
     laplata: {
       name: 'ラプラタ', label: ['ラプラタ', -58, -36], at: [[-60, -33.5], [-60, -37.5], [-63, -29.5], [-57.5, -26.5], [-56, -32]], links: [],
-      native: 2, wealth: 1, far: 3, goods: '牛の皮', people: 'ケランディの人びと', known: 1516, settler: true,
+      native: 2, wealth: 1, far: 3, goods: '牛の皮', people: 'ケランディの人びと', known: 1516, epidemic: true, settler: true,
       note: '「銀の川」と名付けたが、銀は出なかった。名前だけが残り、牛が増えた。',
     },
   },

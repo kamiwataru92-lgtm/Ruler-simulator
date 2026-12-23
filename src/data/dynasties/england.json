@@ -4,6 +4,7 @@
   "region": "west",
   "convention": "west",
   "namesFile": "england",
+  "power": "england",
   "currency": {
     "name": "銀貨",
     "unit": "ポンド",

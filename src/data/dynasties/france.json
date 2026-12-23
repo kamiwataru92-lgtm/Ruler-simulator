@@ -4,6 +4,7 @@
   "region": "west",
   "convention": "west",
   "namesFile": "france",
+  "power": "france",
   "currency": {
     "name": "銀貨",
     "unit": "リーブル",
