@@ -214,6 +214,19 @@ describe('治め方と守れる数', () => {
     expect(income({}, { ...rich, mexico: { ...colony, trouble: { kind: 'revolt', since: 1, strength: 3 } } })).toBeLessThan(income({}));
   });
 
+  it('すでに広い国でも、実りのある地域を足せば年の収入が増える', () => {
+    const s = sea('spain', 1600);
+    const held = { ...worldOf(s, data)!.held, java: colony, sumatra: colony, ceylon: colony };
+    expect(worldTotals({ ...s, world: w(held) }, data).income).toBeGreaterThan(worldTotals(s, data).income);
+  });
+
+  it('大きな海外をしぼり取ると、国庫への入りが目に見えて増える', () => {
+    const s = sea('spain', 1600);
+    const income = (rule: WorldState['rule']) => worldTotals({ ...s, world: w(worldOf(s, data)!.held, { rule }) }, data).income;
+    expect(income('normal')).toBeGreaterThan(0);
+    expect(income('squeeze') - income('normal')).toBeGreaterThanOrEqual(5);
+  });
+
   it('会社があると商館の収入が増える', () => {
     const s = sea('netherlands', 1700, { world: w({ malabar: post, bengal: post, macau: post, coromandel: post, java: post, moluccas: post }) });
     expect(worldTotals({ ...s, flags: ['company'] }, data).income).toBeGreaterThan(worldTotals(s, data).income);

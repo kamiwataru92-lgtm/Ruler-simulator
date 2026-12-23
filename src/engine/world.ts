@@ -385,25 +385,27 @@ export interface WorldTotals {
   income: number; // 国庫の点／年
 }
 
+// 1年の取り分（その地域の実り1あたり）と、守る手間1あたりの費用
+const YIELD = { colony: 0.3, self: 0.15, post: 0.22, companyPost: 0.3 };
+const UPKEEP = 0.25;
 const RULE_RATE: Record<WorldRule, number> = { squeeze: 2, normal: 1, loose: 0.6 };
 
 export function worldTotals(s: GameState, data: GameData): WorldTotals {
   const cur = worldOf(s, data);
   const t = { colonies: 0, posts: 0, load: 0, guard: 0, over: 0, income: 0 };
   if (!cur) return t;
+  const post = s.flags.includes('company') ? YIELD.companyPost : YIELD.post;
   let yields = 0;
   for (const [id, h] of Object.entries(cur.held)) {
     const colony = h.level === 'colony';
     t[colony ? 'colonies' : 'posts'] += 1;
     t.load += colony && !h.self ? 1 : 0.5;
     if (h.trouble) continue;
-    const rate = !colony ? (s.flags.includes('company') ? 0.4 : 0.3) : h.self ? 0.2 : 0.4 * RULE_RATE[cur.rule];
-    yields += regionOf(data.world!, id).wealth * rate;
+    yields += regionOf(data.world!, id).wealth * (!colony ? post : h.self ? YIELD.self : YIELD.colony * RULE_RATE[cur.rule]);
   }
   t.guard = Math.floor(4 + s.params.military / 8) + (s.flags.includes('shipyard') ? 2 : 0);
   t.over = Math.max(0, t.load - t.guard);
-  // 広げるほど、1つあたりのもうけは減る。守る手間のぶんを引く
-  t.income = Math.round(2 * Math.sqrt(yields) - 0.3 * t.load);
+  t.income = Math.round(yields - UPKEEP * t.load);
   return t;
 }
 
