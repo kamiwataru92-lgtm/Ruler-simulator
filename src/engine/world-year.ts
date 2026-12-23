@@ -1,12 +1,12 @@
 import { add, clamp, pick, write } from './change';
 import type { GameData } from './data';
 import { riskMult } from './fate';
-import { claimsAt, inUnion, isIndependent, lossesAt, rivalsAt, strengthOf, type World } from './history';
+import { claimsAt, inUnion, isIndependent, lossesAt, strengthOf, type World } from './history';
 import { createRng } from './rng';
 import type { GameState, OverseasLevel, Period, PowerId, Rng, WorldRegion, WorldState } from './types';
 import {
   addUnrest, applyWorldAction, changed, fleetChance, FLEET_YEAR, isClosed, placeName, powerName, powerOf, regionOf, resistance,
-  rivalHolder, startWorld, worldOf, worldTotals,
+  rivalHolder, rivalsIn, startWorld, worldOf, worldTotals,
 } from './world';
 
 // 海の向こうの1年分の動き。乱数は seed と年から作るので、本国の抽選の並びには影響しない
@@ -301,7 +301,7 @@ function startRaid({ n, data, w, me, cur, rng }: Sea, p: Period): void {
   const by = rng.pickWeighted(rivals, strength);
   // その国の拠点が近くにある地域ほど狙われる
   const near = (id: string): boolean =>
-    [id, ...regionOf(w, id).links].some((l) => l !== 'home' && rivalsAt(w, l, n.year, me, cur.owners[l]).some((x) => x.power === by));
+    [id, ...regionOf(w, id).links].some((l) => l !== 'home' && rivalsIn(n, data, l).some((x) => x.power === by));
   const id = rng.pickWeighted(targets, (t) => (near(t) ? 4 : 1));
   cur.held[id].trouble = { kind: 'siege', since: n.reignYear, strength: strength(by), by };
   changed(n, id);

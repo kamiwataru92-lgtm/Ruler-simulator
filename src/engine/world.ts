@@ -1,6 +1,6 @@
 import { add, clamp, tenths, write } from './change';
 import type { GameData } from './data';
-import { historicHoldings, historicRoutes, inUnion, isIndependent, rivalsAt, strengthOf, type World } from './history';
+import { historicHoldings, historicRoutes, inUnion, isIndependent, rivalsAt, strengthOf, type Rival, type World } from './history';
 import { restoreRng } from './rng';
 import type { FleetGoal, GameState, Holding, PowerId, WorldRegion, WorldRule, WorldState } from './types';
 
@@ -87,11 +87,14 @@ export const placeName = (s: GameState, cur: WorldState, r: WorldRegion): string
 
 export const powerName = (w: World, p: PowerId): string => w.history.powers[p].name;
 
+// 今その地域に拠点を持つ、ほかの国
+export function rivalsIn(s: GameState, data: GameData, id: string): Rival[] {
+  return rivalsAt(data.world!, id, s.year, powerOf(s, data)!, worldOf(s, data)?.owners[id], s.accession.year);
+}
+
 // その地域を植民地にしている、ほかの国。いくつもの国が並べる地域では、だれも独り占めしていない
 export function rivalHolder(s: GameState, data: GameData, r: WorldRegion): PowerId | undefined {
-  if (r.shared) return undefined;
-  const owner = worldOf(s, data)?.owners[r.id];
-  return rivalsAt(data.world!, r.id, s.year, powerOf(s, data)!, owner).find((x) => x.level === 'colony')?.power;
+  return r.shared ? undefined : rivalsIn(s, data, r.id).find((x) => x.level === 'colony')?.power;
 }
 
 export const isClosed = (s: GameState, r: WorldRegion, me: PowerId): boolean =>

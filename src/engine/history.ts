@@ -18,8 +18,8 @@ export function isIndependent(w: World, region: string, year: number, owner?: Ow
   return owner?.free === true || rowsOf(w, region).some((e) => e.by === 'independence' && e.to! < year);
 }
 
-// その年にその地域に拠点を持つ、ほかの国
-export function rivalsAt(w: World, region: string, year: number, me: PowerId, owner?: Owner): Rival[] {
+// その年にその地域に拠点を持つ、ほかの国。start は即位の年で、それより前のことは年表どおりに起きている
+export function rivalsAt(w: World, region: string, year: number, me: PowerId, owner?: Owner, start = 0): Rival[] {
   if (isIndependent(w, region, year, owner)) return [];
   const rows = rowsOf(w, region).filter((e) => e.power !== me && e.level !== 'route');
   const comes = (after: number): boolean => rows.some((e) => e.level === 'colony' && e.from > after && e.from <= year);
@@ -27,8 +27,8 @@ export function rivalsAt(w: World, region: string, year: number, me: PowerId, ow
     .filter((e) => {
       if (e.from > year) return false;
       if (owner && e.level === 'colony' && e.from <= owner.since) return false;
-      // 自分の国に取られて終わるはずだった行は、次の国が来るまで続く
-      return year <= (e.to ?? Infinity) || (e.by === me && !comes(e.from));
+      // 自分の国に取られて終わるはずだった行は、自分で取らない限り、次の国が来るまで続く
+      return year <= (e.to ?? Infinity) || (e.by === me && e.to! >= start && !comes(e.from));
     })
     .map(({ power, level }) => ({ power, level: level as OverseasLevel }));
   if (owner?.power && !comes(owner.since)) out.push({ power: owner.power, level: 'colony' });

@@ -30,17 +30,17 @@ export const WORLD = {
       note: 'ここから西へ向かう風が吹いている。どこへ着くのかは、誰も知らない。',
     },
     senegal: {
-      name: 'セネガルとギニア', label: ['セネガル', -11, 13.5], at: [[-15, 14.5], [-12, 11], [-11, 7.5]], links: ['goldcoast', 'brazil_ne'],
+      name: 'セネガルとギニア', label: ['セネガル', -11, 13.5], at: [[-15, 14.5], [-13, 11], [-11, 7.5]], max: 3.8, links: ['goldcoast', 'brazil_ne'],
       native: 2, wealth: 1, far: 1, goods: '樹脂と金', people: 'ウォロフの国々', known: 1444,
       note: '砂漠を越えずに金の国へ着ける。隊商たちは、ひどく機嫌が悪い。',
     },
     goldcoast: {
-      name: '黄金海岸', label: ['黄金海岸', 0, 9], at: [[-5.5, 7], [-1, 7.5], [3.5, 8], [7, 7]], links: ['kongo', 'brazil_ne'],
+      name: '黄金海岸', label: ['黄金海岸', 0, 9], at: [[-5.5, 6.5], [-1, 6.5], [3, 7.4], [6.5, 6]], max: 3.4, links: ['kongo', 'brazil_ne'],
       native: 3, wealth: 2, far: 2, goods: '金', people: 'アカンの国々', known: 1471,
       note: '砦がならぶ海岸。砦の地下から船に乗せられるのは、金ではなく人である。',
     },
     kongo: {
-      name: 'コンゴとアンゴラ', label: ['アンゴラ', 17, -10], at: [[13.5, -5], [15, -10], [15.5, -14.5]], links: ['cape', 'brazil_ne'],
+      name: 'コンゴとアンゴラ', label: ['アンゴラ', 17, -10], at: [[13.5, -5], [14.6, -10], [14.4, -14.5]], max: 3.8, links: ['cape', 'brazil_ne'],
       native: 2, wealth: 2, far: 2, goods: '象牙', people: 'コンゴ王国', known: 1482,
       note: '王は使節を喜んで迎えた。のちに、民を連れ去らないでほしいと何度も手紙を書いた。',
     },
@@ -50,7 +50,7 @@ export const WORLD = {
       note: '船乗りはここで水と野菜を積む。もとの名は「嵐の岬」。改名の効果は、天気には及ばない。',
     },
     mozambique: {
-      name: 'モザンビーク', label: ['モザンビーク', 31, -14.5], at: [[35.5, -16], [34, -20.5], [38.5, -10.5], [39, -5.5]], links: ['madagascar', 'malabar', 'hormuz'],
+      name: 'モザンビーク', label: ['モザンビーク', 31, -14.5], at: [[37, -16.5], [34.6, -20.5], [39.5, -11.5], [38.6, -6.5], [40, -3]], max: 3.6, links: ['madagascar', 'malabar', 'hormuz'],
       native: 2, wealth: 1, far: 2, goods: '金と象牙', people: 'スワヒリの港町', known: 1498,
       note: 'インドへ渡る風を待つ港。風は半年に一度、向きを変える。',
     },
@@ -70,17 +70,17 @@ export const WORLD = {
       note: '塩と砂しかない島に、世界中の商人が集まる。水は対岸から買っている。',
     },
     malabar: {
-      name: 'インド西岸', label: ['インド西岸', 66.6, 14.5], at: [[74, 15.5], [73, 20], [71.5, 22.5], [76, 11]], links: ['ceylon'],
+      name: 'インド西岸', label: ['インド西岸', 66.6, 14.5], at: [[74, 15.5], [72.8, 19], [72.4, 21.6], [75.4, 12.4], [76.6, 9.6]], max: 2.5, links: ['ceylon'],
       native: 3, wealth: 3, far: 3, goods: '胡椒', people: 'カリカットの王たち', known: 1498, shared: true,
       note: '胡椒が山と積まれている。贈り物に帽子と蜂蜜を持っていくと、笑われる。',
     },
     coromandel: {
-      name: 'インド東岸', label: ['インド東岸', 87.4, 13.4], at: [[79.4, 12.5], [81, 16.5], [78.6, 9.8]], links: ['ceylon', 'bengal', 'malacca'],
+      name: 'インド東岸', label: ['インド東岸', 87.4, 13.4], at: [[79.4, 12.5], [80.2, 15.4], [82.4, 17.2], [78.6, 9.8]], max: 2.5, links: ['ceylon', 'bengal', 'malacca'],
       native: 2, wealth: 2, far: 3, goods: '綿布', people: '南インドの諸侯', known: 1505, shared: true,
       note: '薄くて軽い綿布の産地。本国の毛織物職人は、この海岸の名を聞くだけで怒り出す。',
     },
     bengal: {
-      name: 'ベンガル', label: ['ベンガル', 88, 24.5], at: [[88, 23.5], [85.5, 21], [91, 23.5]], links: ['malacca'],
+      name: 'ベンガル', label: ['ベンガル', 88, 24.5], at: [[88, 23.5], [86.4, 21], [91, 23.5]], max: 3.4, links: ['malacca'],
       native: 3, wealth: 3, far: 3, goods: '絹と綿布', people: 'ベンガルの太守', known: 1517, shared: true,
       note: '世界でも指折りの豊かな土地。商館の帳簿係は、そのことを本国に黙っている。',
     },
@@ -115,17 +115,17 @@ export const WORLD = {
       note: '年に一度、銀を積んだ船が大洋を渡ってくる。沈んだ年は、町じゅうが破産する。',
     },
     indochina: {
-      name: 'インドシナ', label: ['インドシナ', 103, 15], at: [[100.5, 14.5], [105.5, 11.5], [107, 16.5], [105.3, 20.8], [102.5, 18]], links: ['macau'],
+      name: 'インドシナ', label: ['インドシナ', 103, 15], at: [[100.5, 14.5], [105.5, 11.5], [107, 16.5], [105.3, 20.8]], max: 3.8, links: ['macau'],
       native: 3, wealth: 2, far: 3, goods: '沈香と米', people: 'アユタヤと安南の王', known: 1511,
       note: '王は外国の使節をまとめて迎え、互いに見張らせる。長く続いている国は、理由がある。',
     },
     macau: {
-      name: '広東（マカオ）', label: ['広東', 113, 25.6], at: [[113.4, 23.2], [110, 22.8], [116.4, 24]], links: ['taiwan', 'japan'],
+      name: '広東（マカオ）', label: ['広東', 113, 25.6], at: [[113.4, 23.2], [110.4, 22], [116.6, 24]], max: 3.4, links: ['taiwan', 'japan'],
       native: 3, wealth: 3, far: 3, goods: '絹と茶', people: '中国の朝廷', known: 1513, tradeOnly: true,
       note: '役人は、貿易を「遠い国からの貢ぎ物」と帳簿に書く。呼び方だけの問題である。',
     },
     taiwan: {
-      name: '台湾', label: ['台湾', 124.5, 22.4], at: [[121, 23.7]], links: ['japan'],
+      name: '台湾', label: ['台湾', 124.5, 22.4], at: [[121, 23.7]], max: 2, clip: [[119.6, 123, 21, 26]], links: ['japan'],
       native: 1, wealth: 1, far: 3, goods: '鹿皮と砂糖', people: '島の先住の人びと', known: 1544,
       note: '大陸と日本のあいだの島。海賊の親分が、いちばん海図に詳しい。',
     },
@@ -141,7 +141,7 @@ export const WORLD = {
       note: 'あまりに遠いので、本国は囚人を送ることを思いついた。',
     },
     newfoundland: {
-      name: 'ニューファンドランド', label: ['ニューファンドランド', -44, 53], at: [[-56, 48.7], [-59, 52.5]], links: ['home', 'canada', 'newengland'],
+      name: 'ニューファンドランド', label: ['ニューファンドランド', -44, 55], at: [[-56, 48.7], [-59, 52.5]], links: ['home', 'canada', 'newengland'],
       native: 1, wealth: 1, far: 1, goods: '鱈', people: 'ベオスックの人びと', known: 1497, epidemic: true,
       note: '籠を下ろすだけで鱈が捕れるという。寒さについては、報告書の最後に小さく書いてある。',
     },
@@ -206,7 +206,7 @@ export const WORLD = {
       note: '全身に金の粉をぬる王がいるという。探しに行った者は、たいてい泥だらけで帰ってくる。',
     },
     guiana: {
-      name: 'ギアナ', label: ['ギアナ', -51.5, 7], at: [[-58.6, 5.6], [-55.6, 4.6], [-52.8, 4]], links: ['brazil_ne'],
+      name: 'ギアナ', label: ['ギアナ', -47.5, 7.4], at: [[-58.6, 5.6], [-55.6, 4.6], [-52.8, 4]], max: 4, links: ['brazil_ne'],
       native: 1, wealth: 1, far: 2, goods: '砂糖', people: 'アラワクの人びと', known: 1498, epidemic: true, shared: true,
       note: '海岸は泥、奥は密林。地図の空白がいちばん長く残った場所の一つ。',
     },

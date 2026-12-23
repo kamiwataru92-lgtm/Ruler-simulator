@@ -36,6 +36,16 @@ describe('ほかの国の動き', () => {
     expect(colony('malacca', 1800, 'netherlands')).toEqual(['england']);
   });
 
+  it('即位より前に自分の国が取った土地に、前の持ち主は残っていない', () => {
+    const at = (region: string, year: number, me: PowerId, start: number): PowerId[] =>
+      rivalsAt(w, region, year, me, undefined, start).map((r) => r.power);
+    expect(at('hudson', 1700, 'england', 1700)).not.toContain('netherlands');
+    expect(at('goldcoast', 1660, 'netherlands', 1650)).toEqual([]);
+    expect(at('malacca', 1660, 'netherlands', 1650)).toEqual([]);
+    // 取る前に即位したのなら、自分で取るまではそのまま
+    expect(at('malacca', 1660, 'netherlands', 1630)).toEqual(['portugal']);
+  });
+
   it('自分の国の行は数えない。商館は並んでいてよい', () => {
     expect(rivalsAt(w, 'mexico', 1600, 'spain')).toEqual([]);
     expect(rivalsAt(w, 'macau', 1750, 'england').map((r) => r.power).sort()).toEqual(['france', 'netherlands', 'portugal']);

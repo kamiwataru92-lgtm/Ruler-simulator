@@ -1,21 +1,24 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { countryInfo, rulerInfo } from '../engine/info';
-import { rankOf, type LandAction } from '../engine/land';
+import type { LandAction } from '../engine/land';
 import { addressLine } from '../engine/place';
 import { reignLength } from '../engine/stats';
 import { reword } from '../engine/text';
 import type { PolicyOption } from '../engine/policies';
-import type { Dynasty, GameEvent, GameState, Lifestyle, Period } from '../engine/types';
+import type { Dynasty, GameEvent, GameState, Lifestyle, Period, WorldRule } from '../engine/types';
+import type { WorldAction } from '../engine/world';
 import EraInput from './EraInput';
 import EventCard from './EventCard';
 import InfoPanel from './InfoPanel';
 import LandMap from './LandMap';
 import LogView from './LogView';
 import ParamBar from './ParamBar';
-import MapSheet, { type LandView } from './MapSheet';
+import MapSheet, { type LandView, type MapTab } from './MapSheet';
 import PolicySheet from './PolicySheet';
 import Scene from './Scene';
 import SpeedControls, { type Speed } from './SpeedControls';
+import { signed } from './WorldPanel';
+import type { WorldView } from './world-view';
 
 interface Props {
   state: GameState;
@@ -40,6 +43,10 @@ interface Props {
   onOpenMap: () => void;
   onCloseMap: () => void;
   onLandAction: (provinceId: string, action: LandAction) => string;
+  world?: WorldView; // 海の向こうへ出られない君主と、地図を開いていない間は undefined
+  onOpenWorld: () => string;
+  onWorldAction: (regionId: string, action: WorldAction) => string;
+  onWorldRule: (rule: WorldRule) => void;
 }
 
 // ページ全体が普通にスクロールする。ヘッダーと操作は sticky で上に、
@@ -67,7 +74,15 @@ export default function ReignScreen({
   onOpenMap,
   onCloseMap,
   onLandAction,
+  world,
+  onOpenWorld,
+  onWorldAction,
+  onWorldRule,
 }: Props) {
+  const [mapTab, setMapTab] = useState<MapTab>('land'); // 大きい地図で最後に見ていたほう
+  const abroad = land?.abroad;
+  const bases = abroad ? abroad.colonies + abroad.posts : 0;
+  const troubles = abroad ? abroad.revolts + abroad.sieges : 0;
   // 出来事・元号のシートが優先。施策のシートはそれらと同時には開かない
   const blockingKind = s.eraPrompt ? 'era' : event ? `event:${event.id}` : null;
   const policiesOpen = blockingKind === null && policyOptions !== null;
@@ -122,13 +137,19 @@ export default function ReignScreen({
             <button
               type="button"
               className="mini-map"
-              aria-label={`地図を開く（${rankOf(land.land, land.map)}）`}
+              aria-label={`地図を開く（${land.rank}${bases > 0 ? `・海外${bases}` : ''}${troubles > 0 ? `・海外の反乱・攻撃${troubles}` : ''}）`}
               disabled={sheetOpen || s.ending !== undefined}
               onClick={onOpenMap}
             >
               <LandMap map={land.map} land={land.land} capital={land.capital} campaign={s.campaign?.target} changed={s.landChanged} year={s.year} />
+              {troubles > 0 && (
+                <span className="mini-map-alert" aria-hidden="true">
+                  {land.abroad.revolts > 0 ? '海外で反乱' : '海外に敵襲'}
+                </span>
+              )}
               <span className="mini-map-rank" aria-hidden="true">
-                {rankOf(land.land, land.map)} ⤢
+                {land.rank}
+                {bases > 0 && `・海外${bases}`} ⤢
               </span>
             </button>
           )
@@ -137,7 +158,7 @@ export default function ReignScreen({
       <p className="address">{addressLine(dynasty, s.year)}</p>
       <div className="info-panels">
         <InfoPanel title={reword(dynasty, '君主')} rows={rulerInfo(s, dynasty, period)} />
-        <InfoPanel title="国" rows={countryInfo(s, dynasty, period)} />
+        <InfoPanel title="国" rows={countryInfo(s, dynasty, period, abroad && bases > 0 ? `植民地${abroad.colonies}・商館${abroad.posts}（年${signed(abroad.income)}）` : undefined)} />
       </div>
       <ParamBar state={s} dynasty={dynasty} />
       <section className="log-section">
@@ -147,7 +168,19 @@ export default function ReignScreen({
         </div>
       </section>
       {mapOpen && land && !sheetOpen && (
-        <MapSheet state={s} dynasty={dynasty} view={land} onAction={onLandAction} onClose={onCloseMap} />
+        <MapSheet
+          state={s}
+          dynasty={dynasty}
+          view={land}
+          world={world}
+          tab={mapTab}
+          onTab={setMapTab}
+          onAction={onLandAction}
+          onOpenWorld={onOpenWorld}
+          onWorldAction={onWorldAction}
+          onWorldRule={onWorldRule}
+          onClose={onCloseMap}
+        />
       )}
       {sheetOpen && (
         <>

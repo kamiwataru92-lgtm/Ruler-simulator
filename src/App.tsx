@@ -10,6 +10,8 @@ import { endingHeadline } from './engine/info';
 import { posthumousTitle } from './engine/posthumous';
 import { restoreRng } from './engine/rng';
 import type { GameState, PosthumousTitle } from './engine/types';
+import { applyWorldAction, openWorld, setWorldRule } from './engine/world';
+import { worldSummary } from './engine/world-year';
 import { clearGame, loadGame, saveGame } from './save';
 import AccessionScreen from './ui/AccessionScreen';
 import { accessionPeriod, dynastyOf, rulerTotalOf, themeOf } from './ui/labels';
@@ -20,6 +22,7 @@ import type { Speed } from './ui/SpeedControls';
 import ResultScreen from './ui/ResultScreen';
 import Roulette, { candidateOf, rouletteCandidates } from './ui/Roulette';
 import TitleScreen from './ui/TitleScreen';
+import { worldView } from './ui/world-view';
 
 const DATA = loadGameData();
 const RULER_TOTAL = rulerTotalOf(DATA);
@@ -151,11 +154,18 @@ export default function App() {
         rulerTotal={RULER_TOTAL}
         land={landView(game, DATA)}
         landSummary={landSummary(game, DATA)}
+        world={worldView(game, DATA)}
+        worldSummary={worldSummary(game, DATA)}
         onRestart={start}
       />
     );
   } else {
     const ev = DATA.events.find((e) => e.id === game.pending[0]);
+    // 命令を反映して保存し、治世の記録に残った文を返す
+    const act = (n: GameState): string => {
+      update(n);
+      return n.log[n.log.length - 1].text;
+    };
     body = (
       <ReignScreen
         state={game}
@@ -183,11 +193,7 @@ export default function App() {
           setPoliciesOpen(false);
           if (resumeAfterSheet) setPlaying(true);
         }}
-        onApplyPolicy={(id) => {
-          const n = applyPolicy(game, DATA, id);
-          update(n);
-          return n.log[n.log.length - 1].text;
-        }}
+        onApplyPolicy={(id) => act(applyPolicy(game, DATA, id))}
         onLifestyle={(l) => update(setLifestyle(game, l))}
         land={landView(game, DATA)}
         mapOpen={mapOpen}
@@ -200,11 +206,11 @@ export default function App() {
           setMapOpen(false);
           if (resumeAfterSheet) setPlaying(true);
         }}
-        onLandAction={(id, action) => {
-          const n = applyLandAction(game, DATA, id, action);
-          update(n);
-          return n.log[n.log.length - 1].text;
-        }}
+        onLandAction={(id, action) => act(applyLandAction(game, DATA, id, action))}
+        world={mapOpen ? worldView(game, DATA) : undefined}
+        onOpenWorld={() => act(openWorld(game, DATA))}
+        onWorldAction={(id, action) => act(applyWorldAction(game, DATA, id, action))}
+        onWorldRule={(rule) => update(setWorldRule(game, DATA, rule))}
       />
     );
   }

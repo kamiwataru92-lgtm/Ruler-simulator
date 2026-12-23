@@ -41,11 +41,13 @@ export function rulerInfo(s: GameState, d: Dynasty, p: Period): InfoRow[] {
   return rewordRows(d, rows);
 }
 
-export function countryInfo(s: GameState, d: Dynasty, p: Period): InfoRow[] {
+// overseas は海の向こうの拠点と収入。何も持たなければ渡さない
+export function countryInfo(s: GameState, d: Dynasty, p: Period, overseas?: string): InfoRow[] {
   const c = capitalAt(d, s.year);
   return rewordRows(d, [
     { label: '王朝・時代', value: d.name === p.label ? d.name : `${d.name}・${p.label}` },
     { label: '都', value: c ? capitalLabel(c) : '不明' },
+    ...(overseas ? [{ label: '海外', value: overseas }] : []),
     { label: 'この時代の君主', value: `${p.rulerCount}人・平均在位${p.avgReign}年` },
     { label: '暗殺・廃位', value: `暗殺${p.stats.assassinatedPct}%・廃位${p.stats.deposedPct}%` },
     { label: '国の状態', value: stateSummary(s.params) },

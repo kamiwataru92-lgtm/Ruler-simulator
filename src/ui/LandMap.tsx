@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import type { Land, LandStatus, MapData, Province } from '../engine/types';
+import type { Land, LandStatus, MapData } from '../engine/types';
+import { shapesOf } from './map-shapes';
 
 interface Props {
   map: MapData;
@@ -28,41 +29,8 @@ export const STATE_LABEL: Record<MapState, string> = {
   free: '国の外',
 };
 
-interface Shapes {
-  sea: string;
-  plain: string;
-  provinces: { p: Province; fill: string; edge: string }[];
-}
-
-// 横に続くマスを1つの長方形にまとめたパス
-function shapesOf(map: MapData): Shapes {
-  const path = (hit: (x: number, y: number) => boolean): string => {
-    let d = '';
-    for (let y = 0; y < map.height; y++) {
-      for (let x = 0; x < map.width; x++) {
-        if (!hit(x, y)) continue;
-        const from = x;
-        while (x + 1 < map.width && hit(x + 1, y)) x++;
-        d += `M${from} ${y}h${x + 1 - from}v1h${from - x - 1}z`;
-      }
-    }
-    return d;
-  };
-  const at = (x: number, y: number): string => map.rows[y]?.[x] ?? '~';
-  const isProvince = (c: string): boolean => c !== '~' && c !== '.';
-  return {
-    sea: path((x, y) => at(x, y) === '~'),
-    plain: path((x, y) => at(x, y) === '.'),
-    provinces: map.provinces.map((p) => ({
-      p,
-      fill: path((x, y) => at(x, y) === p.ch),
-      edge: path((x, y) => at(x, y) === p.ch && [at(x + 1, y), at(x, y + 1)].some((c) => isProvince(c) && c !== p.ch)),
-    })),
-  };
-}
-
 export default function LandMap({ map, land, capital, campaign, changed = [], year, labels, selected, onSelect }: Props) {
-  const shapes = useMemo(() => shapesOf(map), [map]);
+  const shapes = useMemo(() => shapesOf(map, map.provinces), [map]);
   const cap = map.provinces.find((p) => p.id === capital);
   return (
     <svg
@@ -73,7 +41,7 @@ export default function LandMap({ map, land, capital, campaign, changed = [], ye
     >
       <path className="map-sea" d={shapes.sea} />
       <path className="map-plain" d={shapes.plain} />
-      {shapes.provinces.map(({ p, fill, edge }) => {
+      {shapes.areas.map(({ item: p, fill, edge }) => {
         const state = mapState(land, p.id, campaign);
         const cls = `province province-${state}${p.id === selected ? ' selected' : ''}`;
         const body = (

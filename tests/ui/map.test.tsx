@@ -77,6 +77,17 @@ describe('領土の地図', () => {
     expect(b.textContent).toContain('お金が足りません');
   });
 
+  it('都の州の説明は、西洋では朝廷ではなく宮廷になる', () => {
+    begin(tang());
+    openMap();
+    expect(sheet().getByText(/^朝廷のある州/)).toBeTruthy();
+    cleanup();
+    localStorage.clear();
+    begin(newGame(data, 3, { dynastyId: 'france' }));
+    openMap();
+    expect(sheet().getByText(/^宮廷のある州/)).toBeTruthy();
+  });
+
   it('反乱があれば、その州を選んだ状態で開く', () => {
     const s = tang();
     begin({ ...s, land: { ...landOf(s, data), hebei: { status: 'revolt', since: 1 } } });

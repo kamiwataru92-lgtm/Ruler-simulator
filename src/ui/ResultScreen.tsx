@@ -3,10 +3,13 @@ import type { LandSummary } from '../engine/land';
 import { reignLength } from '../engine/stats';
 import { fillTemplate, reword } from '../engine/text';
 import type { Dynasty, GameState, Period, PosthumousTitle } from '../engine/types';
+import type { WorldSummary } from '../engine/world-year';
 import { shareText } from '../share';
 import LandMap from './LandMap';
 import type { LandView } from './MapSheet';
 import { dominantDeedLabel, ENDING_LABELS } from './labels';
+import WorldMap from './WorldMap';
+import type { WorldView } from './world-view';
 
 interface Props {
   state: GameState;
@@ -16,10 +19,49 @@ interface Props {
   rulerTotal: number;
   land?: LandView;
   landSummary?: LandSummary;
+  world?: WorldView;
+  worldSummary?: WorldSummary;
   onRestart: () => void;
 }
 
-export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, land, landSummary, onRestart }: Props) {
+// 海の向こうの犠牲の大きさ（0〜3）ごとの一文。ここだけは茶化さない
+const VICTIMS = [
+  '',
+  'この治世のあいだに、海の向こうで命と土地を失った人びとがいる。その名前は、ほとんど書き残されていない。',
+  'この治世のあいだに、海の向こうの多くの村が、戦と病と重い仕事で失われた。命の数を数えた記録は、どこにもない。',
+  'この治世のあいだに、海の向こうでは、いくつもの民が人口の大半を失った。命の数は、のちの世の学者が推し量ることしかできない。',
+];
+
+const basesText = (x: WorldSummary['start']): string => `植民地${x.colonies}・商館${x.posts}`;
+
+function Overseas({ view, summary }: { view: WorldView; summary: WorldSummary }) {
+  const { start, end, gained, lost, victims } = summary;
+  const nothing = start.colonies + start.posts + end.colonies + end.posts === 0 && lost.length === 0;
+  return (
+    <section className="block" aria-label="海の向こう">
+      <h2>海の向こう</h2>
+      {nothing ? (
+        <p>海の向こうには何も持たないまま、治世を終えた。</p>
+      ) : (
+        <>
+          <p>
+            {basesText(start)}を継ぎ、{basesText(end)}を残した。
+          </p>
+          <div className="result-map">
+            <WorldMap view={view} />
+          </div>
+          <ul className="stats">
+            <li>得た土地：{gained.join('・') || 'なし'}</li>
+            <li>失った土地：{lost.join('・') || 'なし'}</li>
+          </ul>
+        </>
+      )}
+      {victims > 0 && <p>{VICTIMS[victims]}</p>}
+    </section>
+  );
+}
+
+export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, land, landSummary, world, worldSummary, onRestart }: Props) {
   const [copyMsg, setCopyMsg] = useState<string | null>(null);
   const shareRef = useRef<HTMLTextAreaElement>(null);
   const share = reword(dynasty, shareText(s, title, dynasty.name, rulerTotal));
@@ -106,6 +148,8 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
           </ul>
         </section>
       )}
+
+      {world && worldSummary && <Overseas view={world} summary={worldSummary} />}
 
       <section className="block" aria-label="統計との比較">
         <h2>統計との比較</h2>
