@@ -1,8 +1,10 @@
+import { add, clamp, pick, tenths, write } from './change';
 import type { GameData } from './data';
 import { riskMult } from './fate';
 import { capitalAt } from './place';
 import { createRng, restoreRng } from './rng';
-import type { GameState, Land, LogEntry, MapData, Period, Province, Rng, Territory } from './types';
+import type { GameState, Land, MapData, Period, Province, Rng, Territory } from './types';
+import { heldScore, overseasScore, startWorld } from './world';
 
 // 領土の地図。遠征・反乱・属国を動かす純粋関数。
 // 毎年の動きの乱数は seed と年から作るので、出来事や運命の抽選の並びには影響しない
@@ -11,14 +13,6 @@ export const CAMPAIGN = { treasury: 10, military: 3, yearTreasury: 3, yearMilita
 export const SUPPRESS = { treasury: 6, military: 4 };
 export const APPEASE = { treasury: 12, chance: 0.7 };
 export const ANNEX = { treasury: 10, chance: 0.6 };
-
-const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x));
-const add = (n: GameState, key: keyof GameState['params'], v: number): void => {
-  n.params[key] = clamp(n.params[key] + v, 0, 100);
-};
-const write = (n: GameState, text: string, kind: LogEntry['kind'] = 'event'): void => {
-  n.log.push({ reignYear: n.reignYear, year: n.year, text, kind });
-};
 
 export interface LandInfo {
   map: MapData;
@@ -72,8 +66,9 @@ export function capitalProvince(s: GameState, data: GameData): string | undefine
 export const RANKS = ['小国', '中堅国', '大国', '覇権国'] as const;
 export type Rank = (typeof RANKS)[number];
 
-export function rankOf(land: Land, map: MapData): Rank {
-  const n = Object.values(land).reduce((a, x) => a + (x.status === 'vassal' ? 0.5 : 1), 0) * map.scale;
+// overseas は海の向こうの広さ（world.ts の overseasScore）
+export function rankOf(land: Land, map: MapData, overseas = 0): Rank {
+  const n = Object.values(land).reduce((a, x) => a + (x.status === 'vassal' ? 0.5 : 1), 0) * map.scale + overseas;
   return RANKS[n < 3 ? 0 : n < 8 ? 1 : n < 14 ? 2 : 3];
 }
 
@@ -93,8 +88,6 @@ export interface LandOption {
   detail: string;
   reason?: string; // あれば今は使えない
 }
-
-const tenths = (x: number): string => `${Math.round(x * 10)}割`;
 
 // その州に対してできること
 export function landOptions(s: GameState, data: GameData, id: string): LandOption[] {
@@ -157,8 +150,6 @@ export function landOptions(s: GameState, data: GameData, id: string): LandOptio
   ];
 }
 
-const pick = (rng: Rng, xs: string[]): string => xs[rng.int(0, xs.length - 1)];
-
 function gain(n: GameState, land: Land, id: string, status: 'own' | 'vassal'): void {
   land[id] = { status };
   n.holdings = (n.holdings ?? 0) + 1;
@@ -171,7 +162,8 @@ function lose(n: GameState, land: Land, id: string): void {
   mark(n, id);
 }
 
-function mark(n: GameState, id: string): void {
+// この年に変わった州。小さい地図で点滅させる
+export function mark(n: GameState, id: string): void {
   n.landChanged = [...new Set([...(n.landChanged ?? []), id])];
 }
 
@@ -462,5 +454,10 @@ export function landSummary(s: GameState, data: GameData): LandSummary | undefin
   const start = startLand(s, data);
   const end = landOf(s, data);
   const names = (a: Land, b: Land): string[] => info.map.provinces.filter((p) => a[p.id] && !b[p.id]).map((p) => p.name);
-  return { startRank: rankOf(start, info.map), endRank: rankOf(end, info.map), gained: names(end, start), lost: names(start, end) };
+  return {
+    startRank: rankOf(start, info.map, heldScore(startWorld(s, data)?.held ?? {})),
+    endRank: rankOf(end, info.map, overseasScore(s, data)),
+    gained: names(end, start),
+    lost: names(start, end),
+  };
 }

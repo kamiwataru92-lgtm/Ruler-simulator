@@ -48,6 +48,7 @@ export interface Period {
   rulerCount: number; // 抽選の重み
   avgReign: number; // 年。統計表示に使う
   annual: Record<RiskKey, number>; // 年あたりの基礎確率 0-1
+  mortality?: number; // 病気や老いで死ぬ率に掛ける数。長生きの君主が続いた時代だけ 1 より小さくする（省略時は1）
   startParams: Params;
   accessionAge: { min: number; max: number; mean: number };
   routes: Partial<Record<AccessionRoute, number>>; // 比率
@@ -68,6 +69,8 @@ export interface Dynasty {
   ordinalOffset?: number; // 通し番号に足す数（期間に ordinalStart が無いときに使う）
   namesFile: string; // data/names/ のファイル名
   currency: Currency;
+  power?: PowerId; // 海の向こうへ出られる国。世界地図での国（data/world/history.json の powers）
+  words?: Record<string, string>; // この国での言い換え。王のいない国で「陛下」を「閣下」にする、など（text.ts の reword）
   periods: Period[];
 }
 export interface Effect {
@@ -79,6 +82,17 @@ export interface Effect {
   setFlags?: string[];
   clearFlags?: string[];
   ending?: EndingKind;
+  world?: { unrest?: number; victims?: number; routes?: string[] }; // 海の向こう：植民地の不満（0〜100）と現地の犠牲、開く航路
+  land?: { lose: string[] }; // 国の外になる州
+}
+// 海の向こうの条件。空でも「世界地図が開いている」ことは求める
+export interface WorldWhen {
+  colonies?: [number, number];
+  posts?: [number, number];
+  unrest?: [number, number];
+  holds?: string[]; // どれか1つを持っている（商館でもよい）
+  colonyIn?: string[]; // どれか1つが、直接治める植民地になっている（商館と自治は数えない）
+  unopened?: string[]; // どこにも、まだ自分の船が着いていない
 }
 export interface Choice {
   id: string;
@@ -102,7 +116,10 @@ export interface GameEvent {
   text: string;
   regions?: Region[];
   dynasties?: string[];
+  notDynasties?: string[]; // 話が合わないので出さない国
   periodTags?: string[];
+  minYear?: number;
+  maxYear?: number;
   when?: {
     params?: Partial<Record<ParamKey, [number, number]>>;
     minReignYear?: number;
@@ -110,6 +127,8 @@ export interface GameEvent {
     minAge?: number;
     flags?: string[];
     notFlags?: string[];
+    world?: WorldWhen;
+    land?: { own: string[] }; // 全部を直轄している（属国と反乱中は数えない）
   };
   riskKey?: RiskKey; // 指定時は重みに基礎確率を掛ける
   repeatable?: boolean;
@@ -194,6 +213,8 @@ export interface GameState {
   land?: Land;
   campaign?: Campaign;
   landChanged?: string[]; // この年に変わった州（地図で点滅させる）
+  // 海の向こう。なければ、世界地図が開く年の史実の状態とみなす
+  world?: WorldState;
 }
 // 州の状態。書かれていない州は国の外
 export type LandStatus = 'own' | 'vassal' | 'revolt';
@@ -228,6 +249,78 @@ export interface Territory {
   map: string;
   capitals: Record<string, string>; // 都の名前（当時）→ 州
   starts: { from: number; own: string[]; vassal: string[] }[]; // from の年からの、史実に近い領土
+}
+// 世界地図の上の国
+export type PowerId = 'spain' | 'portugal' | 'netherlands' | 'england' | 'france';
+export type OverseasLevel = 'post' | 'colony'; // 商館・植民地
+// 世界地図の地域。scripts/world-source.mjs から作る
+export interface WorldRegion {
+  id: string;
+  ch: string; // rows の中でこの地域を表す文字
+  name: string;
+  label: { text: string; x: number; y: number };
+  x: number;
+  y: number;
+  links: string[]; // 船で行き来できるとなり。'home' は本国
+  native: number; // 現地の国の強さ 1-3
+  wealth: number; // 豊かさ 1-3
+  far: number; // 遠さ 1-3
+  goods: string; // 産物
+  people: string; // 現地の国や人びと。空なら無人島
+  known: number; // ヨーロッパの船が初めて着いた年
+  note: string;
+  tradeOnly?: boolean; // 強大な国なので商館だけ
+  shared?: boolean; // いくつもの国が並んで拠点を持てる
+  settler?: boolean; // 入植者が多く、のちに独立を求める
+  epidemic?: boolean; // ヨーロッパから来た病で、人が大きく減った
+  closed?: { from: number; to: number; except: PowerId[] }; // 国を閉ざしていた年
+}
+export interface WorldMap {
+  width: number;
+  height: number;
+  rows: string[];
+  homes: Record<PowerId, { x: number; y: number }>;
+  regions: WorldRegion[];
+}
+// 年表の1行。from..to はその国が持っていた年（両端を含む）。by は終わった理由で、国の名なら次に取った国
+export interface HistoryEntry {
+  power: PowerId;
+  from: number;
+  to?: number;
+  level: 'route' | OverseasLevel; // route: 行き来だけ
+  by?: PowerId | 'native' | 'independence' | 'left';
+}
+export interface WorldHistory {
+  // open: 船団を出せるようになる年、auto: 世界地図が自動で開く年、strength: [その年から, 海での強さ 1-3]
+  // later は、途中の年から変わる呼び名
+  powers: Record<PowerId, { name: string; later?: { from: number; name: string }; open: number; auto: number; strength: [number, number][] }>;
+  unions: { powers: PowerId[]; from: number; to: number }[]; // 同じ王をいただく年
+  regions: Record<string, HistoryEntry[]>;
+  sources: string[];
+}
+// 海の向こうの拠点。trouble は続いている反乱か、ほかの国からの攻撃
+export interface Holding {
+  level: OverseasLevel;
+  self?: true; // 自治領
+  trouble?: { kind: 'revolt' | 'siege'; since: number; strength: number; by?: PowerId };
+}
+export type FleetGoal = 'explore' | 'post' | 'colony' | 'attack';
+export interface Fleet {
+  target: string;
+  goal: FleetGoal;
+  wins: number;
+  losses: number;
+}
+export type WorldRule = 'squeeze' | 'normal' | 'loose'; // しぼり取る・ふつう・ゆるめる
+export interface WorldState {
+  routes: string[]; // 自分で開いた航路と、史実で開いていた航路
+  held: Record<string, Holding>;
+  fleet?: Fleet;
+  rule: WorldRule;
+  unrest: number; // 植民地の不満 0-100
+  victims: number; // 現地の犠牲の大きさ
+  // 年表と違う持ち主になった地域。since より後に年表の動きがあれば、そちらに従う
+  owners: Record<string, { since: number; power?: PowerId; free?: true }>;
 }
 export interface PosthumousTitle {
   callName: string; // 例「唐の世宗」「シャルル9世 残虐王」

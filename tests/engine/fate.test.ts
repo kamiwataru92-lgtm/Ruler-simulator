@@ -33,6 +33,10 @@ describe('fate', () => {
     expect(better.assassination).toBeCloseTo(p.annual.assassination / 2, 10);
     expect(better.death).toBeCloseTo(f.death / 2, 10);
   });
+  it('長生きの君主が続いた時代は、mortality の分だけ死ににくい', () => {
+    const base = fateProbabilities(makeState(), makePeriod()).death;
+    expect(fateProbabilities(makeState(), makePeriod({ mortality: 0.5 })).death).toBeCloseTo(base / 2, 10);
+  });
   it('death never falls with age and rises for the old', () => {
     const p = makePeriod();
     const d = (age: number) => fateProbabilities(makeState({ age }), p).death;

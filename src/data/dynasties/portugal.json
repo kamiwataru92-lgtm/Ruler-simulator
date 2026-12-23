@@ -1,0 +1,209 @@
+{
+  "id": "portugal",
+  "name": "ポルトガル王国",
+  "region": "west",
+  "convention": "west",
+  "namesFile": "portugal",
+  "power": "portugal",
+  "currency": {
+    "name": "金貨",
+    "unit": "クルザード",
+    "perPoint": 10000
+  },
+  "periods": [
+    {
+      "id": "burgundy",
+      "label": "ボルゴーニャ朝",
+      "from": 1139,
+      "to": 1382,
+      "rulerCount": 9,
+      "avgReign": 27,
+      "annual": {
+        "assassination": 0.001,
+        "deposition": 0.004,
+        "war": 0.1,
+        "rebellion": 0.03,
+        "plague": 0.03,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 40,
+        "military": 50,
+        "popularity": 50,
+        "court": 45,
+        "health": 60,
+        "heir": 60
+      },
+      "accessionAge": {
+        "min": 13,
+        "max": 37,
+        "mean": 27
+      },
+      "routes": {
+        "founder": 0.11,
+        "hereditary": 0.78,
+        "usurped": 0.11
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 89,
+        "assassinatedPct": 0,
+        "deposedPct": 11
+      },
+      "tags": [
+        "early"
+      ],
+      "sources": [
+        "Wikipedia (en): List of Portuguese monarchs（2026-12-23確認：アフォンソ1世〜フェルナンド1世の9人）",
+        "廃位：サンシュ2世（1247年、教皇に退けられ、弟が政務をとった）",
+        "リスボンの占領は1147年、アルガルヴェの占領は1249年。都がコインブラからリスボンに移ったのは1255年ごろ",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1139,
+          "to": 1255,
+          "name": "コインブラ",
+          "modern": "コインブラ"
+        },
+        {
+          "from": 1256,
+          "to": 1382,
+          "name": "リスボン",
+          "modern": "リスボン"
+        }
+      ],
+      "currency": {
+        "name": "銀貨",
+        "unit": "リブラ",
+        "perPoint": 10000
+      }
+    },
+    {
+      "id": "avis",
+      "label": "アヴィス朝",
+      "from": 1385,
+      "to": 1579,
+      "rulerCount": 8,
+      "avgReign": 24,
+      "ordinalStart": 10,
+      "annual": {
+        "assassination": 0.001,
+        "deposition": 0.001,
+        "war": 0.08,
+        "rebellion": 0.03,
+        "plague": 0.06,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 45,
+        "military": 50,
+        "popularity": 55,
+        "court": 50,
+        "health": 55,
+        "heir": 45
+      },
+      "accessionAge": {
+        "min": 3,
+        "max": 66,
+        "mean": 27
+      },
+      "routes": {
+        "hereditary": 0.62,
+        "installed": 0.38
+      },
+      "stats": {
+        "survive5": 88,
+        "survive10": 75,
+        "assassinatedPct": 0,
+        "deposedPct": 0
+      },
+      "tags": [
+        "middle"
+      ],
+      "sources": [
+        "Wikipedia (en): List of Portuguese monarchs（2026-12-23確認：ジョアン1世〜エンリケ1世の8人）",
+        "即位年齢：セバスティアン1世3歳・エンリケ1世66歳",
+        "セバスティアン1世は1578年にモロッコで戦死",
+        "1580〜1639年はスペイン王がポルトガル王を兼ねたため、即位の年に含めない",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1385,
+          "to": 1579,
+          "name": "リスボン",
+          "modern": "リスボン"
+        }
+      ]
+    },
+    {
+      "id": "braganza",
+      "label": "ブラガンサ朝",
+      "from": 1640,
+      "to": 1807,
+      "rulerCount": 6,
+      "avgReign": 29,
+      "ordinalStart": 21,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.006,
+        "war": 0.08,
+        "rebellion": 0.03,
+        "plague": 0.02,
+        "famine": 0.04
+      },
+      "mortality": 0.75,
+      "startParams": {
+        "treasury": 50,
+        "military": 45,
+        "popularity": 50,
+        "court": 50,
+        "health": 55,
+        "heir": 55
+      },
+      "accessionAge": {
+        "min": 13,
+        "max": 42,
+        "mean": 30
+      },
+      "routes": {
+        "hereditary": 0.66,
+        "installed": 0.17,
+        "brother": 0.17
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 100,
+        "assassinatedPct": 0,
+        "deposedPct": 17
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia (en): List of Portuguese monarchs（2026-12-23確認：ジョアン4世〜マリア1世の6人）",
+        "第21代から：第18〜20代はスペイン王を兼ねたフェリペ1〜3世",
+        "廃位：アフォンソ6世（1667年に弟に政務を奪われ、のちに幽閉された。王の名は残った）",
+        "1807年に宮廷がブラジルへ移ったため、即位の年はそこまでとした",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1640,
+          "to": 1807,
+          "name": "リスボン",
+          "modern": "リスボン"
+        }
+      ],
+      "currency": {
+        "name": "金貨",
+        "unit": "クルザード",
+        "perPoint": 150000
+      }
+    }
+  ]
+}

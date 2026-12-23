@@ -66,6 +66,26 @@ describe('dynasty coverage', () => {
     expect(new Set(data.dynasties.map((d) => d.region))).toEqual(new Set(['china', 'korea', 'japan', 'west']));
   });
 
+  it('海へ出た5つの国がそろい、代の数え方が史実と合う', () => {
+    const powers = data.dynasties.filter((d) => d.power).map((d) => [d.id, d.power]);
+    expect(new Map(powers as [string, string][])).toEqual(
+      new Map([
+        ['spain', 'spain'],
+        ['portugal', 'portugal'],
+        ['netherlands', 'netherlands'],
+        ['netherlands-kingdom', 'netherlands'],
+        ['england', 'england'],
+        ['france', 'france'],
+      ]),
+    );
+    // ポルトガルは、スペイン王が兼ねた3代（第18〜20代）を飛ばして数える
+    expect(byId('portugal').periods.map((p) => [p.from, p.ordinalStart])).toEqual([[1139, undefined], [1385, 10], [1640, 21]]);
+    // スペイン王がポルトガル王を兼ねた間（1580〜1639年）と、総督のいない間（1702〜46年）は即位しない
+    const drawn = (id: string, year: number) => byId(id).periods.some((p) => p.from <= year && year <= p.to);
+    for (const y of [1580, 1610, 1639]) expect(drawn('portugal', y), String(y)).toBe(false);
+    for (const y of [1702, 1720, 1746]) expect(drawn('netherlands', y), String(y)).toBe(false);
+  });
+
   it('japan periods limited', () => {
     expect(byId('japan').periods.map((p) => p.label)).toEqual(['古代', '延喜・天暦の治', '建武の新政']);
   });

@@ -137,7 +137,7 @@ describe('DeathCard', () => {
     saveGame(s);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '続きから' }));
-    const h = endingHeadline(s);
+    const h = endingHeadline(s, data.dynasties.find((d) => d.id === s.accession.dynastyId)!);
     expect(screen.getByText(h.title)).toBeTruthy();
     expect(screen.getByText(h.sub)).toBeTruthy();
     expect(screen.queryByText(/として歴史に記録された/)).toBeNull();

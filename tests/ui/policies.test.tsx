@@ -212,7 +212,7 @@ describe('stats card', () => {
 
   it('shows the key numbers inside the sheet and updates them right after a policy', () => {
     const s = base();
-    startReign({ ...s, params: { ...s.params, treasury: 0, popularity: 50 } });
+    startReign({ ...s, params: { treasury: 0, military: 61, popularity: 50, court: 62, health: 63, heir: 64 } });
     const dialog = openSheet();
     const stats = within(dialog).getByRole('list', { name: 'いまの国の状態' });
     for (const label of ['民心', '軍事力', '臣下の支持', '健康', 'ストレス']) {

@@ -9,6 +9,7 @@ import { generateEraName, generateRegnalName } from './names';
 import { createRng, restoreRng } from './rng';
 import { milestoneStat } from './stats';
 import type { Dynasty, EndingKind, GameState, NamingConvention, Period } from './types';
+import { advanceWorld, autoGovern, hasNewTrouble } from './world-year';
 
 const ENDING_TEXT: Record<EndingKind, string> = {
   natural: '天寿を全うした。史官はその最期を一行で記し、残りの紙幅を次の君主への期待に充てた。',
@@ -121,6 +122,7 @@ export function advanceYear(s: GameState, data: GameData): GameState {
     n.log.push({ reignYear: n.reignYear, year: n.year, kind: 'ending', text });
   } else {
     advanceLand(n, data, p);
+    if (!n.ending) advanceWorld(n, data, p);
   }
   // 反乱で国が滅んだ年には、出来事は起こらない
   if (!n.ending) {
@@ -144,8 +146,8 @@ export function fastForward(s: GameState, data: GameData, maxYears: number): Gam
     cur = advanceYear(cur, data);
     // 改元の入力待ちが新しく出たら、そこで早送りを止める
     if (cur.eraPrompt && !prev.eraPrompt) break;
-    // 新しい反乱も、君主が手を打てるように止める
-    if (hasNewRevolt(prev, cur)) break;
+    // 新しい反乱や攻撃も、君主が手を打てるように止める
+    if (hasNewRevolt(prev, cur) || hasNewTrouble(prev, cur)) break;
   }
   return cur;
 }
@@ -166,7 +168,7 @@ export function skipYears(s: GameState, data: GameData, years: number): GameStat
       continue;
     }
     if (advanced >= years) break;
-    cur = autoSuppress(cur, data);
+    cur = autoGovern(autoSuppress(cur, data), data);
     cur = advanceYear(cur, data);
     advanced++;
   }

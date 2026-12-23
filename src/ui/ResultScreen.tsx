@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react';
 import type { LandSummary } from '../engine/land';
 import { reignLength } from '../engine/stats';
-import { fillTemplate } from '../engine/text';
+import { fillTemplate, reword } from '../engine/text';
 import type { Dynasty, GameState, Period, PosthumousTitle } from '../engine/types';
+import type { WorldSummary } from '../engine/world-year';
 import { shareText } from '../share';
 import LandMap from './LandMap';
 import type { LandView } from './MapSheet';
 import { dominantDeedLabel, ENDING_LABELS } from './labels';
+import WorldMap from './WorldMap';
+import type { WorldView } from './world-view';
 
 interface Props {
   state: GameState;
@@ -16,13 +19,52 @@ interface Props {
   rulerTotal: number;
   land?: LandView;
   landSummary?: LandSummary;
+  world?: WorldView;
+  worldSummary?: WorldSummary;
   onRestart: () => void;
 }
 
-export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, land, landSummary, onRestart }: Props) {
+// 海の向こうの犠牲の大きさ（0〜3）ごとの一文。ここだけは茶化さない
+const VICTIMS = [
+  '',
+  'この治世のあいだに、海の向こうで命と土地を失った人びとがいる。その名前は、ほとんど書き残されていない。',
+  'この治世のあいだに、海の向こうの多くの村が、戦と病と重い仕事で失われた。命の数を数えた記録は、どこにもない。',
+  'この治世のあいだに、海の向こうでは、いくつもの民が人口の大半を失った。命の数は、のちの世の学者が推し量ることしかできない。',
+];
+
+const basesText = (x: WorldSummary['start']): string => `植民地${x.colonies}・商館${x.posts}`;
+
+function Overseas({ view, summary }: { view: WorldView; summary: WorldSummary }) {
+  const { start, end, gained, lost, victims } = summary;
+  const nothing = start.colonies + start.posts + end.colonies + end.posts === 0 && lost.length === 0;
+  return (
+    <section className="block" aria-label="海の向こう">
+      <h2>海の向こう</h2>
+      {nothing ? (
+        <p>海の向こうには何も持たないまま、治世を終えた。</p>
+      ) : (
+        <>
+          <p>
+            {basesText(start)}を継ぎ、{basesText(end)}を残した。
+          </p>
+          <div className="result-map">
+            <WorldMap view={view} />
+          </div>
+          <ul className="stats">
+            <li>得た土地：{gained.join('・') || 'なし'}</li>
+            <li>失った土地：{lost.join('・') || 'なし'}</li>
+          </ul>
+        </>
+      )}
+      {victims > 0 && <p>{VICTIMS[victims]}</p>}
+    </section>
+  );
+}
+
+export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, land, landSummary, world, worldSummary, onRestart }: Props) {
   const [copyMsg, setCopyMsg] = useState<string | null>(null);
   const shareRef = useRef<HTMLTextAreaElement>(null);
-  const share = shareText(s, title, dynasty.name, rulerTotal);
+  const share = reword(dynasty, shareText(s, title, dynasty.name, rulerTotal));
   const ending = s.ending;
   const tendency = dominantDeedLabel(s);
   const events = s.log.filter((e) => e.kind === 'event');
@@ -43,7 +85,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
   return (
     <main className="screen result-screen">
       <p className="kicker">
-        {dynasty.name}の第{s.accession.ordinal}代君主　{s.regnalName}は
+        {dynasty.name}の第{s.accession.ordinal}代{reword(dynasty, '君主')}　{s.regnalName}は
       </p>
       {title.romanFate === 'damnatio' ? (
         <>
@@ -65,7 +107,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
 
       <dl className="facts">
         <div>
-          <dt>在位</dt>
+          <dt>{reword(dynasty, '在位')}</dt>
           <dd>
             {reignLength(s)}年（{s.accession.year}〜{ending?.year ?? s.year}年）
           </dd>
@@ -77,7 +119,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
         {ending && (
           <div>
             <dt>終わり方</dt>
-            <dd>{ENDING_LABELS[ending.kind]}</dd>
+            <dd>{reword(dynasty, ENDING_LABELS[ending.kind])}</dd>
           </div>
         )}
         <div>
@@ -107,14 +149,14 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
         </section>
       )}
 
+      {world && worldSummary && <Overseas view={world} summary={worldSummary} />}
+
       <section className="block" aria-label="統計との比較">
         <h2>統計との比較</h2>
         <ul className="stats">
-          <li>あなたの在位：{reignLength(s)}年</li>
-          <li>
-            {period.label}の平均在位：{period.avgReign}年
-          </li>
-          <li>同時代に暗殺された君主：{period.stats.assassinatedPct}%</li>
+          <li>{reword(dynasty, `あなたの在位：${reignLength(s)}年`)}</li>
+          <li>{reword(dynasty, `${period.label}の平均在位：${period.avgReign}年`)}</li>
+          <li>{reword(dynasty, `同時代に暗殺された君主：${period.stats.assassinatedPct}%`)}</li>
         </ul>
       </section>
 

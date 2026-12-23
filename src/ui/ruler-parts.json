@@ -371,6 +371,45 @@
         "......CCCC.BB.",
         "..........KKC."
       ]
+    },
+    "dutch": {
+      "hair": "brown",
+      "beard": "goatee",
+      "locks": [
+        "........H.....",
+        "........H.....",
+        "........H....."
+      ],
+      "palette": { "A": "#3d3b48", "a": "#26242f", "W": "#fbf7ec", "w": "#c9c2b2", "O": "#ea8a2e", "o": "#b8611a", "Y": "#f0c243", "K": "#241a18" },
+      "hatY": -4,
+      "hat": [
+        "..........AAAA",
+        ".........AAAAA",
+        ".........AAAAA",
+        ".........OOOOY",
+        ".....AAAAAAAAA",
+        "......aaaaaaaa"
+      ],
+      "robe": [
+        "......WWwWWwWW",
+        ".....WwWWwWWwW",
+        "......WWWWWWWW",
+        ".......aAAAAAY",
+        "......AAAAAAAA",
+        ".....AAaAAAAAY",
+        ".....AAaAAAAAA",
+        ".....AAaAAAAAY",
+        ".....AAaAAAAAA",
+        ".....AAaOOOOOY",
+        ".....WWaOOOOOo",
+        ".....SSaAAAAAA",
+        ".......AAAAAAa",
+        ".......AAAAAAa",
+        ".......OAAAAO.",
+        "........WWW...",
+        "........WWw...",
+        ".......KKKK..."
+      ]
     }
   }
 }

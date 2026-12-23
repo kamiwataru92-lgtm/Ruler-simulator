@@ -46,7 +46,7 @@ export function fateProbabilities(s: GameState, p: Period): FateProbs {
   const fallRaw =
     low < 20 ? p.annual.rebellion * ((20 - low) / 20) * 2 * riskMult(s, 'rebellion') : 0;
   return {
-    death: clamp(baseDeath(s.age) * rel(p, 'health', health), 0.001, 0.9),
+    death: clamp(baseDeath(s.age) * (p.mortality ?? 1) * rel(p, 'health', health), 0.001, 0.9),
     assassination: clamp(
       p.annual.assassination * rel(p, 'court', court) * riskMult(s, 'assassination'),
       0.001,

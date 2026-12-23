@@ -8,6 +8,7 @@ import { advanceYear, newGame } from '../../src/engine/game';
 import type { GameState } from '../../src/engine/types';
 import { loadGame, saveGame } from '../../src/save';
 import RulerSprite from '../../src/ui/RulerSprite';
+import Scene from '../../src/ui/Scene';
 import { AGE_STAGES, COSTUMES, ageStage, costumeOf, rulerPixels } from '../../src/ui/ruler';
 
 afterEach(() => cleanup());
@@ -32,6 +33,10 @@ describe('costumeOf', () => {
     ['france', 'west', 1499, 'west-medieval'],
     ['france', 'west', 1500, 'west-modern'],
     ['england', 'west', 1600, 'west-modern'],
+    ['spain', 'west', 1480, 'west-medieval'],
+    ['portugal', 'west', 1550, 'west-modern'],
+    ['netherlands', 'west', 1600, 'dutch'],
+    ['netherlands-kingdom', 'west', 1850, 'west-modern'],
   ] as const)('%s（%s）%i年 → %s', (id, region, year, costume) => {
     expect(costumeOf({ id, region }, year)).toBe(costume);
   });
@@ -74,6 +79,21 @@ describe('RulerSprite', () => {
       expect(svg.querySelectorAll('rect').length).toBeGreaterThan(40);
       cleanup();
     }
+  });
+});
+
+describe('Scene', () => {
+  it.each([
+    ['tang', 'east'],
+    ['rome', 'rome'],
+    ['spain', 'castle'],
+    ['netherlands', 'lowlands'],
+    ['netherlands-kingdom', 'lowlands'],
+  ])('%s の背景は %s', (id, kind) => {
+    const d = loadGameData().dynasties.find((x) => x.id === id)!;
+    const { container } = render(<Scene dynasty={d} year={d.periods[0].from} age={30} />);
+    expect(container.querySelector(`.scene-${kind}`)).not.toBeNull();
+    expect(container.querySelectorAll('.scene-palace rect').length).toBeGreaterThan(10);
   });
 });
 

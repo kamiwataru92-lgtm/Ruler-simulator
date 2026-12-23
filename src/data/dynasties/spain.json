@@ -1,0 +1,217 @@
+{
+  "id": "spain",
+  "name": "スペイン王国",
+  "region": "west",
+  "convention": "west",
+  "namesFile": "spain",
+  "power": "spain",
+  "currency": {
+    "name": "金貨",
+    "unit": "ドゥカート",
+    "perPoint": 200000
+  },
+  "periods": [
+    {
+      "id": "catholic",
+      "label": "カトリック両王の時代",
+      "from": 1479,
+      "to": 1515,
+      "rulerCount": 4,
+      "avgReign": 20,
+      "annual": {
+        "assassination": 0.003,
+        "deposition": 0.006,
+        "war": 0.1,
+        "rebellion": 0.04,
+        "plague": 0.04,
+        "famine": 0.05
+      },
+      "startParams": {
+        "treasury": 45,
+        "military": 60,
+        "popularity": 50,
+        "court": 45,
+        "health": 60,
+        "heir": 45
+      },
+      "accessionAge": {
+        "min": 23,
+        "max": 28,
+        "mean": 25
+      },
+      "routes": {
+        "hereditary": 0.5,
+        "brother": 0.25,
+        "installed": 0.25
+      },
+      "stats": {
+        "survive5": 75,
+        "survive10": 75,
+        "assassinatedPct": 0,
+        "deposedPct": 0
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia (en): List of Spanish monarchs（2026-12-23確認）",
+        "人数：イサベル1世・フェルナンド2世・フアナ・フェリペ1世の4人。カスティーリャとアラゴンが同じ夫婦の王をいただいた1479年からを「スペイン王国」とした",
+        "平均在位：イサベル1世30年・フェルナンド2世37年・フェリペ1世1年足らず・フアナ（名目の在位は長いが、政務をとった期間は短い）からの概算",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1479,
+          "to": 1515,
+          "name": "トレド",
+          "modern": "トレド"
+        }
+      ],
+      "currency": {
+        "name": "金貨",
+        "unit": "ドゥカート",
+        "perPoint": 20000
+      }
+    },
+    {
+      "id": "habsburg",
+      "label": "ハプスブルク朝",
+      "from": 1516,
+      "to": 1699,
+      "rulerCount": 5,
+      "avgReign": 37,
+      "annual": {
+        "assassination": 0.001,
+        "deposition": 0.001,
+        "war": 0.12,
+        "rebellion": 0.04,
+        "plague": 0.04,
+        "famine": 0.05
+      },
+      "mortality": 0.75,
+      "startParams": {
+        "treasury": 50,
+        "military": 70,
+        "popularity": 50,
+        "court": 55,
+        "health": 55,
+        "heir": 45
+      },
+      "accessionAge": {
+        "min": 3,
+        "max": 28,
+        "mean": 17
+      },
+      "routes": {
+        "hereditary": 1
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 100,
+        "assassinatedPct": 0,
+        "deposedPct": 0
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia (en): List of Spanish monarchs（2026-12-23確認：カルロス1世〜カルロス2世の5人）",
+        "平均在位：40・42・23・44・35年",
+        "即位年齢：カルロス1世16歳・フェリペ2世28歳・フェリペ3世20歳・フェリペ4世16歳・カルロス2世3歳",
+        "マドリードが都になったのは1561年、1601〜06年はバリャドリッド",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1516,
+          "to": 1560,
+          "name": "トレド",
+          "modern": "トレド"
+        },
+        {
+          "from": 1561,
+          "to": 1600,
+          "name": "マドリード",
+          "modern": "マドリード"
+        },
+        {
+          "from": 1601,
+          "to": 1605,
+          "name": "バリャドリッド",
+          "modern": "バリャドリッド"
+        },
+        {
+          "from": 1606,
+          "to": 1699,
+          "name": "マドリード",
+          "modern": "マドリード"
+        }
+      ]
+    },
+    {
+      "id": "bourbon",
+      "label": "ブルボン朝",
+      "from": 1700,
+      "to": 1807,
+      "rulerCount": 5,
+      "avgReign": 21.5,
+      "annual": {
+        "assassination": 0.001,
+        "deposition": 0.009,
+        "war": 0.1,
+        "rebellion": 0.03,
+        "plague": 0.02,
+        "famine": 0.04
+      },
+      "startParams": {
+        "treasury": 45,
+        "military": 55,
+        "popularity": 50,
+        "court": 50,
+        "health": 55,
+        "heir": 55
+      },
+      "accessionAge": {
+        "min": 16,
+        "max": 43,
+        "mean": 29
+      },
+      "routes": {
+        "hereditary": 0.6,
+        "brother": 0.2,
+        "installed": 0.2
+      },
+      "stats": {
+        "survive5": 80,
+        "survive10": 80,
+        "assassinatedPct": 0,
+        "deposedPct": 20
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia (en): List of Spanish monarchs（2026-12-23確認：フェリペ5世〜カルロス4世の5人。フェリペ5世の復位は1人と数える）",
+        "平均在位：45・1年足らず・13・29・19年からの概算。ルイス1世は在位7か月で天然痘により没した",
+        "廃位：カルロス4世（1808年、ナポレオンの介入で退位させられた）",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1700,
+          "to": 1807,
+          "name": "マドリード",
+          "modern": "マドリード"
+        }
+      ],
+      "currency": {
+        "name": "銀貨",
+        "unit": "ペソ",
+        "perPoint": 600000
+      }
+    }
+  ]
+}

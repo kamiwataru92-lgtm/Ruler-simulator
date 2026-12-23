@@ -1,0 +1,11 @@
+{
+ "dynastyId": "portugal",
+ "map": "iberia",
+ "capitals": {"コインブラ": "coimbra", "リスボン": "lisboa"},
+ "starts": [
+  {"from": 1139, "own": ["coimbra", "minho"], "vassal": []},
+  {"from": 1147, "own": ["coimbra", "minho", "lisboa"], "vassal": []},
+  {"from": 1232, "own": ["coimbra", "minho", "lisboa", "alentejo"], "vassal": []},
+  {"from": 1249, "own": ["coimbra", "minho", "lisboa", "alentejo", "algarve"], "vassal": []}
+ ]
+}

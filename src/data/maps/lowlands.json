@@ -1,0 +1,513 @@
+{
+ "id": "lowlands",
+ "name": "低地地方",
+ "width": 112,
+ "height": 116,
+ "scale": 0.4,
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~qqqqqqqqq..~~~~~~~~......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~hhqqqqqqqqq..~~~~~~~~......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~h~~~~~~hhhqqqqqqqqq...~~~~~~~......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~hhhqqqqqqqqqqqqq~~qq~~qqqq..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~hhhqqqqqqqqqqqqqq~~qqq~qqqqq.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~h~~~~~~~~~~~~~hhhqqqqqqqqqqqqqq~~qqqqqqqqq.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~gggg~~~~~~~~~~~~~~~~~~~hhhqqqqqqqqqqqqqq~~qqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~gg~~~~~~~~~~~~~~~hhhhhh~~~~hhhqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~gg~~~~~~~~~~gggghhhhhhhhhhh~~~hhhqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggggggghhhhhhhhhhhh~~hhqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggggggggghhhhhhhhhhhhh~~hqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~g~~~~~~~~gggggggggggghhhhhhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggggggggggggghhhhhhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggggggggggggghhhhhhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~g~~~~~~~~ggggggggggggggghhhhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~gg~~~~~~~~gggggggggggggggfffhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggg~~~~~~~~~~ggggggggggggfffffffffhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~gg~~~~~~~~~~~ggggggggggggfffffffffffffhqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~gggggggggggfffffffffffffffqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~g~~~~~~gggggggggggffffffffffffffffqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ggg~~~~~~gggggggggggffffffffffffffffqqqqqqqqqqqqqqqqqqqqqqqqqq.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaggg~~~~~~ggggggggggffffffffffffffffffqqqqqqqqqqqqqqqqqqqqqqqqq.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaagg~~~~~~ggggggggggffffffffffffffffffqqqqqqqqqqqqqqqqqqqqqqqq..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaag~~~~~~gggggggggffffffffffffffffffffqqqqqqqqqqqqqqqqqqqqqqq..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaa~~~~~~~~~~ggggggffffffffffffffffffffqqqqqqqqqqqqqqqqqqqqqq...",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaa~~~~~~~~~~ggggggfffffffffffffffffffffqqqqqqqqqqqqqqqqqqqqq...",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaa~~~~~~~~~~ggggeeeeeffffffffffffffffffqqqqqqqqqqqqqqqqqqqq....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaa~~~~~~~~~~gggeeeeeeeeeeeffffffffffffffqqqqqqqqqqqqqqqqqq.....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaa~~~~~~~~~~geeeeeeeeeeeeeeeeeefffffffffrrrrrrrrrrrrrrrrrr.....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaa~~~~~~~~~~eeeeeeeeeeeeeeeeeeeeeeeeffrrrrrrrrrrrrrrrrrrrrr....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaa~~~~~~~~~~eeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrr....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaa~~~~~~~~~~eeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrr...",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaa~~~~~~~~~~deeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrr..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaa~~~~~~~~~~ddeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrr..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaa~~~~~~~~~~dddeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrr.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaccccccccdddddeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrr.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaccccccccdddddddeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrr.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaccccccccddddddddeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaacccccccccdddddddddeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaccccccccccdddddddddddeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaacccccccccccddddddddddddeeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaccccccccccccdddddddddddddeeeeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaccccccccccccdddddddddddddddeeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaacccccccccccccddddddddddddddddeeeerrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaacccccccccccccdddddddddddddddddsssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaacccccccccccccddddddddddddddddsssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaaaaccccccccccccddddddddddddddssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaaaaccccccccccccdddddddddddddssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrrr.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaaaaaccccccccccccddddddddddddssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrr.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaaaaiiiiiiiicccccdddddddddddsssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrrrr.",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaaaaiiiiiiiiiiiiiddddddddddsssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrrr..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaaaaiiiiiiiiiiiiiiiddddddddsssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrrr..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbb~~baaaaaaaaaiiiiiiiiiiiiiiiiiddddddsssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrr...",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbb~baaaaaaaaiiiiiiiiiiiiiiiiiiddddsssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrr...",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~b~~bbaaaaaaiiiiiiiiiiiiiiiiiiiiddsssssssssssssssssssssssrrrrrrrrrrrrrrrrrrr....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbaaaaiiiiiiiiiiiiiiiiiiiijjjssssssssssssssssssssssssrrrrrrrrrrrrrrrrr.....",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbb~~~bbbbbaaiiiiiiiiiiiiiiiiiiiijjjjjssssssssssssssssssssssssrrrrrrrrrrrrrrr......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbb~~bbbbbbiiiiiiiiiiiiiiiiiiijjjjjjjssssssssssssssssssssssssrrrrrrrrrrrrr.......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbb~~~bbbbiiiiiiiiiiiiiiiiiiijjjjjjjjsssssssssssssssssssssssrrrrrrrrrrrr........",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbiiiiiiiiiiiiiiiiiijjjjjjjjjjsssssssssssssssssssssssrrrrrrrrrr.........",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbiiiiiiiiiiiiiiiiijjjjjjjjjjjjsssssssssssssssssssssssrrrrrrr...........",
+  "~~~~~~~~~~~~~~~~~~~~~~bbbbbbbb~~bbb~bbbbbllliiiiiiiiiiiiiijjjjjjjjjjjjjjsssssssssssssssssssssssrrrr.............",
+  "~~~~~~~~~~~~~~~~~~~~kkkbbbbbbbbbbbbbbbbblllllliiiiiiiiiiijjjjjjjjjjjjjjjssssssssssssssssssssstttt...............",
+  "~~~~~~~~~~~~~~~~~~kkkkkkkbbbbbbbbbbbbbblllllllliiiiiiiiijjjjjjjjjjjjjjjjjssssssssssssssssttttttttt..............",
+  "~~~~~~~~~~~~~~~~kkkkkkkkkkbbbbbbbbbbblllllllllllliiiiiijjjjjjjjjjjjjjjjjjjssssssssssttttttttttttttt.............",
+  "~~~~~~~~~~~~~~~kkkkkkkkkkkkkbbbbbbbbllllllllllllllliiiijjjjjjjjjjjjjjjjjjjjsssssttttttttttttttttttt.............",
+  "~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkbbbbbllllllllllllllllllijjjjjjjjjjjjjjjjjjjjjjtttttttttttttttttttttttt............",
+  "~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkbbblllllllllllllllllllljjjjjjjjjjjjjjjjjjjjjttttttttttttttttttttttttt............",
+  "~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllljjjjjjjjjjjjjjjjjjjjjtttttttttttttttttttttttttt...........",
+  "~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllljjjjjjjjjjjjjjjjjjjjttttttttttttttttttttttttttt...........",
+  "~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllljjjjjjjjjjjjjjjjjjjtttttttttttttttttttttttttttt...........",
+  "kkkpkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllljjjjjjjjjjjjjjjjjjtttttttttttttttttttttttttttt...........",
+  "kppppkkkkkkkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllllnjjjjjjjjjjjjjjjjtttttttttttttttttttttttttttttt..........",
+  "pppppppkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllnnnnjjjjjjjjjjjjjjtttttttttttttttttttttttttttttt..........",
+  "pppppppppkkkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllnnnnnnnnjjjjjjjjjjttttttttttttttttttttttttttttttt..........",
+  "ppppppppppkkkkkkkkkkkkkkkkkkkkkkmlllllllllllllllllllnnnnnnnnnnnjjjjjjjtttttttttttttttttttttttttttttttt..........",
+  "ppppppppppppkkkkkkkkkkkkkkkkkkmmmmlllllllllllllllllnnnnnnnnnnnnnnnjjjjtttttttttttttttttttttttttttttttt..........",
+  "pppppppppppppkkkkkkkkkkkkkkkkmmmmmmmlllllllllllllllnnnnnnnnnnnnnnnnnjttttttttttttttttttttttttttttttttt..........",
+  "pppppppppppppppkkkkkkkkkkkkmmmmmmmmmmlllllllllllllnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttttttttt..........",
+  "pppppppppppppppppkkkkkkkkmmmmmmmmmmmmmlllllllllllnnnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttttttt...........",
+  "ppppppppppppppppppkkkkkkmmmmmmmmmmmmmmmlllllllllnnnnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttttttt...........",
+  "ppppppppppppppppppppkkmmmmmmmmmmmmmmmmmmmllllllnnnnnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttttttt...........",
+  "pppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmlllllnnnnnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttttttt...........",
+  "pppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmlllnnnnnnnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttttt............",
+  "pppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmlnnnnnnnnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttttt............",
+  "pppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnnnnnnnnntttttttttttttttttttttttttttt.............",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnnnnnnnnnnttttttttttttttttttttttttttt.............",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnnnnnnnnnntttttttttttttttttttttttttt..............",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnnnnnnnnnottttttttttttttttttttttttt...............",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnnnnnnooooootttttttttttttttttttttt................",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnnnnoooooooootttttttttttttttttttt.................",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnoooooooooooootttttttttttttttttt..................",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnoooooooooooooooottttttttttttttttt...................",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnooooooooooooooooooootttttttttttttt.....................",
+  "ppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnooooooooooooooooooooootttttttttttt.......................",
+  "pppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnnnooooooooooooooooooooooooootttttttt..........................",
+  "pppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmmnnnnoooooooooooooooooooooooooooo..................................",
+  "pppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmmmnnnnoooooooooooooooooooooooooooooo.................................",
+  "pppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmmm.nnnnoooooooooooooooooooooooooooooo.................................",
+  "pppppppppppppppppppppppmmmmmmmmmmmmmmmmmmmm...nnnoooooooooooooooooooooooooooooo.................................",
+  "pppppppppppppppppppppppmmmmmmmmmmmmmmmmmmm.....nnoooooooooooooooooooooooooooooo.................................",
+  "ppppppppppppppppppppppppmmmmmmmmmmmmmmmm.........oooooooooooooooooooooooooooooo.................................",
+  "ppppppppppppppppppppppp...mmmmmmmmmmmm...........oooooooooooooooooooooooooooooo.................................",
+  "pppppppppppppppppppppp...........................oooooooooooooooooooooooooooooo.................................",
+  "..ppppppppppppppppppp.............................oooooooooooooooooooooooooooo..................................",
+  "....ppppppppppppppp...............................oooooooooooooooooooooooooooo..................................",
+  "......pppppppppp..................................oooooooooooooooooooooooooooo..................................",
+  "...................................................oooooooooooooooooooooooooo...................................",
+  "...................................................oooooooooooooooooooooooooo...................................",
+  "....................................................oooooooooooooooooooooooo....................................",
+  ".....................................................oooooooooooooooooooooo.....................................",
+  "......................................................oooooooooooooooooooo......................................"
+ ],
+ "provinces": [
+  {
+   "id": "holl",
+   "ch": "a",
+   "name": "ホラント",
+   "defense": 3,
+   "x": 46,
+   "y": 40,
+   "label": {
+    "text": "ホラント",
+    "x": 38,
+    "y": 40
+   },
+   "adj": [
+    "frie",
+    "nbra",
+    "utre",
+    "zeel"
+   ]
+  },
+  {
+   "id": "zeel",
+   "ch": "b",
+   "name": "ゼーラント",
+   "defense": 3,
+   "x": 30,
+   "y": 62,
+   "label": {
+    "text": "ゼーラント",
+    "x": 24,
+    "y": 57
+   },
+   "adj": [
+    "brab",
+    "flan",
+    "holl",
+    "nbra"
+   ]
+  },
+  {
+   "id": "utre",
+   "ch": "c",
+   "name": "ユトレヒト",
+   "defense": 2,
+   "x": 54,
+   "y": 47,
+   "label": {
+    "text": "ユトレヒト",
+    "x": 55,
+    "y": 50
+   },
+   "adj": [
+    "gelr",
+    "holl",
+    "nbra"
+   ]
+  },
+  {
+   "id": "gelr",
+   "ch": "d",
+   "name": "ヘルダーラント",
+   "defense": 2,
+   "x": 66,
+   "y": 48,
+   "label": {
+    "text": "ヘルダーラント",
+    "x": 70,
+    "y": 44
+   },
+   "adj": [
+    "clev",
+    "limb",
+    "nbra",
+    "over",
+    "utre"
+   ]
+  },
+  {
+   "id": "over",
+   "ch": "e",
+   "name": "オーファーアイセル",
+   "defense": 2,
+   "x": 74,
+   "y": 37,
+   "label": {
+    "text": "オーファーアイセル",
+    "x": 77,
+    "y": 35
+   },
+   "adj": [
+    "clev",
+    "dren",
+    "frie",
+    "gelr",
+    "muns"
+   ]
+  },
+  {
+   "id": "dren",
+   "ch": "f",
+   "name": "ドレンテ",
+   "defense": 1,
+   "x": 76,
+   "y": 25,
+   "label": {
+    "text": "ドレンテ",
+    "x": 75,
+    "y": 25
+   },
+   "adj": [
+    "east",
+    "frie",
+    "gron",
+    "muns",
+    "over"
+   ]
+  },
+  {
+   "id": "frie",
+   "ch": "g",
+   "name": "フリースラント",
+   "defense": 2,
+   "x": 62,
+   "y": 20,
+   "label": {
+    "text": "フリースラント",
+    "x": 61,
+    "y": 17
+   },
+   "adj": [
+    "dren",
+    "gron",
+    "holl",
+    "over"
+   ]
+  },
+  {
+   "id": "gron",
+   "ch": "h",
+   "name": "フローニンゲン",
+   "defense": 2,
+   "x": 78,
+   "y": 15,
+   "label": {
+    "text": "フローニンゲン",
+    "x": 75,
+    "y": 8
+   },
+   "adj": [
+    "dren",
+    "east",
+    "frie"
+   ]
+  },
+  {
+   "id": "nbra",
+   "ch": "i",
+   "name": "北ブラバント",
+   "defense": 2,
+   "x": 53,
+   "y": 59,
+   "label": {
+    "text": "北ブラバント",
+    "x": 51,
+    "y": 61
+   },
+   "adj": [
+    "brab",
+    "gelr",
+    "holl",
+    "limb",
+    "utre",
+    "zeel"
+   ]
+  },
+  {
+   "id": "limb",
+   "ch": "j",
+   "name": "リンブルフ",
+   "defense": 2,
+   "x": 65,
+   "y": 70,
+   "label": {
+    "text": "リンブルフ",
+    "x": 67,
+    "y": 70
+   },
+   "adj": [
+    "brab",
+    "clev",
+    "gelr",
+    "kol",
+    "lieg",
+    "nbra"
+   ]
+  },
+  {
+   "id": "flan",
+   "ch": "k",
+   "name": "フランドル",
+   "defense": 3,
+   "x": 22,
+   "y": 75,
+   "label": {
+    "text": "フランドル",
+    "x": 22,
+    "y": 75
+   },
+   "adj": [
+    "arto",
+    "brab",
+    "hain",
+    "zeel"
+   ]
+  },
+  {
+   "id": "brab",
+   "ch": "l",
+   "name": "ブラバント",
+   "defense": 3,
+   "x": 43,
+   "y": 76,
+   "label": {
+    "text": "ブラバント",
+    "x": 45,
+    "y": 76
+   },
+   "adj": [
+    "flan",
+    "hain",
+    "lieg",
+    "limb",
+    "nbra",
+    "zeel"
+   ]
+  },
+  {
+   "id": "hain",
+   "ch": "m",
+   "name": "エノー",
+   "defense": 2,
+   "x": 32,
+   "y": 90,
+   "label": {
+    "text": "エノー",
+    "x": 32,
+    "y": 90
+   },
+   "adj": [
+    "arto",
+    "brab",
+    "flan",
+    "lieg"
+   ]
+  },
+  {
+   "id": "lieg",
+   "ch": "n",
+   "name": "リエージュ",
+   "defense": 2,
+   "x": 58,
+   "y": 87,
+   "label": {
+    "text": "リエージュ",
+    "x": 58,
+    "y": 90
+   },
+   "adj": [
+    "brab",
+    "hain",
+    "kol",
+    "limb",
+    "luxe"
+   ]
+  },
+  {
+   "id": "luxe",
+   "ch": "o",
+   "name": "ルクセンブルク",
+   "defense": 3,
+   "x": 64,
+   "y": 105,
+   "label": {
+    "text": "ルクセンブルク",
+    "x": 64,
+    "y": 106
+   },
+   "adj": [
+    "kol",
+    "lieg"
+   ]
+  },
+  {
+   "id": "arto",
+   "ch": "p",
+   "name": "アルトワ",
+   "defense": 3,
+   "x": 11,
+   "y": 92,
+   "label": {
+    "text": "アルトワ",
+    "x": 11,
+    "y": 95
+   },
+   "adj": [
+    "flan",
+    "hain"
+   ]
+  },
+  {
+   "id": "east",
+   "ch": "q",
+   "name": "東フリースラント",
+   "defense": 2,
+   "x": 91,
+   "y": 17,
+   "label": {
+    "text": "東フリースラント",
+    "x": 94,
+    "y": 13
+   },
+   "adj": [
+    "dren",
+    "gron",
+    "muns"
+   ]
+  },
+  {
+   "id": "muns",
+   "ch": "r",
+   "name": "ミュンスター",
+   "defense": 2,
+   "x": 91,
+   "y": 47,
+   "label": {
+    "text": "ミュンスター",
+    "x": 93,
+    "y": 44
+   },
+   "adj": [
+    "clev",
+    "dren",
+    "east",
+    "kol",
+    "over"
+   ]
+  },
+  {
+   "id": "clev",
+   "ch": "s",
+   "name": "クレーフェ",
+   "defense": 2,
+   "x": 77,
+   "y": 59,
+   "label": {
+    "text": "クレーフェ",
+    "x": 82,
+    "y": 59
+   },
+   "adj": [
+    "gelr",
+    "kol",
+    "limb",
+    "muns",
+    "over"
+   ]
+  },
+  {
+   "id": "kol",
+   "ch": "t",
+   "name": "ケルン",
+   "defense": 3,
+   "x": 82,
+   "y": 80,
+   "label": {
+    "text": "ケルン",
+    "x": 88,
+    "y": 80
+   },
+   "adj": [
+    "clev",
+    "lieg",
+    "limb",
+    "luxe",
+    "muns"
+   ]
+  }
+ ]
+}

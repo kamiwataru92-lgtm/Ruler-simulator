@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { judgeVerdict, posthumousTitle } from '../../src/engine/posthumous';
-import { createRng } from '../../src/engine/rng';
-import type { NamePool } from '../../src/engine/data';
+import { judgeVerdict, posthumousTitle, titleOf } from '../../src/engine/posthumous';
+import { createRng, restoreRng } from '../../src/engine/rng';
+import { loadGameData, type NamePool } from '../../src/engine/data';
 import type { DeedKey, EndingKind, GameState } from '../../src/engine/types';
 import { makeDynasty, makeState } from '../helpers';
 import china from '../../src/data/names/china.json';
@@ -243,6 +243,48 @@ describe('posthumousTitle', () => {
     const g = posthumousTitle(st({ ...base, deeds: { martial: 70 } }), france, wp, createRng(1));
     expect(g.verdict).toBe('great');
     expect(wp.epithets!.martial ?? wp.epithets!.great).toContain(g.epithet);
+  });
+
+  describe('海外を広げた君主の渾名', () => {
+    const names = (o: Parameters<typeof st>[0], voyages: number) =>
+      new Set(Array.from({ length: 200 }, (_, i) => posthumousTitle(st({ regnalName: 'シャルル9世', ...o }), france, wp, createRng(i + 1), voyages).epithet!));
+    const sea = wp.epithets!.voyage;
+    const some = (got: Set<string>) => sea.some((x) => got.has(x));
+
+    it('3か所以上を広げた名君と普通の君主には、航海の渾名も付くことがある', () => {
+      for (const o of [{ deeds: { martial: 70 } }, {}]) {
+        const got = names(o, 3);
+        expect(some(got)).toBe(true);
+        expect([...got].some((x) => !sea.includes(x))).toBe(true); // いつも航海王になるわけではない
+        expect(some(names(o, 2))).toBe(false);
+      }
+    });
+
+    it('暴君・廃位・悲劇の君主の渾名は変わらない', () => {
+      for (const o of [{ tyranny: 60 }, { ending: 'deposed' as const }, { ending: 'battle' as const }]) expect(some(names(o, 9))).toBe(false);
+    });
+
+    it('titleOf は、治世のあいだに広げた数を数えて渾名を選ぶ', () => {
+      const data = loadGameData();
+      const spain = data.dynasties.find((x) => x.id === 'spain')!;
+      const held = Object.fromEntries(['java', 'moluccas', 'bengal', 'ceylon'].map((id) => [id, { level: 'colony' as const }]));
+      const end = (rngState: number, extra: boolean): GameState => ({
+        ...st({}),
+        regnalName: 'フェリペ2世',
+        rngState,
+        year: 1580,
+        accession: { ...makeState().accession, dynastyId: 'spain', periodId: 'habsburg', year: 1579 },
+        ending: { kind: 'natural', year: 1580, age: 40, text: '' },
+        world: { routes: [], rule: 'normal', unrest: 0, victims: 0, owners: {}, held: extra ? held : {} },
+      });
+      const pool = data.names[spain.namesFile];
+      const got = (extra: boolean) => Array.from({ length: 60 }, (_, i) => titleOf(end(i + 1, extra), data));
+      expect(got(true).some((t) => pool.epithets!.voyage.includes(t.epithet!))).toBe(true);
+      expect(got(false).some((t) => pool.epithets!.voyage.includes(t.epithet!))).toBe(false);
+      // 海外を広げていなければ、これまでと同じ名前になる
+      const s = end(7, false);
+      expect(titleOf(s, data)).toEqual(posthumousTitle(s, spain, pool, restoreRng(s.rngState)));
+    });
   });
 
   describe('roman emperors get a posthumous fate instead of an epithet', () => {

@@ -1,0 +1,483 @@
+{
+ "id": "iberia",
+ "name": "イベリア半島",
+ "width": 112,
+ "height": 92,
+ "scale": 0.8,
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sssssssssssssssssssstttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sssssssssssssssssssstttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sssssssssssssssssssstttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sssssssssssssssssssstttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssssttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssssssssssstttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~~~~fff~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~qqsssssssssssssssssstttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~fffffff~~~~~~~~~~gg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~qqqssssssssssssssssstttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~~ffffffffggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~qqqqsssssssssssssssstttttttttttttttttttt~~~ttt",
+  "~~~~~~~~~~~~~~fffffffffgggggggggggggggggggg~~gghhhqq~~~qq~~~~~~~qqqqqqqsssssssssssssstttttttttttttttttttt~~~~~~t",
+  "~~~~~~~~~~f~ffffffffffffgggggggggggggggggggggghhhhhqqqqqqqqqqqqqqqqqqqqqsssssssssssssttttttttttttttttttt~~~~~~~~",
+  "~~~~~~~~~fffffffffffffffggggggggggggggggggggghhhhhhhqqqqqqqqqqqqqqqqqqqqqssssssssssssttttttttttttttttt~~~~~~~~~~",
+  "~~~~~~~~ffffffffffffffffgggggggggggggggggggghhhhhhhhqqqqqqqqqqqqqqqqqqqqqqssssssssssstttttttttttttttt~~~~~~~~~~~",
+  "~~~~~~~ffffffffffffffffffggggggggggggggggggghhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqsssssssspppptttttttttttttt~~~~~~~~~~~",
+  "~~~~~~~~fffffffffffffffffgggggggggggggggggghhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqsssssppppppppttttttttttt~~~~~~~~~~~~",
+  "~~~~~~~~fffffffffffffffffggggggggggggggggghhhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqssppppppppppppttttttttt~~~~~~~~~~~~",
+  "~~~~~~~~~fffffffffffffffffgggggggggggggggghhhhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqoooppppppppppppppptttttt~~~~~~~~~~~~",
+  "~~~~~~~~~ffffffffffffffffggggggggggggggggghhhhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqoooopppppppppppppppppttttt~~~~~~~~~~~",
+  "~~~~~~~~~~~ffffffffffffffgggggggggggggggghhhhhhhhhhhhhhhqqqqqqqqqqqqqqqqqoooooopppppppppppppppppppttt~~~~~~~~~~~",
+  "~~~~~~~~~~~fffffffffffffggggggggggggggggghhhhhhhhhhhhhhhhqqqqqqqqqqqqqqoooooooopppppppppppppppppppppp~~~~~~~~~~~",
+  "~~~~~~~~~~~fffffffffffffggggggggggggggggghhhhhhhhhhhhhhhhqqqqqqqqqqqqqoooooooooppppppppppppppppppppppp~~~~~~~~~~",
+  "~~~~~~~~~~~fffffffffffffggggggggggggggggghhhhhhhhhhhhhhhhhqqqqqqqqqqooooooooooooppppppppppppppppppppp~~~~~~~~~~~",
+  "~~~~~~~~~~fffffffffffffgggggggggggggggggghhhhhhhhhhhhhhhhhhqqqqqqqqoooooooooooooppppppppppppppppppppp~~~~~~~~~~~",
+  "~~~~~~~~~~aaaaaaaaaaaaagggggggggggggggggghhhhhhhhhhhhhhhhhhqqqqqqooooooooooooooopppppppppppppppppppppp~~~~~~~~~~",
+  "~~~~~~~~~~aaaaaaaaaaaaagggggggggggggggggghhhhhhhhhhhhhhhhhhhqqqqoooooooooooooooopppppppppppppppppppppp~~~~~~~~~~",
+  "~~~~~~~~~~aaaaaaaaaaaaaaggggggggggggggggghhhhhhhhhhhhhhhhhhhqqooooooooooooooooooppppppppppppppppppppp~~~~~~~~~~~",
+  "~~~~~~~~~~aaaaaaaaaaaaaaggggggggggggggggghhhhhhhhhhhhhhhhhhhhooooooooooooooooooopppppppppppppppppppp~~~~~~~~~~~~",
+  "~~~~~~~~~~~aaaaaaaaaaaaaagggggggggggggggghhhhhhhhhhhhhhhhhhhhooooooooooooooooooooppppppppppppppppp~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~aaaaaaaaaaaaaagggggggggggggggghhhhhhhhhhhhhhhhhhhoooooooooooooooooooooppppppppppppppp~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~aaaaaaaaaaaaaaaggggggggggggggghhhhhhhhhhhhhhhhhhhooooooooooooooooooooopppppppppppppp~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~aaaaaaaaaaaaaaaggggggggggggggghhhhhhhhhhhhhhhhhhhoooooooooooooooooooooppppppppppppp~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~aaaaaaaaaaaaaaaagggggggggggggghhhhhhhhhhhhhhhhhhooooooooooooooooooooooppppppppppp~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~aaaaaaaaaaaaaaaagggggggggggggghhhhhhhhhhhhhhhhhhooooooooooooooooooooooppppppp~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~aaaaaaaaaaaaaaaaggggggggggggghhhhhhhhhhhhhhhhhhoooooooooooooooooooooooppp~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~aaaaaaaaaaaaaaaaggggggggggggiiiiiihhhhhhhhhhhhhooooooooooooooooooooooopp~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~aaaaaaabbbbbbbbbbggggggggggiiiiiiiiiiiiiiiiiiiiooooooooooooooooooooooop~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~bbbbbbbbbbbbbbbbbbbgggggggiiiiiiiiiiiiiiiiiiiiiiooooooooooooooooooooooopp~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~bbbbbbbbbbbbbbbbbbbjjjjjjiiiiiiiiiiiiiiiiiiiiiiiioooooooooooooooooooooop~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~bbbbbbbbbbbbbbbbbbjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiioooooooooooooooonnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~bbbbbbbbbbbbbbbbbjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~bbbbbbbbbbbbbbbbbbjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~bbbbbbbbbbbbbbbbbjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~bbbbbbbbbbbbbbbbjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~bbbbbbbbbbbbbbbjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~r~~~~",
+  "~~~~~~~~~~bbbbbbbbbbbbbbbjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~rrrr~~",
+  "~~~~~~~~~bbbbbbbbbbbbbbbjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~rrr~~~~~~~~r~~",
+  "~~~~~~~~~ccbbbbbbbbbbbbjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~rrrrrr~~~~~~~~~",
+  "~~~~~~~~cccccbbbbbbbbbjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~rrrrrrr~~~~~~~~~",
+  "~~~~~~~~cccccccbbbbbbbjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~rrrrrrrr~~~~~~~~~",
+  "~~~~~~~ccccccccccbbbbjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~rrrr~~~~~~~~~~",
+  "~~~~~~cccccccccccccbjjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~rr~~~~~~~~~~~",
+  "~~~~~~cccccccccccccddjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiinnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~ccccccccccccdddjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiiiimnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~cccccccccccdddddjjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiiimmmmmnnnnnnnnnnnn~~~~~~~~~~~rr~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~ccccccccccdddddddjjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiiimmmmmmmmnnnnnnnnnn~~~~~~~~~~~rr~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~ccc~cccccccddddddddjjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiiimmmmmmmmmmmnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~ccc~ccccccddddddddddjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiimmmmmmmmmmmmmmmnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~cccccccdddddddddddjjjjjjjjjjjjjjjjjiiiiiiiiiiiiimmmmmmmmmmmmmmmmmmnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~cccccdddddddddddddjjjjjjjjjjjjjjjkiiiiiiiiiillmmmmmmmmmmmmmmmmmmmmmn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~c~dddddddddddddddjjjjjjjjjkkkkkkkkiillllllllmmmmmmmmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~cdddddddddddddddddjjjkkkkkkkkkkkkklllllllllllmmmmmmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~dddddddddddddddddkkkkkkkkkkkkkkkkllllllllllllmmmmmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~ddddddddddddddddddkkkkkkkkkkkkkkkkllllllllllllmmmmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~dddddddddddddddddkkkkkkkkkkkkkkkkklllllllllllllmmmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~ddddddddddddddddkkkkkkkkkkkkkkkkkklllllllllllllmmmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~dddddddddddddddkkkkkkkkkkkkkkkkkkllllllllllllllmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~eeeeeeddddddddkkkkkkkkkkkkkkkkkkkllllllllllllllmmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~eeeeeeeeeeeeeeekkkkkkkkkkkkkkkkkkllllllllllllllllmmmmmmmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~eeeeeeeeeeeeeeekkkkkkkkkkkkkkkkkklllllllllllllllllmmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~eeeeeeeeeeeeeeekkkkkkkkkkkkkkkkkklllllllllllllllllmmmmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~eeeeeeeeeeeeeeekkkkkkkkkkkkkkkkkkllllllllllllllllllmm.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~eeeeeeeeeee~~~~kkkkkkkkkkkkkkkkkkllllllllllllllllllmm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~e~~~~~~eee~~~~~~~~kkkkkkkkkkkkkkkklllllllllllllllllllm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkkkkkkkkkkklllllllllllllllllllm~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkkkkkkkkkklllllllllllllllllll~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkkkkkkkkkkllllllllll~lll~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.............",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkkkkkkkkkl~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...............",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkkkkkkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.............................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...............................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~kkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.................................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..................................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..................................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......................................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.........................................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...........................................",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............................................"
+ ],
+ "provinces": [
+  {
+   "id": "minho",
+   "ch": "a",
+   "name": "ミーニョ",
+   "defense": 2,
+   "x": 16,
+   "y": 34,
+   "label": {
+    "text": "ミーニョ",
+    "x": 14,
+    "y": 33
+   },
+   "adj": [
+    "coimbra",
+    "galicia",
+    "leon"
+   ]
+  },
+  {
+   "id": "coimbra",
+   "ch": "b",
+   "name": "コインブラ",
+   "defense": 2,
+   "x": 17,
+   "y": 45,
+   "label": {
+    "text": "コインブラ",
+    "x": 16,
+    "y": 44
+   },
+   "adj": [
+    "alentejo",
+    "extrema",
+    "leon",
+    "lisboa",
+    "minho"
+   ]
+  },
+  {
+   "id": "lisboa",
+   "ch": "c",
+   "name": "リスボン",
+   "defense": 2,
+   "x": 10,
+   "y": 58,
+   "label": {
+    "text": "リスボン",
+    "x": 9,
+    "y": 59
+   },
+   "adj": [
+    "alentejo",
+    "coimbra",
+    "galicia"
+   ]
+  },
+  {
+   "id": "alentejo",
+   "ch": "d",
+   "name": "アレンテージョ",
+   "defense": 1,
+   "x": 18,
+   "y": 65,
+   "label": {
+    "text": "アレンテージョ",
+    "x": 18,
+    "y": 66
+   },
+   "adj": [
+    "algarve",
+    "coimbra",
+    "extrema",
+    "lisboa",
+    "sevilla"
+   ]
+  },
+  {
+   "id": "algarve",
+   "ch": "e",
+   "name": "アルガルヴェ",
+   "defense": 1,
+   "x": 17,
+   "y": 76,
+   "label": {
+    "text": "アルガルヴェ",
+    "x": 15,
+    "y": 80
+   },
+   "adj": [
+    "alentejo",
+    "sevilla"
+   ]
+  },
+  {
+   "id": "galicia",
+   "ch": "f",
+   "name": "ガリシア",
+   "defense": 1,
+   "x": 17,
+   "y": 20,
+   "label": {
+    "text": "ガリシア",
+    "x": 18,
+    "y": 20
+   },
+   "adj": [
+    "leon",
+    "lisboa",
+    "minho"
+   ]
+  },
+  {
+   "id": "leon",
+   "ch": "g",
+   "name": "レオン",
+   "defense": 2,
+   "x": 33,
+   "y": 26,
+   "label": {
+    "text": "レオン",
+    "x": 33,
+    "y": 23
+   },
+   "adj": [
+    "castile",
+    "coimbra",
+    "extrema",
+    "galicia",
+    "minho",
+    "toledo"
+   ]
+  },
+  {
+   "id": "castile",
+   "ch": "h",
+   "name": "カスティーリャ",
+   "defense": 3,
+   "x": 50,
+   "y": 27,
+   "label": {
+    "text": "カスティーリャ",
+    "x": 50,
+    "y": 28
+   },
+   "adj": [
+    "aragon",
+    "leon",
+    "navarra",
+    "toledo"
+   ]
+  },
+  {
+   "id": "toledo",
+   "ch": "i",
+   "name": "トレド",
+   "defense": 3,
+   "x": 48,
+   "y": 50,
+   "label": {
+    "text": "トレド",
+    "x": 54,
+    "y": 49
+   },
+   "adj": [
+    "aragon",
+    "castile",
+    "extrema",
+    "granada",
+    "leon",
+    "murcia",
+    "sevilla",
+    "valencia"
+   ]
+  },
+  {
+   "id": "extrema",
+   "ch": "j",
+   "name": "エストレマドゥーラ",
+   "defense": 1,
+   "x": 30,
+   "y": 55,
+   "label": {
+    "text": "エストレマドゥーラ",
+    "x": 30,
+    "y": 53
+   },
+   "adj": [
+    "alentejo",
+    "coimbra",
+    "leon",
+    "sevilla",
+    "toledo"
+   ]
+  },
+  {
+   "id": "sevilla",
+   "ch": "k",
+   "name": "セビーリャ",
+   "defense": 2,
+   "x": 34,
+   "y": 73,
+   "label": {
+    "text": "セビーリャ",
+    "x": 35,
+    "y": 72
+   },
+   "adj": [
+    "alentejo",
+    "algarve",
+    "extrema",
+    "granada",
+    "toledo"
+   ]
+  },
+  {
+   "id": "granada",
+   "ch": "l",
+   "name": "グラナダ",
+   "defense": 2,
+   "x": 52,
+   "y": 75,
+   "label": {
+    "text": "グラナダ",
+    "x": 54,
+    "y": 77
+   },
+   "adj": [
+    "murcia",
+    "sevilla",
+    "toledo"
+   ]
+  },
+  {
+   "id": "murcia",
+   "ch": "m",
+   "name": "ムルシア",
+   "defense": 1,
+   "x": 66,
+   "y": 68,
+   "label": {
+    "text": "ムルシア",
+    "x": 66,
+    "y": 67
+   },
+   "adj": [
+    "granada",
+    "toledo",
+    "valencia"
+   ]
+  },
+  {
+   "id": "valencia",
+   "ch": "n",
+   "name": "バレンシア",
+   "defense": 2,
+   "x": 73,
+   "y": 52,
+   "label": {
+    "text": "バレンシア",
+    "x": 75,
+    "y": 54
+   },
+   "adj": [
+    "aragon",
+    "baleares",
+    "murcia",
+    "toledo"
+   ]
+  },
+  {
+   "id": "aragon",
+   "ch": "o",
+   "name": "アラゴン",
+   "defense": 3,
+   "x": 72,
+   "y": 33,
+   "label": {
+    "text": "アラゴン",
+    "x": 72,
+    "y": 34
+   },
+   "adj": [
+    "castile",
+    "catalonia",
+    "gascony",
+    "navarra",
+    "toledo",
+    "valencia"
+   ]
+  },
+  {
+   "id": "catalonia",
+   "ch": "p",
+   "name": "カタルーニャ",
+   "defense": 2,
+   "x": 89,
+   "y": 30,
+   "label": {
+    "text": "カタルーニャ",
+    "x": 90,
+    "y": 31
+   },
+   "adj": [
+    "aragon",
+    "baleares",
+    "gascony",
+    "languedoc"
+   ]
+  },
+  {
+   "id": "navarra",
+   "ch": "q",
+   "name": "ナバラ",
+   "defense": 2,
+   "x": 63,
+   "y": 19,
+   "label": {
+    "text": "ナバラ",
+    "x": 64,
+    "y": 19
+   },
+   "adj": [
+    "aragon",
+    "castile",
+    "gascony"
+   ]
+  },
+  {
+   "id": "baleares",
+   "ch": "r",
+   "name": "バレアレス諸島",
+   "defense": 1,
+   "x": 99,
+   "y": 52,
+   "label": {
+    "text": "バレアレス",
+    "x": 97,
+    "y": 58
+   },
+   "adj": [
+    "catalonia",
+    "valencia"
+   ]
+  },
+  {
+   "id": "gascony",
+   "ch": "s",
+   "name": "ガスコーニュ",
+   "defense": 2,
+   "x": 76,
+   "y": 5,
+   "label": {
+    "text": "ガスコーニュ",
+    "x": 77,
+    "y": 5
+   },
+   "adj": [
+    "aragon",
+    "catalonia",
+    "languedoc",
+    "navarra"
+   ]
+  },
+  {
+   "id": "languedoc",
+   "ch": "t",
+   "name": "ラングドック",
+   "defense": 2,
+   "x": 98,
+   "y": 11,
+   "label": {
+    "text": "ラングドック",
+    "x": 100,
+    "y": 8
+   },
+   "adj": [
+    "catalonia",
+    "gascony"
+   ]
+  }
+ ]
+}
