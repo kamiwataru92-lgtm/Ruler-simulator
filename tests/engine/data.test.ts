@@ -178,6 +178,27 @@ describe('event field validation', () => {
     expect(errs.some((e) => e.includes('periodTag') && e.includes('cahos'))).toBe(true);
     expect(errs.some((e) => e.includes('"chaos"'))).toBe(false);
   });
+
+  it('海の条件の、ない地域・逆さまの範囲・植民地にできない地域を見つける', () => {
+    const d = clone();
+    d.events[0].when = { world: { holds: ['java', 'atlantis'], colonyIn: ['macau', 'lemuria'], colonies: [5, 2] } };
+    const errs = validateGameData(d);
+    expect(errs.some((e) => e.includes('"atlantis"'))).toBe(true);
+    expect(errs.some((e) => e.includes('"lemuria"'))).toBe(true);
+    expect(errs.some((e) => e.includes('"java"'))).toBe(false);
+    expect(errs.some((e) => e.includes('macau') && e.includes('colony'))).toBe(true);
+    expect(errs.some((e) => e.includes('world.colonies') && e.includes('min > max'))).toBe(true);
+  });
+
+  it('海への効果をもつ出来事には、海の条件が要る（世界地図のない君主に空振りさせない）', () => {
+    const d = clone();
+    const ev = d.events[0];
+    delete ev.when;
+    ev.choices[0].effect.world = { unrest: 5 };
+    expect(validateGameData(d).some((e) => e.includes(ev.id) && e.includes('when.world'))).toBe(true);
+    ev.when = { world: {} };
+    expect(validateGameData(d).some((e) => e.includes('when.world'))).toBe(false);
+  });
 });
 
 describe('capitals coverage', () => {

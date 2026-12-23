@@ -1,5 +1,7 @@
-import type { NamePool } from './data';
+import type { GameData, NamePool } from './data';
+import { restoreRng } from './rng';
 import type { DeedKey, Dynasty, GameState, PosthumousTitle, Rng } from './types';
+import { worldSummary } from './world-year';
 
 type Verdict = PosthumousTitle['verdict'];
 
@@ -131,14 +133,19 @@ function japanCall(s: GameState, verdict: Verdict, shigo: string | undefined, po
   return `${name ?? s.regnalName}天皇`;
 }
 
-function westEpithet(s: GameState, verdict: Verdict, pool: NamePool, rng: Rng): string | undefined {
+// 治世のあいだに海外をこれだけ広げた君主には、「航海王」なども候補に入る
+export const VOYAGES_FOR_NAME = 3;
+
+function westEpithet(s: GameState, verdict: Verdict, pool: NamePool, rng: Rng, voyages: number): string | undefined {
   const e = pool.epithets;
   if (!e) return undefined;
-  if (verdict === 'great') return pick(e[dominantDeed(s)] ?? e.great ?? [], rng);
-  return pick(e[verdict] ?? [], rng);
+  const usual = (verdict === 'great' ? (e[dominantDeed(s)] ?? e.great) : e[verdict]) ?? [];
+  const praised = verdict === 'great' || verdict === 'ordinary';
+  return pick(praised && voyages >= VOYAGES_FOR_NAME ? [...usual, ...(e.voyage ?? [])] : usual, rng);
 }
 
-export function posthumousTitle(s: GameState, d: Dynasty, pool: NamePool, rng: Rng): PosthumousTitle {
+// voyages は治世のあいだに海外で広げた地域の数
+export function posthumousTitle(s: GameState, d: Dynasty, pool: NamePool, rng: Rng, voyages = 0): PosthumousTitle {
   const verdict = judgeVerdict(s);
   const demoted = verdict === 'demoted';
 
@@ -149,7 +156,7 @@ export function posthumousTitle(s: GameState, d: Dynasty, pool: NamePool, rng: R
   }
 
   if (d.convention === 'west') {
-    const epithet = westEpithet(s, verdict, pool, rng);
+    const epithet = westEpithet(s, verdict, pool, rng, voyages);
     return { callName: epithet ? `${s.regnalName} ${epithet}` : s.regnalName, epithet, demoted, verdict };
   }
 
@@ -188,4 +195,11 @@ export function posthumousTitle(s: GameState, d: Dynasty, pool: NamePool, rng: R
     demoted,
     verdict,
   };
+}
+
+// 終わった治世の呼び名。同じ治世なら、いつ開いても同じ名前になる
+export function titleOf(s: GameState, data: GameData): PosthumousTitle {
+  const d = data.dynasties.find((x) => x.id === s.accession.dynastyId);
+  if (!d) throw new Error(`unknown dynasty: ${s.accession.dynastyId}`);
+  return posthumousTitle(s, d, data.names[d.namesFile], restoreRng(s.rngState), worldSummary(s, data)?.gained.length);
 }

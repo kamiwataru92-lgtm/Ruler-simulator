@@ -139,6 +139,26 @@ function checkWorld({ map, history }: NonNullable<GameData['world']>, errs: stri
   }
 }
 
+function checkEventWorld(ev: GameEvent, d: GameData, at: string, errs: string[]): void {
+  const w = ev.when?.world;
+  if (!w) {
+    // 世界地図のない君主に出ると、海への効果が空振りする
+    if (ev.choices.some((c) => c.effect.world)) errs.push(`${at}: effect.world needs when.world`);
+    return;
+  }
+  const regions = new Map(d.world?.map.regions.map((r) => [r.id, r]));
+  for (const id of [...(w.holds ?? []), ...(w.colonyIn ?? [])]) {
+    if (!regions.has(id)) errs.push(`${at}: unknown world region "${id}"`);
+  }
+  for (const id of w.colonyIn ?? []) {
+    if (regions.get(id)?.tradeOnly) errs.push(`${at}: trade-only region "${id}" can never be a colony`);
+  }
+  for (const k of ['colonies', 'posts', 'unrest'] as const) {
+    const r = w[k];
+    if (r && r[0] > r[1]) errs.push(`${at}: world.${k} min > max`);
+  }
+}
+
 export function validateGameData(d: GameData): string[] {
   const errs: string[] = [];
   const dynastyIds = new Set<string>();
@@ -254,6 +274,7 @@ export function validateGameData(d: GameData): string[] {
     for (const tag of ev.periodTags ?? []) {
       if (!periodTags.has(tag)) errs.push(`${at}: periodTag "${tag}" is not used by any period`);
     }
+    checkEventWorld(ev, d, at, errs);
   }
 
   if (d.world) checkWorld(d.world, errs);

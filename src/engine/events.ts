@@ -1,15 +1,30 @@
 import { riskMult } from './fate';
-import type { Dynasty, Effect, GameEvent, GameState, ParamKey, Period, Rng } from './types';
+import type { Dynasty, Effect, GameEvent, GameState, ParamKey, Period, Rng, WorldState, WorldWhen } from './types';
 
 const clamp100 = (x: number): number => Math.min(100, Math.max(0, x));
 
-// 出来事・施策の when 条件（params の範囲・在位年数・年齢・フラグ）
+const within = (v: number, r?: [number, number]): boolean => !r || (v >= r[0] && v <= r[1]);
+
+// 海の向こうの条件。世界地図が開いていない君主には、決して当てはまらない
+function worldMatches(w: WorldState | undefined, c: WorldWhen): boolean {
+  if (!w) return false;
+  const held = Object.values(w.held);
+  const colonies = held.filter((h) => h.level === 'colony').length;
+  return (
+    within(colonies, c.colonies) &&
+    within(held.length - colonies, c.posts) &&
+    within(w.unrest, c.unrest) &&
+    (!c.holds || c.holds.some((id) => id in w.held)) &&
+    (!c.colonyIn || c.colonyIn.some((id) => w.held[id]?.level === 'colony' && !w.held[id].self))
+  );
+}
+
+// 出来事・施策の when 条件（params の範囲・在位年数・年齢・フラグ・海の向こう）
 export function whenMatches(s: GameState, w: GameEvent['when']): boolean {
   if (!w) return true;
   if (w.params) {
     for (const k of Object.keys(w.params) as ParamKey[]) {
-      const r = w.params[k];
-      if (r && (s.params[k] < r[0] || s.params[k] > r[1])) return false;
+      if (!within(s.params[k], w.params[k])) return false;
     }
   }
   if (w.minReignYear !== undefined && s.reignYear < w.minReignYear) return false;
@@ -17,6 +32,7 @@ export function whenMatches(s: GameState, w: GameEvent['when']): boolean {
   if (w.maxAge !== undefined && s.age > w.maxAge) return false;
   if (w.flags && !w.flags.every((f) => s.flags.includes(f))) return false;
   if (w.notFlags && w.notFlags.some((f) => s.flags.includes(f))) return false;
+  if (w.world && !worldMatches(s.world, w.world)) return false;
   return true;
 }
 
@@ -67,6 +83,10 @@ export function applyEffect(n: GameState, fx: Effect, reignYear: number): void {
   }
   for (const f of fx.setFlags ?? []) if (!n.flags.includes(f)) n.flags.push(f);
   if (fx.clearFlags) n.flags = n.flags.filter((f) => !fx.clearFlags!.includes(f));
+  if (fx.world && n.world) {
+    n.world.unrest = clamp100(n.world.unrest + (fx.world.unrest ?? 0));
+    n.world.victims = Math.max(0, n.world.victims + (fx.world.victims ?? 0));
+  }
 }
 
 export function applyChoice(s: GameState, ev: GameEvent, choiceId: string): GameState {

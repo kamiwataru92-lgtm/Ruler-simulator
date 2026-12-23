@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyChoice, eligibleEvents, selectEvents } from '../../src/engine/events';
 import { createRng } from '../../src/engine/rng';
+import type { GameEvent, WorldState } from '../../src/engine/types';
 import { makeDynasty, makeEvent, makePeriod, makeState } from '../helpers';
 
 const d = makeDynasty();
@@ -155,5 +156,46 @@ describe('applyChoice', () => {
     const snap = JSON.stringify(s);
     applyChoice(s, ev({ params: { court: 10 }, setFlags: ['q'], tyranny: 3, risk: [{ key: 'war', mult: 2, years: 1 }] }), 'a');
     expect(JSON.stringify(s)).toBe(snap);
+  });
+});
+
+describe('海の向こうの条件と効果', () => {
+  const world = (o: Partial<WorldState> = {}): WorldState => ({
+    routes: [], rule: 'normal', unrest: 30, victims: 2, owners: {},
+    held: { mexico: { level: 'colony' }, cuba: { level: 'colony' }, canada: { level: 'colony', self: true }, goldcoast: { level: 'post' } },
+    ...o,
+  });
+  const sea = (o: Partial<WorldState> = {}) => makeState({ world: world(o) });
+  type WorldWhen = NonNullable<NonNullable<GameEvent['when']>['world']>;
+  const passes = (when: WorldWhen, s = sea()): boolean => eligibleEvents(s, [makeEvent({ when: { world: when } })], d, p).length > 0;
+
+  it('世界地図が開いていない君主には、条件が空でも出さない', () => {
+    expect(passes({}, makeState())).toBe(false);
+    expect(passes({ colonies: [0, 9] }, makeState())).toBe(false);
+    expect(passes({}, sea({ held: {} }))).toBe(true);
+  });
+
+  it('植民地の数・商館の数・不満の範囲で絞る（端を含む）', () => {
+    expect([[3, 9], [0, 3], [4, 9], [0, 2]].map((r) => passes({ colonies: r as [number, number] }))).toEqual([true, true, false, false]);
+    expect([[1, 1], [2, 9], [0, 0]].map((r) => passes({ posts: r as [number, number] }))).toEqual([true, false, false]);
+    expect([[30, 100], [0, 30], [31, 100], [0, 29]].map((r) => passes({ unrest: r as [number, number] }))).toEqual([true, true, false, false]);
+  });
+
+  it('holds はどれか1つを持っていれば、colonyIn は直接治める植民地がどれか1つあれば出る', () => {
+    expect(passes({ holds: ['java', 'goldcoast'] })).toBe(true);
+    expect(passes({ holds: ['canada'] })).toBe(true);
+    expect(passes({ holds: ['java'] })).toBe(false);
+    expect(passes({ colonyIn: ['java', 'cuba'] })).toBe(true);
+    expect(passes({ colonyIn: ['goldcoast'] })).toBe(false); // 商館だけ
+    expect(passes({ colonyIn: ['canada'] })).toBe(false); // 自治を認めた植民地
+  });
+
+  it('選択肢が植民地の不満と現地の犠牲を動かし、不満は0〜100、犠牲は0以上に収まる', () => {
+    const go = (effect: object, s = sea()) =>
+      applyChoice(s, makeEvent({ id: 'e', choices: [{ id: 'a', label: 'A', result: 'r', effect }] }), 'a').world;
+    expect(go({ world: { unrest: 12, victims: 4 } })).toMatchObject({ unrest: 42, victims: 6 });
+    expect(go({ world: { unrest: -40, victims: -5 } })).toMatchObject({ unrest: 0, victims: 0 });
+    expect(go({ world: { unrest: 90 } })).toMatchObject({ unrest: 100, victims: 2 });
+    expect(go({ world: { unrest: 5 } }, makeState())).toBeUndefined();
   });
 });

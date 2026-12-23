@@ -78,7 +78,9 @@ describe('event content', () => {
   });
 
   it('event ids are prefixed by their file', () => {
-    const prefix: Record<string, string> = { china: 'cn-', korea: 'kr-', japan: 'jp-', west: 'west-', chaos: 'chaos-' };
+    const prefix: Record<string, string> = {
+      china: 'cn-', korea: 'kr-', japan: 'jp-', west: 'west-', chaos: 'chaos-', world: 'sea-', iberia: 'ib-', lowlands: 'nl-',
+    };
     expect(Object.keys(files).some((p) => p.endsWith('/sample.json'))).toBe(false);
     for (const [path, mod] of Object.entries(files)) {
       const base = /([^/]+)\.json$/.exec(path)![1];
@@ -113,7 +115,10 @@ describe('event content', () => {
   });
 
   it('follow-up flags are set somewhere', () => {
-    const set = new Set(events.flatMap((e) => e.choices.flatMap((c) => c.effect.setFlags ?? [])));
+    const set = new Set([
+      ...events.flatMap((e) => e.choices.flatMap((c) => c.effect.setFlags ?? [])),
+      ...data.policies.flatMap((p) => p.success.effect.setFlags ?? []),
+    ]);
     for (const e of events) {
       for (const f of e.when?.flags ?? []) {
         if (f !== 'regent') expect(set.has(f), `${e.id} needs ${f}`).toBe(true);
@@ -137,7 +142,7 @@ describe('event content', () => {
     const DEEDS = ['martial', 'civil', 'reform', 'diplomacy', 'building'] as const;
     const RISKS = ['assassination', 'deposition', 'war', 'rebellion', 'plague', 'famine'] as const;
     // 後続で厄介事を招く旗（立てると代償、消すと利得）
-    const TROUBLE = ['eunuch_power', 'minister_power', 'consort_clan', 'warlords', 'reform_started'];
+    const TROUBLE = ['eunuch_power', 'minister_power', 'consort_clan', 'warlords', 'reform_started', 'stock_fever'];
     // 大きいほど君主に有利な値の並び（功績は死後名の評価に効く合計で比べる）。結末を伴う選択肢は比較しない
     const vec = (c: GameEvent['choices'][number]): number[] | null => {
       const fx = c.effect;
@@ -152,6 +157,8 @@ describe('event content', () => {
         -(fx.misrule ?? 0),
         ...RISKS.map(risk),
         trouble,
+        -(fx.world?.unrest ?? 0),
+        -(fx.world?.victims ?? 0),
       ];
     };
     const geq = (a: number[], b: number[]) => a.every((x, i) => x >= b[i] - 1e-9);
@@ -165,6 +172,54 @@ describe('event content', () => {
       });
     }
     expect(bad).toEqual([]);
+  });
+
+  it('どの出来事にも、出る国と年がある', () => {
+    const powers = data.world!.history.powers;
+    const reachable = (e: GameEvent): boolean =>
+      data.dynasties.some(
+        (d) =>
+          (!e.regions || e.regions.includes(d.region)) &&
+          (!e.dynasties || e.dynasties.includes(d.id)) &&
+          !e.notDynasties?.includes(d.id) &&
+          (!e.when?.world || d.power !== undefined) &&
+          d.periods.some((p) => {
+            const from = Math.max(p.from, e.minYear ?? -Infinity, e.when?.world ? powers[d.power!].open : -Infinity);
+            const to = Math.min(p.to, e.maxYear ?? Infinity);
+            return from <= to && (!e.periodTags || e.periodTags.some((t) => p.tags.includes(t)));
+          }),
+      );
+    expect(events.filter((e) => !reachable(e)).map((e) => e.id)).toEqual([]);
+  });
+
+  describe('植民地の時代の出来事', () => {
+    const of = (prefix: string) => events.filter((e) => e.id.startsWith(prefix));
+
+    it('海の向こう・イベリア・低地の出来事が、それぞれ揃っている', () => {
+      expect(of('sea-').length).toBeGreaterThanOrEqual(14);
+      expect(of('ib-').length).toBeGreaterThanOrEqual(12);
+      expect(of('nl-').length).toBeGreaterThanOrEqual(8);
+    });
+
+    it('海の出来事は世界地図が開いている国だけに、国ごとの出来事はその国だけに出る', () => {
+      for (const e of of('sea-')) expect(e.when?.world, e.id).toBeDefined();
+      for (const [prefix, home] of [['ib-', ['spain', 'portugal']], ['nl-', ['netherlands', 'netherlands-kingdom']]] as const) {
+        for (const e of of(prefix)) {
+          expect(e.dynasties?.length, e.id).toBeGreaterThan(0);
+          for (const d of e.dynasties!) expect(home, e.id).toContain(d);
+        }
+      }
+    });
+
+    it('海の向こうで大きくもうかる選択肢には、悪名・失政・不満・犠牲のどれかが付いてくる', () => {
+      for (const e of of('sea-')) {
+        for (const c of e.choices) {
+          if ((c.effect.params?.treasury ?? 0) < 10) continue;
+          const price = [c.effect.tyranny, c.effect.misrule, c.effect.world?.unrest, c.effect.world?.victims];
+          expect(price.some((v) => (v ?? 0) > 0), `${e.id}/${c.id}`).toBe(true);
+        }
+      }
+    });
   });
 
   it('random play is long and varied', () => {

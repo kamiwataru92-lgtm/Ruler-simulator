@@ -7,8 +7,7 @@ import { applyLandAction, landSummary } from './engine/land';
 import { setLifestyle } from './engine/lifestyle';
 import { applyPolicy, availablePolicies } from './engine/policies';
 import { endingHeadline } from './engine/info';
-import { posthumousTitle } from './engine/posthumous';
-import { restoreRng } from './engine/rng';
+import { titleOf } from './engine/posthumous';
 import type { GameState, PosthumousTitle } from './engine/types';
 import { applyWorldAction, openWorld, setWorldRule } from './engine/world';
 import { worldSummary } from './engine/world-year';
@@ -29,11 +28,6 @@ const RULER_TOTAL = rulerTotalOf(DATA);
 const CANDIDATES = rouletteCandidates(DATA);
 
 type Screen = 'title' | 'roulette' | 'accession' | 'reign' | 'death' | 'result';
-
-function titleFor(s: GameState): PosthumousTitle {
-  const d = dynastyOf(s, DATA);
-  return posthumousTitle(s, d, DATA.names[d.namesFile], restoreRng(s.rngState));
-}
 
 // 速度ごとの1年の長さ（ミリ秒）
 export const SPEED_MS: Record<Speed, number> = { 1: 3000, 2: 1500, 4: 750, 8: 375, 16: 187.5 };
@@ -67,7 +61,7 @@ export default function App() {
     if (s.ending) {
       setPoliciesOpen(false);
       setMapOpen(false);
-      setTitle(titleFor(s));
+      setTitle(titleOf(s, DATA));
       setScreen('death');
     }
   };
@@ -108,7 +102,7 @@ export default function App() {
   const resume = () => {
     if (!game) return;
     if (game.ending) {
-      setTitle(titleFor(game));
+      setTitle(titleOf(game, DATA));
       setScreen('death');
     } else {
       enterReign();

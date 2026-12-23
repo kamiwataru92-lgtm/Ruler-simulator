@@ -48,9 +48,10 @@ describe('総督の国（オランダ共和国）の言い回し', () => {
   it('出てくる出来事と施策のどの文にも、王の言葉が残らない', () => {
     const s = newGame(only, 1);
     for (const p of d.periods) {
+      const years = Array.from({ length: p.to - p.from + 1 }, (_, i) => p.from + i);
       const seen = data.events.filter((e) => {
         const { when: _when, ...rest } = e;
-        return eligibleEvents(s, [rest], d, p).length > 0;
+        return years.some((year) => eligibleEvents({ ...s, year }, [rest], d, p).length > 0);
       });
       expect(seen.length, p.id).toBeGreaterThan(80);
       for (const e of seen) {

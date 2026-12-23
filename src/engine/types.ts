@@ -82,6 +82,15 @@ export interface Effect {
   setFlags?: string[];
   clearFlags?: string[];
   ending?: EndingKind;
+  world?: { unrest?: number; victims?: number }; // 海の向こう：植民地の不満（0〜100）と現地の犠牲
+}
+// 海の向こうの条件。空でも「世界地図が開いている」ことは求める
+export interface WorldWhen {
+  colonies?: [number, number];
+  posts?: [number, number];
+  unrest?: [number, number];
+  holds?: string[]; // どれか1つを持っている（商館でもよい）
+  colonyIn?: string[]; // どれか1つが、直接治める植民地になっている（商館と自治は数えない）
 }
 export interface Choice {
   id: string;
@@ -116,6 +125,7 @@ export interface GameEvent {
     minAge?: number;
     flags?: string[];
     notFlags?: string[];
+    world?: WorldWhen;
   };
   riskKey?: RiskKey; // 指定時は重みに基礎確率を掛ける
   repeatable?: boolean;
