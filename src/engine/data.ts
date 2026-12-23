@@ -14,6 +14,8 @@ import type {
   RiskKey,
   MapData,
   Territory,
+  WorldHistory,
+  WorldMap,
 } from './types';
 
 export interface NamePool {
@@ -47,6 +49,7 @@ export interface GameData {
   policies: Policy[];
   maps: Record<string, MapData>;
   territories: Record<string, Territory>; // 王朝 id ごと
+  world?: { map: WorldMap; history: WorldHistory };
 }
 
 const modules = import.meta.glob('../data/**/*.json', { eager: true }) as Record<
@@ -61,18 +64,20 @@ export function loadGameData(): GameData {
   const policies: Policy[] = [];
   const maps: Record<string, MapData> = {};
   const territories: Record<string, Territory> = {};
+  const world: Record<string, unknown> = {};
   for (const path of Object.keys(modules).sort()) {
     const data = modules[path].default;
-    const m = /\/data\/(dynasties|names|events|policies|maps|territories)\/(.+)\.json$/.exec(path);
+    const m = /\/data\/(dynasties|names|events|policies|maps|territories|world)\/(.+)\.json$/.exec(path);
     if (!m) continue;
     if (m[1] === 'dynasties') dynasties.push(data as Dynasty);
     else if (m[1] === 'names') names[m[2]] = data as NamePool;
     else if (m[1] === 'maps') maps[m[2]] = data as MapData;
     else if (m[1] === 'territories') territories[m[2]] = data as Territory;
+    else if (m[1] === 'world') world[m[2]] = data;
     else if (m[1] === 'policies') policies.push(...(data as Policy[]));
     else events.push(...(data as GameEvent[]));
   }
-  return { dynasties, names, events, policies, maps, territories };
+  return { dynasties, names, events, policies, maps, territories, world: world as unknown as GameData['world'] };
 }
 
 const BYOGO_KEYS = ['founder', 'great', 'reform', 'ordinary', 'tragic', 'fall'];
@@ -115,6 +120,25 @@ function checkCurrency(c: Currency | undefined, at: string, errs: string[]): voi
   }
 }
 
+function checkWorld({ map, history }: NonNullable<GameData['world']>, errs: string[]): void {
+  const regions = new Map(map.regions.map((r) => [r.id, r]));
+  for (const id of regions.keys()) if (!history.regions[id]) errs.push(`world history: no entries for "${id}"`);
+  for (const [id, rows] of Object.entries(history.regions)) {
+    const region = regions.get(id);
+    if (!region) {
+      errs.push(`world history: unknown region "${id}"`);
+      continue;
+    }
+    rows.forEach((e, i) => {
+      const at = `world history ${id}[${i}]`;
+      if (!(e.power in history.powers)) errs.push(`${at}: unknown power "${e.power}"`);
+      if (e.to !== undefined && e.from > e.to) errs.push(`${at}: from > to`);
+      if (e.by !== undefined && e.to === undefined) errs.push(`${at}: by needs to`);
+      if (region.tradeOnly && e.level === 'colony') errs.push(`${at}: trade-only region cannot have a colony`);
+    });
+  }
+}
+
 export function validateGameData(d: GameData): string[] {
   const errs: string[] = [];
   const dynastyIds = new Set<string>();
@@ -126,6 +150,9 @@ export function validateGameData(d: GameData): string[] {
       errs.push(`dynasty ${dy.id}: names file "${dy.namesFile}" not found`);
     }
     if (dy.periods.length === 0) errs.push(`dynasty ${dy.id}: no periods`);
+    if (dy.power !== undefined && !(d.world && dy.power in d.world.history.powers)) {
+      errs.push(`dynasty ${dy.id}: unknown power "${dy.power}"`);
+    }
     checkCurrency(dy.currency, `dynasty ${dy.id}`, errs);
     if (SURNAME_CONVENTIONS.includes(dy.convention) && !dy.surname) {
       errs.push(`dynasty ${dy.id}: surname is required for ${dy.convention}`);
@@ -224,6 +251,8 @@ export function validateGameData(d: GameData): string[] {
       if (!periodTags.has(tag)) errs.push(`${at}: periodTag "${tag}" is not used by any period`);
     }
   }
+
+  if (d.world) checkWorld(d.world, errs);
 
   const policyIds = new Set<string>();
   for (const po of d.policies) {
