@@ -1,0 +1,16 @@
+{
+ "dynastyId": "tang",
+ "map": "east",
+ "capitals": {"長安":"kanchu","神都":"honan","成都":"shu","洛陽":"honan"},
+ "starts": [
+  {"from":618,"own":["kanchu","shanxi","shu"],"vassal":[]},
+  {"from":624,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","annam","hexi"],"vassal":[]},
+  {"from":640,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","annam","hexi","xiyu"],"vassal":["monan","mobei"]},
+  {"from":676,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","annam","hexi","xiyu","liaodong"],"vassal":["korea","yunnan"]},
+  {"from":756,"own":["kanchu","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","annam","hexi"],"vassal":["korea"]},
+  {"from":764,"own":["kanchu","honan","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","annam"],"vassal":["hebei","shandong"]},
+  {"from":881,"own":["kanchu","shu","jiangnan","hunan","lingnan"],"vassal":["shanxi","huainan","jingzhou"]},
+  {"from":885,"own":["kanchu","shanxi"],"vassal":["honan","shu","jiangnan"]},
+  {"from":904,"own":["honan"],"vassal":["kanchu"]}
+ ]
+}

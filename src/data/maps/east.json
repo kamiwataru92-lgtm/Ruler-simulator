@@ -1,0 +1,550 @@
+{
+ "id": "east",
+ "name": "東アジア",
+ "width": 112,
+ "height": 81,
+ "scale": 1,
+ "rows": [
+  "...............................ssssssssssssssssssssssssssssssssssssssss..........uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "...............................ssssssssssssssssssssssssssssssssssssssss.........uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "......nnnnnnnnnnnn.............ssssssssssssssssssssssssssssssssssssssss........ttuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "....nnnnnnnnnnnnnnnnn..........ssssssssssssssssssssssssssssssssssssssrrrr....tttttuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "..nnnnnnnnnnnnnnnnnnnnn........sssssssssssssssssssssssssssssssssssssrrrrrr..tttttttuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnn.......sssssssssssssssssssssssssssssssssssrrrrrrrrrtttttttttuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnn......ssssssssssssssssssssssssssssssssssrrrrrrrrrrtttttttttttuuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnn.....ssssssssssssssssssssssssssssssssrrrrrrrrrrrrttttttttttttuuuuuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnn....sssssssssssssssssssssssssssssssrrrrrrrrrrrrrtttttttttttttuuuuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnn.mmmmsssssssssssssssssssssssssssrrrrrrrrrrrrrrrttttttttttttttuuuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmssssssssssssssssssssssssrrrrrrrrrrrrrrrrtttttttttttttttuuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmssssssssssssssssssssssrrrrrrrrrrrrrrrrrttttttttttttttttuuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmssssssssssssssssssrrrrrrrrrrrrrrrrrrrtttttttttttttttttuuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmsssssssssssssssrrrrrrrrrrrrrrrrrrrrttttttttttttttttttuuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmsssssssssssssrrrrrrrrrrrrrrrrrrrrrcttttttttttttttttttuuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmssssssssssrrrrrrrrrrrrrrrrrrrrrcctttttttttttttttttttuuuuuuuuuuuuuuuuu",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmsssssssrrrrrrrrrrrrrrrrrrrrrrcccctttttttttttttttttttuuuuuuuuuuuuu~~u",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmssssrrrrrrrrrrrrrrrrrrrrrrcccccctttttttttttttttttttuuuuuuuuuuu~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmssrrrrrrrrrrrrrrrrrrrrrrrccccccttttttttttttttttttttuuuuuuuuu~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmrrrrrrrrrrrrrrrrrrrrrrrccccccccttttttttttttttttttttuuuuuuu~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmrrrrrrrrrrrrrrrrrrrrrccccccccccttttttttttttttttttttuuuuu~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmrrrrrrrrrrrrrrrrrrrrrcccccccccctttttttttttttttttttvvvvvv~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmrrrrrrrrrrrrrrrrrrrrcccccccccccctttttttttttttttttvvvvvvv~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmrrrrrrrrrrrrrrrrrrrrccccccccccccctttt~~~ttttttttvvvvvvv~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmlrrrrrrrrrrrrrrrrreeccccccccccccctttt~~~tttttttvvvvvvv~~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmllllrrrrrrrrrrrreeeeecccccccccccccct~~~~ttttt~tvvvvvv~~~~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmmlllllrrrrrrrrreeeeeeeeccccccccccccc~~~~ttt~~~~~~vvvv~~~~~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmmlllllllrrrrrreeeeeeeeeecccccccccc~~~~~~~~t~~~~~~~vvvvv~~~~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmmllllllllllrreeeeeeeeeeeeccccccccc~~~~~~~~~~~~~~~~~vvvvvv~~~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmlllllllllllleeeeeeeeeeeeeeccccccccc~~~~~~~~~~~~~~~vvvvvvv~~~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnnmmmmmmmmmmmmmmmmmmmmmllllllllllllleeeeeeeeeeeeeecccccccccdd~~~~~~~~~~~~~vvvvvvvv~~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnnnoommmmmmmmmmmmmmmmmmmllllllllllllllaeeeeeeeeeeeeeecccccccddd~~~dd~~~~~~~~~~~vvvvvv~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnnnooooommmmmmmmmmmmmmmmmlllllllllllllllaaaeeeeeeeeeeeecccccddddd~~dddddd~~~~~~~~~vvvvv~~~~~~~~",
+  "nnnnnnnnnnnnnnnnnnooooooooommmmmmmmmmmmmmmllllllllllllllaaaaaeeeeeeeeeeeccccdddddddddddd~d~~~~~~~~vvvvvv~~~~~~~~",
+  ".nnnnnnnnnnnnnnnoooooooooooommmmmmmmmmmmmlllllllllllllllaaaaaaeeeeeeeeeeeccddddddddddd~~~~~~~~~~~~vvvvvv~~~~~~~~",
+  "...nnnnnnnnnnnoooooooooooooooommmmmmmmmmllllllllllllllllaaaaaaaeeeeeeeeebbdddddddddddd~~~~~~~~~~~~vvvvvv~~~~~~~~",
+  "....nnnnnnnnooooooooooooooooooommmmmmmmllllllllllllllllaaaaaaaaaaeeeeebbbbbdddddddddd~~~~~~~~~~~~~~vvvvvv~~~~~~~",
+  ".......nnnooooooooooooooooooooooommmmmlllllllllllllllllaaaaaaaaaaaeebbbbbbbddddddddd~~~~~~~~~~~~~~vvvvvv~~~~~~~x",
+  ".........ooooooooooooooooooooooooommmmlllllllllllllllllaaaaaaaaaaabbbbbbbbbbddddddd~~~~~~~~~~~~~~~vvv~~~~~~~~~xx",
+  ".........ooooooooooooooooooooooooooomllllllllllllllllllaaaaaaaaaaabbbbbbbbbbbddddddd~~~~~~~~~~~~~~v~~~~~x~~~~xxx",
+  "........ooooooooooooooooooooooooooooolllllllllllllllllaaaaaaaaaaaabbbbbbbbbbbdddddddd~~~~~~~~~~~~~~~~~~~~~~~xx~~",
+  "........ooooooooooooooooooooooooooooolllllllllllllllllaaaaaaaaaaaabbbbbbbbbbbfffffddd~~~~~~~~~~~~~~~~~~~~~~x~~~x",
+  "........ooooooooooooooooooooooooooooolllllllllllllllllaaaaaaaaaaaabbbbbbbbbbffffffffff~~~~~~~~~~~~x~~~~~~xxxx~xx",
+  "........oooooooooooooooooooooooooooooolllllllllllljjjjaaaaaaaaaaahbbbbbbbbbbffffffffff~~~~~~~~~~~~~~~~~~~x~xxx~x",
+  "........oooooooooooooooooooooooooooooolllljjjjjjjjjjjjjaaaaaaaahhhhhbbbbbbbfffffffffff~~~~~~~~~~~~~~~~~~~~~xx~~~",
+  "........oooooooooooooooooooooooooooooojjjjjjjjjjjjjjjjjjaaaaaahhhhhhhbbbbbfffffffffffff~~~~~~~~~~~~~~~~~~~~xx~~~",
+  "........oooooooooooooooooooooooooooooojjjjjjjjjjjjjjjjjjjjaahhhhhhhhhhhbbbffffffffffff~~~~~~~~~~~~~~~~~~~~xxx~~~",
+  "........oooooooooooooooooooooooooooooojjjjjjjjjjjjjjjjjjjjjhhhhhhhhhhhhhbfffffffffffffff~~~~~~~~~~~~~~~~~~xxx~~~",
+  ".........ooooooooooooooooooooooooooooojjjjjjjjjjjjjjjjjjjjjhhhhhhhhhhhhhhfffffffffffffff~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".........oooooooooooooooooooooooooooojjjjjjjjjjjjjjjjjjjjjjhhhhhhhhhhhhhhfffffffffffffg~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".........oooooooooooooooooooooooooooojjjjjjjjjjjjjjjjjjjjjjhhhhhhhhhhhhhhhfffffffffggg~g~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..........ooooooooooooooooooooooooooojjjjjjjjjjjjjjjjjjjjjjhhhhhhhhhhhhhhhfffffgggggggggg~~~~~~~~~~~~~~~~~~~~~~~",
+  "..........oooooooooooooooooooooooooopppjjjjjjjjjjjjjjjjjjjjhhhhhhhhhhhhhhhfgggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~",
+  "...........ooooooooooooooooooooooooppppppjjjjjjjjjjjjjjjjjjhhhhhhhiiiiiiiigggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~",
+  "............oooooooooooooooooooooooppppppppjjjjjjjjjjjjjjjjiiiiiiiiiiiiiiigggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~",
+  "............ooooooooooooooooooooooppppppppppppjjjjjjjjjjjjiiiiiiiiiiiiiiiiggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".............oooooooooooooooooooopppppppppppppppjjjjjjjjjjiiiiiiiiiiiiiiiigggggggggggg~~~~~~~~~~~~~~~~~x~~~~~~~~",
+  "..............ooooooooooooooooooppppppppppppppppppjjjjjjjjiiiiiiiiiiiiiiiigggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "................ooooooooooooooopppppppppppppppppppppjjjjjiiiiiiiiiiiiiiiiiigggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..................ooooooooooooopppppppppppppppppppppppjjjiiiiiiiiiiiiiiiiiiggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "....................oooooooo..ppppppppppppppppppppppppppkiiiiiiiiiiiiiiiiiigggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..............................ppppppppppppppppppppppppppkkkkkkkiiiiiiiiiiiiggggggggw~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..............................ppppppppppppppppppppppppppkkkkkkkkkkkkiiiiiiiggggggw~~~~~w~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..............................ppppppppppppppppppppppppppkkkkkkkkkkkkkkkkkiiggggwww~~~~ww~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..............................pppppppppppppppppppppppppkkkkkkkkkkkkkkkkkkkkkgwww~~~~~~ww~~~~w~~~~~~~~~~~~~~~~~~~",
+  "..............................ppppppppppppppppppppppppqqkkkkkkkkkkkkkkkkkkkkwwww~~~~~www~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...............................pppppppppppppppppppppqqqqqkkkkkkkkkkkkkkkkkkkww~~~~~~~www~~~~~~~~~~~~~~~~~~~~~~~~",
+  "......................~........ppppppppppppppppppppqqqqqqkkkkkkkkkkkkkkkkkkkw~~~~~~~~ww~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".......................~~......ppppppppppppppppppqqqqqqqqqkkkkkkkkkkkkk~k~~~~~~~~~~~~ww~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".......................~~.......ppppppppppppppppqqqqqqqqqqqkkkkkkkkkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "................~~.~~~~~~.......ppppppppppppppqqqqqqqqqqqqqk~kkkkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...............~~~~~~~~~~........ppppppppppppqqqqqqqqqqqqq~~~~~kk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...............~~~~~~~~~~~........pppppppppqqqqqqqqqqqqq~~~~~~~k~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..............~~~~~~~~~~~~~........pppppppqqqqqqqqqqqqqq~~~~~~~k~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".............~~~~~~~~~~~~~~~~.......pppppqqqqqqqqqqqqqq~~~~~~~kkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...........~~~~~~~~~~~~~~~~~~........ppqqqqqqqqqqqqqqqq~~~~~~kkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..........~~~~~~~~~~~~~~~~~~~~........qqqqqqqqqqqqqqqq~~~~~~~kkkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".........~~~~~~~~~~~~~~~~~~~~~.........qqqqqqqqqqqqqqqq~~~~~~kkk~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "........~~~~~~~~~~~~~~~~~~~~~~~........qqqqqqqqqqqqqqqqq~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~www~~~~~~~~~~~~~~~~~~~~~~~",
+  ".......~~~~~~~~~~~~~~~~~~~~~~~~........qqqqqqqqqqqqqqqqq~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwww~~~~~~~~~~~~~~~~~~~~~~~",
+  ".....~~~~~~~~~~~~~~~~~~~~~~~~~~.........qqqqqqqqqqqqqqqqq~~~~~~~~~~~~~~~~~~~~~~~~~~~~www..~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "provinces": [
+  {
+   "id": "kanchu",
+   "ch": "a",
+   "name": "関中",
+   "defense": 3,
+   "x": 60,
+   "y": 40,
+   "label": {
+    "text": "関中",
+    "x": 60,
+    "y": 40
+   },
+   "adj": [
+    "honan",
+    "jingzhou",
+    "longyou",
+    "shanxi",
+    "shu"
+   ]
+  },
+  {
+   "id": "honan",
+   "ch": "b",
+   "name": "河南",
+   "defense": 2,
+   "x": 71,
+   "y": 42,
+   "label": {
+    "text": "河南",
+    "x": 71,
+    "y": 42
+   },
+   "adj": [
+    "hebei",
+    "huainan",
+    "jingzhou",
+    "kanchu",
+    "shandong",
+    "shanxi"
+   ]
+  },
+  {
+   "id": "hebei",
+   "ch": "c",
+   "name": "河北",
+   "defense": 2,
+   "x": 75,
+   "y": 28,
+   "label": {
+    "text": "河北",
+    "x": 75,
+    "y": 28
+   },
+   "adj": [
+    "honan",
+    "liaodong",
+    "monan",
+    "shandong",
+    "shanxi"
+   ]
+  },
+  {
+   "id": "shandong",
+   "ch": "d",
+   "name": "山東",
+   "defense": 2,
+   "x": 81,
+   "y": 36,
+   "label": {
+    "text": "山東",
+    "x": 81,
+    "y": 36
+   },
+   "adj": [
+    "hebei",
+    "honan",
+    "huainan"
+   ]
+  },
+  {
+   "id": "shanxi",
+   "ch": "e",
+   "name": "山西",
+   "defense": 2,
+   "x": 67,
+   "y": 32,
+   "label": {
+    "text": "山西",
+    "x": 67,
+    "y": 32
+   },
+   "adj": [
+    "hebei",
+    "honan",
+    "kanchu",
+    "longyou",
+    "monan"
+   ]
+  },
+  {
+   "id": "huainan",
+   "ch": "f",
+   "name": "淮南",
+   "defense": 2,
+   "x": 79,
+   "y": 46,
+   "label": {
+    "text": "淮南",
+    "x": 79,
+    "y": 46
+   },
+   "adj": [
+    "honan",
+    "jiangnan",
+    "jingzhou",
+    "shandong"
+   ]
+  },
+  {
+   "id": "jiangnan",
+   "ch": "g",
+   "name": "江南",
+   "defense": 2,
+   "x": 82,
+   "y": 56,
+   "label": {
+    "text": "江南",
+    "x": 82,
+    "y": 56
+   },
+   "adj": [
+    "huainan",
+    "hunan",
+    "lingnan",
+    "taiwan"
+   ]
+  },
+  {
+   "id": "jingzhou",
+   "ch": "h",
+   "name": "荊州",
+   "defense": 2,
+   "x": 67,
+   "y": 49,
+   "label": {
+    "text": "荊州",
+    "x": 67,
+    "y": 49
+   },
+   "adj": [
+    "honan",
+    "huainan",
+    "hunan",
+    "kanchu",
+    "shu"
+   ]
+  },
+  {
+   "id": "hunan",
+   "ch": "i",
+   "name": "湖南",
+   "defense": 1,
+   "x": 67,
+   "y": 58,
+   "label": {
+    "text": "湖南",
+    "x": 67,
+    "y": 58
+   },
+   "adj": [
+    "jiangnan",
+    "jingzhou",
+    "lingnan",
+    "shu"
+   ]
+  },
+  {
+   "id": "shu",
+   "ch": "j",
+   "name": "蜀",
+   "defense": 3,
+   "x": 51,
+   "y": 50,
+   "label": {
+    "text": "蜀",
+    "x": 51,
+    "y": 50
+   },
+   "adj": [
+    "hunan",
+    "jingzhou",
+    "kanchu",
+    "lingnan",
+    "longyou",
+    "tibet",
+    "yunnan"
+   ]
+  },
+  {
+   "id": "lingnan",
+   "ch": "k",
+   "name": "嶺南",
+   "defense": 1,
+   "x": 66,
+   "y": 67,
+   "label": {
+    "text": "嶺南",
+    "x": 66,
+    "y": 67
+   },
+   "adj": [
+    "annam",
+    "hunan",
+    "jiangnan",
+    "shu",
+    "taiwan",
+    "yunnan"
+   ]
+  },
+  {
+   "id": "longyou",
+   "ch": "l",
+   "name": "隴右",
+   "defense": 2,
+   "x": 49,
+   "y": 36,
+   "label": {
+    "text": "隴右",
+    "x": 49,
+    "y": 36
+   },
+   "adj": [
+    "hexi",
+    "kanchu",
+    "monan",
+    "shanxi",
+    "shu",
+    "tibet"
+   ]
+  },
+  {
+   "id": "hexi",
+   "ch": "m",
+   "name": "河西",
+   "defense": 2,
+   "x": 37,
+   "y": 26,
+   "label": {
+    "text": "河西",
+    "x": 37,
+    "y": 26
+   },
+   "adj": [
+    "longyou",
+    "mobei",
+    "monan",
+    "tibet",
+    "xiyu"
+   ]
+  },
+  {
+   "id": "xiyu",
+   "ch": "n",
+   "name": "西域",
+   "defense": 3,
+   "x": 12,
+   "y": 21,
+   "label": {
+    "text": "西域",
+    "x": 12,
+    "y": 21
+   },
+   "adj": [
+    "hexi",
+    "tibet"
+   ]
+  },
+  {
+   "id": "tibet",
+   "ch": "o",
+   "name": "青蔵",
+   "defense": 3,
+   "x": 24,
+   "y": 45,
+   "label": {
+    "text": "青蔵",
+    "x": 24,
+    "y": 45
+   },
+   "adj": [
+    "hexi",
+    "longyou",
+    "shu",
+    "xiyu",
+    "yunnan"
+   ]
+  },
+  {
+   "id": "yunnan",
+   "ch": "p",
+   "name": "雲南",
+   "defense": 2,
+   "x": 45,
+   "y": 63,
+   "label": {
+    "text": "雲南",
+    "x": 45,
+    "y": 63
+   },
+   "adj": [
+    "annam",
+    "lingnan",
+    "shu",
+    "tibet"
+   ]
+  },
+  {
+   "id": "annam",
+   "ch": "q",
+   "name": "安南",
+   "defense": 2,
+   "x": 53,
+   "y": 74,
+   "label": {
+    "text": "安南",
+    "x": 53,
+    "y": 74
+   },
+   "adj": [
+    "lingnan",
+    "yunnan"
+   ]
+  },
+  {
+   "id": "monan",
+   "ch": "r",
+   "name": "漠南",
+   "defense": 2,
+   "x": 61,
+   "y": 20,
+   "label": {
+    "text": "漠南",
+    "x": 61,
+    "y": 20
+   },
+   "adj": [
+    "hebei",
+    "hexi",
+    "liaodong",
+    "longyou",
+    "mobei",
+    "shanxi"
+   ]
+  },
+  {
+   "id": "mobei",
+   "ch": "s",
+   "name": "漠北",
+   "defense": 3,
+   "x": 51,
+   "y": 6,
+   "label": {
+    "text": "漠北",
+    "x": 51,
+    "y": 6
+   },
+   "adj": [
+    "hexi",
+    "monan"
+   ]
+  },
+  {
+   "id": "liaodong",
+   "ch": "t",
+   "name": "遼東",
+   "defense": 2,
+   "x": 89,
+   "y": 20,
+   "label": {
+    "text": "遼東",
+    "x": 89,
+    "y": 20
+   },
+   "adj": [
+    "hebei",
+    "korea",
+    "manchuria",
+    "monan"
+   ]
+  },
+  {
+   "id": "manchuria",
+   "ch": "u",
+   "name": "満洲",
+   "defense": 2,
+   "x": 99,
+   "y": 9,
+   "label": {
+    "text": "満洲",
+    "x": 99,
+    "y": 9
+   },
+   "adj": [
+    "korea",
+    "liaodong"
+   ]
+  },
+  {
+   "id": "korea",
+   "ch": "v",
+   "name": "朝鮮半島",
+   "defense": 3,
+   "x": 100,
+   "y": 32,
+   "label": {
+    "text": "朝鮮半島",
+    "x": 100,
+    "y": 32
+   },
+   "adj": [
+    "japan",
+    "liaodong",
+    "manchuria"
+   ]
+  },
+  {
+   "id": "taiwan",
+   "ch": "w",
+   "name": "台湾",
+   "defense": 1,
+   "x": 87,
+   "y": 66,
+   "label": {
+    "text": "台湾",
+    "x": 87,
+    "y": 66
+   },
+   "adj": [
+    "jiangnan",
+    "lingnan"
+   ]
+  },
+  {
+   "id": "japan",
+   "ch": "x",
+   "name": "西日本",
+   "defense": 3,
+   "x": 108,
+   "y": 43,
+   "label": {
+    "text": "西日本",
+    "x": 108,
+    "y": 43
+   },
+   "adj": [
+    "korea"
+   ]
+  }
+ ]
+}

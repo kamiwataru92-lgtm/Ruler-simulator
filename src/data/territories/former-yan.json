@@ -1,0 +1,10 @@
+{
+ "dynastyId": "former-yan",
+ "map": "east",
+ "capitals": {"棘城":"liaodong","龍城":"liaodong","薊":"hebei","鄴":"hebei"},
+ "starts": [
+  {"from":337,"own":["liaodong"],"vassal":[]},
+  {"from":350,"own":["liaodong","hebei"],"vassal":[]},
+  {"from":357,"own":["liaodong","hebei","shandong","shanxi","honan"],"vassal":[]}
+ ]
+}

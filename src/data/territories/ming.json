@@ -1,0 +1,15 @@
+{
+ "dynastyId": "ming",
+ "map": "east",
+ "capitals": {"応天府":"huainan","北京":"hebei"},
+ "starts": [
+  {"from":1368,"own":["honan","hebei","shandong","huainan","jingzhou","jiangnan","hunan","lingnan"],"vassal":[]},
+  {"from":1371,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou"],"vassal":[]},
+  {"from":1392,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","hexi","yunnan","liaodong"],"vassal":["korea"]},
+  {"from":1407,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","hexi","yunnan","liaodong","annam"],"vassal":["korea","manchuria","monan"]},
+  {"from":1428,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","hexi","yunnan","liaodong"],"vassal":["korea","annam","manchuria"]},
+  {"from":1583,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","hexi","yunnan","liaodong"],"vassal":["korea","annam"]},
+  {"from":1621,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","hexi","yunnan"],"vassal":["korea"]},
+  {"from":1637,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan","longyou","hexi","yunnan"],"vassal":[]}
+ ]
+}

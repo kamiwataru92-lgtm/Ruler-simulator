@@ -1,0 +1,10 @@
+{
+ "dynastyId": "later-zhao",
+ "map": "east",
+ "capitals": {"襄国":"hebei","鄴":"hebei"},
+ "starts": [
+  {"from":319,"own":["hebei","shandong"],"vassal":[]},
+  {"from":329,"own":["hebei","shandong","shanxi","honan","kanchu"],"vassal":[]},
+  {"from":349,"own":["hebei","shandong"],"vassal":["shanxi"]}
+ ]
+}

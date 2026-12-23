@@ -1,0 +1,10 @@
+{
+ "dynastyId": "joseon",
+ "map": "korea",
+ "capitals": {"開京":"gyeonggi","漢城":"gyeonggi"},
+ "starts": [
+  {"from":1392,"own":["gyeonggi","chungcheong","gyeongsang","jeolla","gangwon","hwanghae","pyeongan","hamgyeong","jeju"],"vassal":[]},
+  {"from":1419,"own":["gyeonggi","chungcheong","gyeongsang","jeolla","gangwon","hwanghae","pyeongan","hamgyeong","jeju"],"vassal":["tsushima"]},
+  {"from":1592,"own":["gyeonggi","chungcheong","gyeongsang","jeolla","gangwon","hwanghae","pyeongan","hamgyeong","jeju"],"vassal":[]}
+ ]
+}

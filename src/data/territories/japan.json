@@ -1,0 +1,15 @@
+{
+ "dynastyId": "japan",
+ "map": "japan",
+ "capitals": {"磯城・磐余":"kinai","飛鳥":"kinai","難波":"kinai","近江大津":"kinai","藤原京":"kinai","平城京":"kinai","恭仁京":"kinai","長岡京":"kinai","平安京":"kinai"},
+ "starts": [
+  {"from":539,"own":["kinai","tokai","tosan","hokuriku","sanin","sanyo","nankai","tsukushi","bando"],"vassal":["gaya","hayato"]},
+  {"from":562,"own":["kinai","tokai","tosan","hokuriku","sanin","sanyo","nankai","tsukushi","bando"],"vassal":["hayato"]},
+  {"from":650,"own":["kinai","tokai","tosan","hokuriku","sanin","sanyo","nankai","tsukushi","bando"],"vassal":["hayato","mutsu"]},
+  {"from":712,"own":["kinai","tokai","tosan","hokuriku","sanin","sanyo","nankai","tsukushi","bando","hayato","dewa"],"vassal":["mutsu"]},
+  {"from":724,"own":["kinai","tokai","tosan","hokuriku","sanin","sanyo","nankai","tsukushi","bando","hayato","dewa","mutsu"],"vassal":[]},
+  {"from":802,"own":["kinai","tokai","tosan","hokuriku","sanin","sanyo","nankai","tsukushi","bando","hayato","dewa","mutsu"],"vassal":["kita"]},
+  {"from":1189,"own":["kinai","tokai","tosan","hokuriku","sanin","sanyo","nankai","tsukushi","bando","hayato","dewa","mutsu","kita"],"vassal":[]},
+  {"from":1336,"own":["kinai","nankai"],"vassal":["hokuriku"]}
+ ]
+}

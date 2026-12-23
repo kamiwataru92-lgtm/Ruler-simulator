@@ -3,6 +3,7 @@ import { loadGameData } from './engine/data';
 import { advanceYear, currentPeriod, fastForward, newGame, skipYears } from './engine/game';
 import { confirmEra } from './engine/era';
 import { applyChoice } from './engine/events';
+import { applyLandAction, landSummary } from './engine/land';
 import { setLifestyle } from './engine/lifestyle';
 import { applyPolicy, availablePolicies } from './engine/policies';
 import { endingHeadline } from './engine/info';
@@ -13,6 +14,7 @@ import { clearGame, loadGame, saveGame } from './save';
 import AccessionScreen from './ui/AccessionScreen';
 import { accessionPeriod, dynastyOf, rulerTotalOf, themeOf } from './ui/labels';
 import DeathCard from './ui/DeathCard';
+import { landView } from './ui/MapSheet';
 import ReignScreen from './ui/ReignScreen';
 import type { Speed } from './ui/SpeedControls';
 import ResultScreen from './ui/ResultScreen';
@@ -48,7 +50,8 @@ export default function App() {
   const [speed, setSpeed] = useState<Speed>(1);
   // 施策のシート。開いている間は時計を止め、閉じたら開く前に再生中だったときだけ再開する
   const [policiesOpen, setPoliciesOpen] = useState(false);
-  const [resumeAfterPolicies, setResumeAfterPolicies] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false); // 大きい地図。施策のシートと同じく時計を止める
+  const [resumeAfterSheet, setResumeAfterSheet] = useState(false);
 
   // 画面が変わるたびにページの先頭へ戻す（jsdom には scrollingElement が無いので何もしない）
   useEffect(() => {
@@ -60,6 +63,7 @@ export default function App() {
     setGame(s);
     if (s.ending) {
       setPoliciesOpen(false);
+      setMapOpen(false);
       setTitle(titleFor(s));
       setScreen('death');
     }
@@ -69,6 +73,7 @@ export default function App() {
   const canAdvance =
     playing &&
     !policiesOpen &&
+    !mapOpen &&
     screen === 'reign' &&
     game !== null &&
     !game.ending &&
@@ -84,6 +89,7 @@ export default function App() {
   // 治世画面に入るときは 1× で再生を始める
   const enterReign = () => {
     setPoliciesOpen(false);
+    setMapOpen(false);
     setPlaying(true);
     setSpeed(1);
     setScreen('reign');
@@ -143,6 +149,8 @@ export default function App() {
         period={accessionPeriod(game, dynasty)}
         title={title}
         rulerTotal={RULER_TOTAL}
+        land={landView(game, DATA)}
+        landSummary={landSummary(game, DATA)}
         onRestart={start}
       />
     );
@@ -167,13 +175,13 @@ export default function App() {
         onConfirmEra={(name) => update(confirmEra(game, name))}
         policyOptions={policiesOpen ? availablePolicies(game, DATA) : null}
         onOpenPolicies={() => {
-          setResumeAfterPolicies(playing);
+          setResumeAfterSheet(playing);
           setPlaying(false);
           setPoliciesOpen(true);
         }}
         onClosePolicies={() => {
           setPoliciesOpen(false);
-          if (resumeAfterPolicies) setPlaying(true);
+          if (resumeAfterSheet) setPlaying(true);
         }}
         onApplyPolicy={(id) => {
           const n = applyPolicy(game, DATA, id);
@@ -181,6 +189,22 @@ export default function App() {
           return n.log[n.log.length - 1].text;
         }}
         onLifestyle={(l) => update(setLifestyle(game, l))}
+        land={landView(game, DATA)}
+        mapOpen={mapOpen}
+        onOpenMap={() => {
+          setResumeAfterSheet(playing);
+          setPlaying(false);
+          setMapOpen(true);
+        }}
+        onCloseMap={() => {
+          setMapOpen(false);
+          if (resumeAfterSheet) setPlaying(true);
+        }}
+        onLandAction={(id, action) => {
+          const n = applyLandAction(game, DATA, id, action);
+          update(n);
+          return n.log[n.log.length - 1].text;
+        }}
       />
     );
   }

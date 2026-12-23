@@ -1,0 +1,19 @@
+{
+ "dynastyId": "england",
+ "map": "west",
+ "capitals": {"ロンドン":"seng"},
+ "starts": [
+  {"from":1066,"own":["seng","norm"],"vassal":["mid"]},
+  {"from":1070,"own":["seng","mid","neng","norm"],"vassal":[]},
+  {"from":1154,"own":["seng","mid","neng","norm","anjou","aqui"],"vassal":["wales","brit"]},
+  {"from":1171,"own":["seng","mid","neng","norm","anjou","aqui"],"vassal":["wales","brit","ire"]},
+  {"from":1204,"own":["seng","mid","neng","aqui"],"vassal":["wales","ire"]},
+  {"from":1284,"own":["seng","mid","neng","aqui","wales"],"vassal":["ire"]},
+  {"from":1420,"own":["seng","mid","neng","aqui","wales","norm"],"vassal":["ire","ile"]},
+  {"from":1436,"own":["seng","mid","neng","aqui","wales","norm"],"vassal":["ire"]},
+  {"from":1453,"own":["seng","mid","neng","wales"],"vassal":["ire"]},
+  {"from":1541,"own":["seng","mid","neng","wales","ire"],"vassal":[]},
+  {"from":1603,"own":["seng","mid","neng","wales","ire"],"vassal":["scot"]},
+  {"from":1707,"own":["seng","mid","neng","wales","ire","scot"],"vassal":[]}
+ ]
+}

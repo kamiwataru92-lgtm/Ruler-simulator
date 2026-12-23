@@ -1,0 +1,371 @@
+{
+ "id": "korea",
+ "name": "朝鮮",
+ "width": 112,
+ "height": 108,
+ "scale": 0.4,
+ "rows": [
+  "............jjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllllllllllllllllllll......",
+  "...........jjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllllllllllllllllllll......",
+  ".........jjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllllllllllllllllllll......",
+  "........jjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllllllllllllllllllll......",
+  ".......jjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllllllllllllllllllll......",
+  "......jjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllllllllllllllllllllllll......",
+  ".....jjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllllll~llllllllllll......",
+  "....jjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllllllllll~ll~llllllllll......",
+  "....jjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllll~~~~~lllllllll......~",
+  "...jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllll~~~~~~lllllllll.....~~",
+  "..jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllll~~~~~~l~lllllll...~~~~",
+  "..jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkllllllllllllllllllllllll~~~~~~~~~~~~llll~~~~~~~",
+  ".jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllll~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllll~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkkkhlllllllllllllllllll~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkkhhhhlllllllllllllllll~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkkhhhhhhhhlllllllllllll~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkhhhhhhhhhhhllllllll~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkkkhhhhhhhhhhhhhhlllll~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkkhhhhhhhhhhhhhhhhhll~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkkkhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkhhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjgggggkkkkkkkkhhhhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjgggggggggggghhhhhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjgggggggggggggghhhhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjggggggggggggggghhhhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjggggggggggggggggghhhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjggggggggggggggggghhhhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".jjjjjjjjjj~~~~~~jjjjjjjjjjjjjjjjjjjjggggggggggggggggggghhhhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".jjjjjjjjj~~~~~~~~~jjjjjjjjjjjjjjjjjgggggggggggggggggggghhhhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..jjjjjjj~~~~~~~~~~jjjjjjjjjjjjjjjjgggggggggggggggggggggghhhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..jjjjjj~~~~~~~~~~~~jjjjjjjjjjjjjjjgggggggggggggggggggggghhhhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...jjjjj~~~~~~~~~~~~jjjjjjjjjjjjjjgggggggggggggggggggggggghhhhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...jjjj~~~~~~~~~~~~jjjjjjjjjjjjjjggggggggggggggggggggggggghhhhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "....jj~~~~~~~~~~~~~jjjjjjjjjjjjjjgggggggggggggggggggggggggghhhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "....~~~~~~~~~~~~~~jjjjjjjjjjjjjjggggggggggggggggggggggggggghhhhhhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..~~~~~~~~~~~~~~~jjjjjjjjjjjjjjggggggggggggggggggggggggggggghhhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~jjjjjjjjjjjjjjggggg~gggggggggggggggggggggggghhh~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~jjjjjjjjjjjjjjjj~~~~~~~gggggggggggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~jjjjjjjjjjjjjj~~~~~~~~~~g~gggggggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~jjjjjjjjjjj~~~~~~~~~~~~~~~~ggggggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~jjjjjjjjjj~~~~~~~~~~~~~~~~~~~~~gggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~jjjjjjjj~~~~~~~~~~~~~~~~~~~~~~~gggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~jjjj~~~~~~~~~~~~~~~~~~~~~~~~ggggggggggggggg~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~.jjj~~~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffff~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffffffe~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffffffeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~.....~~~~~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffffffeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffffffeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffffaaeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffffaaaeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffffffffffffffffaaaaeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffffaaaaaeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fffffffffffffffaaaaaaaeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fffffffffaaaaaaaaaeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~f~~fffff~ffffaaaaaaaaaaeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ffff~~~fa~aaaaaaaaaeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~f~~~~a~a~aaaaaaaaaeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~.......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~a~aaaaaaaaaeeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~.........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaeeeeeeeeee~~~~~~~~~~~~~e~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~.................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaeeeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~.....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaeeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~.....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaaaaeeeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaaabbbeeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~abbbbbbbbbeeeeeeeee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".................~~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbb~~bbbbbbbbbbcccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbcccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".........~.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~b~bbbbbbbbbbbbccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbcccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbcccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.~~~~~~~~",
+  "....~~..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.~~~~~~~~",
+  "....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbbccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbbccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~bbbbbbbbccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dddddddbbccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ddddddddddccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  ".~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ddddddddddccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~~~..",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dddddddddddccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~.............",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dddddddddddddcccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~.............",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dddddddddddddcccccccmm~~~~~~~~~~~~~~~~~~~~~~~~~..............",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ddddddddddddddcc~~mm~~~~~~~~~~~~~~~~~~~~~~~~~nnnn............",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dddddddddddd~ddm~m~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnn...........",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ddddddddd~dd~~mmm~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnn..........",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~d~~ddddddd~dddd~~~~m~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnn.........",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ddddddd~d~~~~~~~~~~~~~~~m~~~~~~~~~~~~~~~~~nnnnnnnnnnnn......~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ddddd~dd~~~~~~~~~~~~~~~m~~~~~~~~~~~~~~~nnnnnnnnnnnnnnn....~~~",
+  "...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dd~dd~~~~~~~~~~~~~~~~~~~m~~~~~~~~~~~~~~~nnnnnnnnnnnnnnnn~~~~~~~",
+  "....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dd~~~~~~~~~~~~~~~~~~~m~~~~~~~~~~~~nnnnnnnnnnnnnnnnn~~~~~..~~",
+  ".....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~m~~~~~~~~~~~nnnnnnnnnnn~~~~~~~~~~......",
+  "......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnn~~~~~~~~~~~n.....",
+  "......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnn~~nnn~~~~~nn~~~~n.....",
+  "......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~n~~~~~~~~~nnn~~~nnnnnnnn....",
+  ".......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~m~~~~~nnnn~~~~~~~~~~~~~nnnnnnnnn....",
+  ".......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnn~~~~~~~~~~~~nnnnnnnnn....",
+  ".......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnn~~~~~nnnnnnnnnnnn...",
+  "........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~iiii~~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnn~~~~~nnnnnnnnn~~~n..~",
+  "........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~iiiii~~~~~~~~~~~~~~~~~~~~~n~nnnnnnnnnnnnn~~~n~~nnnnnnn~~~~~..~",
+  ".........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~iii~~~~~~~~~~~~~~~~~~~~~m~nnnnnnnnnnnnnnnnn~~~~~nnnnn~~~~~~~~~",
+  ".........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnn~nnnnnnnnnnnn~~~~nnnnnn~~~~~~~~~",
+  "..........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~n~nn~~nnnnnnnnnnn~~~~nnnnn~~~~~~~~~~",
+  "..........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~m~~~~n~nn~~nnnnnnnnnnnn~~~~~nn~~~~~~~~~~~",
+  "..........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnn~~nnnnnnnnnn~~~~~~nn~~~~~~~~~~~"
+ ],
+ "provinces": [
+  {
+   "id": "gyeonggi",
+   "ch": "a",
+   "name": "京畿",
+   "defense": 3,
+   "x": 56,
+   "y": 63,
+   "label": {
+    "text": "京畿",
+    "x": 56,
+    "y": 63
+   },
+   "adj": [
+    "chungcheong",
+    "gangwon",
+    "hwanghae"
+   ]
+  },
+  {
+   "id": "chungcheong",
+   "ch": "b",
+   "name": "忠清",
+   "defense": 1,
+   "x": 58,
+   "y": 73,
+   "label": {
+    "text": "忠清",
+    "x": 58,
+    "y": 73
+   },
+   "adj": [
+    "gangwon",
+    "gyeonggi",
+    "gyeongsang",
+    "jeolla"
+   ]
+  },
+  {
+   "id": "gyeongsang",
+   "ch": "c",
+   "name": "慶尚",
+   "defense": 2,
+   "x": 69,
+   "y": 78,
+   "label": {
+    "text": "慶尚",
+    "x": 69,
+    "y": 78
+   },
+   "adj": [
+    "chungcheong",
+    "gangwon",
+    "jeolla",
+    "tsushima"
+   ]
+  },
+  {
+   "id": "jeolla",
+   "ch": "d",
+   "name": "全羅",
+   "defense": 1,
+   "x": 56,
+   "y": 87,
+   "label": {
+    "text": "全羅",
+    "x": 56,
+    "y": 87
+   },
+   "adj": [
+    "chungcheong",
+    "gyeongsang",
+    "jeju",
+    "tsushima"
+   ]
+  },
+  {
+   "id": "gangwon",
+   "ch": "e",
+   "name": "江原",
+   "defense": 1,
+   "x": 67,
+   "y": 60,
+   "label": {
+    "text": "江原",
+    "x": 67,
+    "y": 60
+   },
+   "adj": [
+    "chungcheong",
+    "gyeonggi",
+    "gyeongsang",
+    "hwanghae"
+   ]
+  },
+  {
+   "id": "hwanghae",
+   "ch": "f",
+   "name": "黄海",
+   "defense": 1,
+   "x": 48,
+   "y": 54,
+   "label": {
+    "text": "黄海",
+    "x": 48,
+    "y": 54
+   },
+   "adj": [
+    "gangwon",
+    "gyeonggi",
+    "pyeongan"
+   ]
+  },
+  {
+   "id": "pyeongan",
+   "ch": "g",
+   "name": "平安",
+   "defense": 2,
+   "x": 48,
+   "y": 40,
+   "label": {
+    "text": "平安",
+    "x": 48,
+    "y": 40
+   },
+   "adj": [
+    "hamgyeong",
+    "hwanghae",
+    "jianzhou",
+    "liaodong"
+   ]
+  },
+  {
+   "id": "hamgyeong",
+   "ch": "h",
+   "name": "咸鏡",
+   "defense": 2,
+   "x": 67,
+   "y": 30,
+   "label": {
+    "text": "咸鏡",
+    "x": 67,
+    "y": 30
+   },
+   "adj": [
+    "jianzhou",
+    "pyeongan",
+    "yeren"
+   ]
+  },
+  {
+   "id": "jeju",
+   "ch": "i",
+   "name": "済州",
+   "defense": 1,
+   "x": 52,
+   "y": 102,
+   "label": {
+    "text": "済州",
+    "x": 52,
+    "y": 102
+   },
+   "adj": [
+    "jeolla"
+   ]
+  },
+  {
+   "id": "liaodong",
+   "ch": "j",
+   "name": "遼東",
+   "defense": 3,
+   "x": 26,
+   "y": 24,
+   "label": {
+    "text": "遼東",
+    "x": 26,
+    "y": 24
+   },
+   "adj": [
+    "jianzhou",
+    "pyeongan"
+   ]
+  },
+  {
+   "id": "jianzhou",
+   "ch": "k",
+   "name": "建州",
+   "defense": 2,
+   "x": 50,
+   "y": 11,
+   "label": {
+    "text": "建州",
+    "x": 50,
+    "y": 11
+   },
+   "adj": [
+    "hamgyeong",
+    "liaodong",
+    "pyeongan",
+    "yeren"
+   ]
+  },
+  {
+   "id": "yeren",
+   "ch": "l",
+   "name": "野人女真",
+   "defense": 2,
+   "x": 79,
+   "y": 5,
+   "label": {
+    "text": "野人女真",
+    "x": 79,
+    "y": 5
+   },
+   "adj": [
+    "hamgyeong",
+    "jianzhou"
+   ]
+  },
+  {
+   "id": "tsushima",
+   "ch": "m",
+   "name": "対馬",
+   "defense": 1,
+   "x": 73,
+   "y": 93,
+   "label": {
+    "text": "対馬",
+    "x": 73,
+    "y": 93
+   },
+   "adj": [
+    "gyeongsang",
+    "jeolla",
+    "kyushu"
+   ]
+  },
+  {
+   "id": "kyushu",
+   "ch": "n",
+   "name": "九州",
+   "defense": 3,
+   "x": 86,
+   "y": 106,
+   "label": {
+    "text": "九州",
+    "x": 86,
+    "y": 106
+   },
+   "adj": [
+    "tsushima"
+   ]
+  }
+ ]
+}

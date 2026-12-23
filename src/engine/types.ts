@@ -138,6 +138,7 @@ export interface Policy {
   chance?: 'military' | number; // 指定時は成否を判定する。'military' は軍事力で決まる
   success: PolicyOutcome;
   failure?: PolicyOutcome;
+  land?: 'own' | 'vassal'; // 成功して属領が増えたとき、地図で隣の州がどうなるか
 }
 export interface Accession {
   dynastyId: string;
@@ -189,6 +190,44 @@ export interface GameState {
   lifestyle?: Lifestyle;
   holdings?: number; // 植民地・属国の数
   policyCooldowns?: Record<string, number>;
+  // 領土。なければ即位年の領土（data/territories）とみなす
+  land?: Land;
+  campaign?: Campaign;
+  landChanged?: string[]; // この年に変わった州（地図で点滅させる）
+}
+// 州の状態。書かれていない州は国の外
+export type LandStatus = 'own' | 'vassal' | 'revolt';
+export type Land = Record<string, { status: LandStatus; since?: number }>; // since: 反乱が始まった在位年
+// 進行中の遠征。wins が州の守りの強さに達したら直轄領になる
+export interface Campaign {
+  target: string;
+  wins: number;
+  losses: number;
+}
+export interface Province {
+  id: string;
+  ch: string; // rows の中でこの州を表す文字
+  name: string;
+  defense: number; // 1-3
+  x: number; // 中心（マス）。都の印を置く
+  y: number;
+  label: { text: string; x: number; y: number }; // 地図に出す短い名前と、その位置
+  adj: string[];
+}
+export interface MapData {
+  id: string;
+  name: string;
+  width: number;
+  height: number;
+  scale: number; // 国の格を数えるときの倍率
+  rows: string[]; // '~' 海、'.' 名前のない土地、それ以外は州の ch
+  provinces: Province[];
+}
+export interface Territory {
+  dynastyId: string;
+  map: string;
+  capitals: Record<string, string>; // 都の名前（当時）→ 州
+  starts: { from: number; own: string[]; vassal: string[] }[]; // from の年からの、史実に近い領土
 }
 export interface PosthumousTitle {
   callName: string; // 例「唐の世宗」「シャルル9世 残虐王」
