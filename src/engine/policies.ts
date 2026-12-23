@@ -1,6 +1,7 @@
 import type { GameData } from './data';
 import { applyEffect, whenMatches } from './events';
 import { currentPeriod } from './game';
+import { syncPolicyLand } from './land';
 import { restoreRng } from './rng';
 import { fillTemplate } from './text';
 import type { GameState, Policy } from './types';
@@ -70,9 +71,17 @@ export function applyPolicy(s: GameState, data: GameData, policyId: string): Gam
 
   const fx = outcome.effect;
   applyEffect(n, fx, s.reignYear);
-  if (fx.holdings) n.holdings = Math.max(0, (s.holdings ?? 0) + fx.holdings);
+  let landNote = '';
+  if (fx.holdings) {
+    n.holdings = Math.max(0, (s.holdings ?? 0) + fx.holdings);
+    const names = syncPolicyLand(n, data, fx.holdings, policy.land);
+    if (names.length > 0) {
+      const what = fx.holdings < 0 ? 'が国を離れた' : policy.land === 'own' ? 'が直轄領になった' : 'が属国になった';
+      landNote = `（${names.join('・')}${what}）`;
+    }
+  }
 
-  const text = fillTemplate(outcome.text, s, d);
+  const text = fillTemplate(outcome.text, s, d) + landNote;
   n.log.push({ reignYear: s.reignYear, year: s.year, text: `${policy.label}：${text}`, kind: 'event' });
   n.policyCooldowns = { ...(s.policyCooldowns ?? {}), [policy.id]: s.reignYear + policy.cooldown - 1 };
   if (fx.ending) n.ending = { kind: fx.ending, year: s.year, age: s.age, text };

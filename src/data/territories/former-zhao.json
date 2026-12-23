@@ -1,0 +1,10 @@
+{
+ "dynastyId": "former-zhao",
+ "map": "east",
+ "capitals": {"左国城":"shanxi","平陽":"shanxi","長安":"kanchu"},
+ "starts": [
+  {"from":304,"own":["shanxi"],"vassal":[]},
+  {"from":316,"own":["shanxi","kanchu"],"vassal":[]},
+  {"from":319,"own":["kanchu","longyou"],"vassal":[]}
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "dynastyId": "song",
+ "map": "east",
+ "capitals": {"開封":"honan","揚州":"huainan","臨安":"jiangnan","福州":"jiangnan","崖山":"lingnan"},
+ "starts": [
+  {"from":960,"own":["honan","shandong","hebei","kanchu","huainan"],"vassal":["jingzhou"]},
+  {"from":979,"own":["kanchu","honan","hebei","shandong","shanxi","huainan","jingzhou","jiangnan","hunan","shu","lingnan"],"vassal":["annam"]},
+  {"from":1127,"own":["huainan","jingzhou","jiangnan","hunan","shu","lingnan"],"vassal":[]},
+  {"from":1174,"own":["huainan","jingzhou","jiangnan","hunan","shu","lingnan"],"vassal":["annam"]},
+  {"from":1276,"own":["jiangnan","lingnan"],"vassal":[]},
+  {"from":1278,"own":["lingnan"],"vassal":[]}
+ ]
+}

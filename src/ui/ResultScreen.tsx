@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react';
+import type { LandSummary } from '../engine/land';
 import { reignLength } from '../engine/stats';
 import { fillTemplate } from '../engine/text';
 import type { Dynasty, GameState, Period, PosthumousTitle } from '../engine/types';
 import { shareText } from '../share';
+import LandMap from './LandMap';
+import type { LandView } from './MapSheet';
 import { dominantDeedLabel, ENDING_LABELS } from './labels';
 
 interface Props {
@@ -11,10 +14,12 @@ interface Props {
   period: Period;
   title: PosthumousTitle;
   rulerTotal: number;
+  land?: LandView;
+  landSummary?: LandSummary;
   onRestart: () => void;
 }
 
-export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, onRestart }: Props) {
+export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, land, landSummary, onRestart }: Props) {
   const [copyMsg, setCopyMsg] = useState<string | null>(null);
   const shareRef = useRef<HTMLTextAreaElement>(null);
   const share = shareText(s, title, dynasty.name, rulerTotal);
@@ -81,6 +86,26 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
         </div>
       </dl>
       {ending && <p className="ending-text">{fillTemplate(ending.text, s, dynasty)}</p>}
+
+      {land && landSummary && (
+        <section className="block" aria-label="領土">
+          <h2>領土</h2>
+          <p>
+            {ending?.kind === 'fall'
+              ? `${landSummary.startRank}を継ぎ、国を滅ぼした。`
+              : landSummary.startRank === landSummary.endRank
+              ? `${landSummary.startRank}を継ぎ、${landSummary.endRank}のまま治世を終えた。`
+              : `${landSummary.startRank}を継ぎ、${landSummary.endRank}にして治世を終えた。`}
+          </p>
+          <div className="result-map">
+            <LandMap map={land.map} land={land.land} capital={land.capital} />
+          </div>
+          <ul className="stats">
+            <li>得た州：{landSummary.gained.join('・') || 'なし'}</li>
+            <li>失った州：{landSummary.lost.join('・') || 'なし'}</li>
+          </ul>
+        </section>
+      )}
 
       <section className="block" aria-label="統計との比較">
         <h2>統計との比較</h2>

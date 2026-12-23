@@ -1,0 +1,10 @@
+{
+ "dynastyId": "later-qin",
+ "map": "east",
+ "capitals": {"長安":"kanchu"},
+ "starts": [
+  {"from":384,"own":["kanchu"],"vassal":[]},
+  {"from":394,"own":["kanchu","longyou"],"vassal":[]},
+  {"from":403,"own":["kanchu","longyou","honan"],"vassal":["hexi"]}
+ ]
+}

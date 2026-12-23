@@ -1,0 +1,12 @@
+{
+ "dynastyId": "former-qin",
+ "map": "east",
+ "capitals": {"長安":"kanchu","晋陽":"shanxi","胡空堡":"kanchu"},
+ "starts": [
+  {"from":351,"own":["kanchu"],"vassal":[]},
+  {"from":370,"own":["kanchu","honan","hebei","shandong","shanxi","liaodong"],"vassal":[]},
+  {"from":376,"own":["kanchu","honan","hebei","shandong","shanxi","liaodong","shu","longyou","hexi"],"vassal":["xiyu","korea"]},
+  {"from":385,"own":["shanxi","longyou"],"vassal":[]},
+  {"from":387,"own":["kanchu","longyou"],"vassal":[]}
+ ]
+}

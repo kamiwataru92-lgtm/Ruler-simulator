@@ -1,0 +1,9 @@
+{
+ "dynastyId": "former-liang",
+ "map": "east",
+ "capitals": {"姑臧":"hexi"},
+ "starts": [
+  {"from":301,"own":["hexi"],"vassal":[]},
+  {"from":335,"own":["hexi","longyou"],"vassal":["xiyu"]}
+ ]
+}

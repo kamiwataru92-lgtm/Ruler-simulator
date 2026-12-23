@@ -1,0 +1,19 @@
+{
+ "dynastyId": "france",
+ "map": "west",
+ "capitals": {"パリ":"ile","ブールジュ":"anjou","トゥール":"anjou","ヴェルサイユ":"ile"},
+ "starts": [
+  {"from":987,"own":["ile"],"vassal":["norm","anjou","burg","flan"]},
+  {"from":1154,"own":["ile"],"vassal":["burg","flan","lang"]},
+  {"from":1204,"own":["ile","norm","anjou"],"vassal":["burg","flan","lang","brit"]},
+  {"from":1271,"own":["ile","norm","anjou","lang"],"vassal":["burg","flan","brit","aqui"]},
+  {"from":1361,"own":["ile","norm","anjou","lang"],"vassal":["burg","flan"]},
+  {"from":1422,"own":["anjou","lang"],"vassal":["prov"]},
+  {"from":1437,"own":["ile","anjou","lang"],"vassal":["brit","prov"]},
+  {"from":1453,"own":["ile","norm","anjou","lang","aqui"],"vassal":["brit","prov"]},
+  {"from":1481,"own":["ile","norm","anjou","aqui","lang","burg","prov"],"vassal":["brit"]},
+  {"from":1532,"own":["ile","norm","anjou","aqui","lang","burg","prov","brit"],"vassal":[]},
+  {"from":1668,"own":["ile","norm","anjou","aqui","lang","burg","prov","brit","flan"],"vassal":[]},
+  {"from":1766,"own":["ile","norm","anjou","aqui","lang","burg","prov","brit","flan","lorr"],"vassal":[]}
+ ]
+}

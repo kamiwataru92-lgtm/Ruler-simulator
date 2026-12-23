@@ -3,6 +3,7 @@ import { drawAccession } from './draw';
 import { confirmEra } from './era';
 import { applyChoice, selectEvents } from './events';
 import { rollFate } from './fate';
+import { advanceLand, autoSuppress, hasNewRevolt } from './land';
 import { applyYearlyLifestyle } from './lifestyle';
 import { generateEraName, generateRegnalName } from './names';
 import { createRng, restoreRng } from './rng';
@@ -93,6 +94,7 @@ export function advanceYear(s: GameState, data: GameData): GameState {
   aged.year += 1;
   aged.reignYear += 1;
   aged.age += 1;
+  aged.landChanged = [];
   // 暮らし方・ストレス・属領の1年分は、運命判定の前に反映する
   const n = applyYearlyLifestyle(aged);
   // 毎年の基本の税収。国庫が 0 に張り付いたままにならないように
@@ -118,6 +120,10 @@ export function advanceYear(s: GameState, data: GameData): GameState {
     n.ending = { kind, year: n.year, age: n.age, text };
     n.log.push({ reignYear: n.reignYear, year: n.year, kind: 'ending', text });
   } else {
+    advanceLand(n, data, p);
+  }
+  // 反乱で国が滅んだ年には、出来事は起こらない
+  if (!n.ending) {
     const evs = selectEvents(n, data.events, dynasty, p, rng);
     n.pending = evs.map((e) => e.id);
     if (evs.length === 0) {
@@ -138,6 +144,8 @@ export function fastForward(s: GameState, data: GameData, maxYears: number): Gam
     cur = advanceYear(cur, data);
     // 改元の入力待ちが新しく出たら、そこで早送りを止める
     if (cur.eraPrompt && !prev.eraPrompt) break;
+    // 新しい反乱も、君主が手を打てるように止める
+    if (hasNewRevolt(prev, cur)) break;
   }
   return cur;
 }
@@ -158,6 +166,7 @@ export function skipYears(s: GameState, data: GameData, years: number): GameStat
       continue;
     }
     if (advanced >= years) break;
+    cur = autoSuppress(cur, data);
     cur = advanceYear(cur, data);
     advanced++;
   }

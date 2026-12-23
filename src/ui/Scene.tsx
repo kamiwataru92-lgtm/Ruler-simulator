@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Dynasty } from '../engine/types';
 import RulerSprite from './RulerSprite';
 
@@ -74,13 +75,14 @@ interface Props {
   dynasty: Dynasty;
   year: number;
   age: number;
+  map?: ReactNode; // 右側に出す小さな地図。あるときは君主を左に寄せる
 }
 
-export default function Scene({ dynasty, year, age }: Props) {
+export default function Scene({ dynasty, year, age, map }: Props) {
   const kind = kindOf(dynasty);
   return (
-    <div className={`scene scene-${kind}`} aria-hidden="true">
-      <svg className="scene-back" viewBox="0 0 160 48" preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges">
+    <div className={`scene scene-${kind}${map ? ' has-map' : ''}`}>
+      <svg aria-hidden="true" className="scene-back" viewBox="0 0 160 48" preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges">
         <rect className="scene-sky" x="0" y="0" width="160" height="48" />
         <rect className="scene-sky-low" x="0" y="26" width="160" height="16" />
         <rect className="scene-ground" x="0" y="42" width="160" height="6" />
@@ -93,6 +95,7 @@ export default function Scene({ dynasty, year, age }: Props) {
       <div className="scene-ruler">
         <RulerSprite dynasty={dynasty} year={year} age={age} />
       </div>
+      {map}
     </div>
   );
 }

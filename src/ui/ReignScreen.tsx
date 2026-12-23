@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { countryInfo, rulerInfo } from '../engine/info';
+import { rankOf, type LandAction } from '../engine/land';
 import { addressLine } from '../engine/place';
 import { reignLength } from '../engine/stats';
 import type { PolicyOption } from '../engine/policies';
@@ -7,8 +8,10 @@ import type { Dynasty, GameEvent, GameState, Lifestyle, Period } from '../engine
 import EraInput from './EraInput';
 import EventCard from './EventCard';
 import InfoPanel from './InfoPanel';
+import LandMap from './LandMap';
 import LogView from './LogView';
 import ParamBar from './ParamBar';
+import MapSheet, { type LandView } from './MapSheet';
 import PolicySheet from './PolicySheet';
 import Scene from './Scene';
 import SpeedControls, { type Speed } from './SpeedControls';
@@ -31,6 +34,11 @@ interface Props {
   onClosePolicies: () => void;
   onApplyPolicy: (policyId: string) => string;
   onLifestyle: (l: Lifestyle) => void;
+  land?: LandView; // 領土データのない王朝では undefined
+  mapOpen: boolean;
+  onOpenMap: () => void;
+  onCloseMap: () => void;
+  onLandAction: (provinceId: string, action: LandAction) => string;
 }
 
 // ページ全体が普通にスクロールする。ヘッダーと操作は sticky で上に、
@@ -53,6 +61,11 @@ export default function ReignScreen({
   onClosePolicies,
   onApplyPolicy,
   onLifestyle,
+  land,
+  mapOpen,
+  onOpenMap,
+  onCloseMap,
+  onLandAction,
 }: Props) {
   // 出来事・元号のシートが優先。施策のシートはそれらと同時には開かない
   const blockingKind = s.eraPrompt ? 'era' : event ? `event:${event.id}` : null;
@@ -90,7 +103,7 @@ export default function ReignScreen({
           speed={speed}
           busy={sheetOpen}
           policiesDisabled={blockingKind !== null || policiesOpen || s.ending !== undefined}
-          locked={policiesOpen}
+          locked={policiesOpen || mapOpen}
           onPolicies={onOpenPolicies}
           onTogglePlay={onTogglePlay}
           onSpeed={onSpeed}
@@ -98,7 +111,27 @@ export default function ReignScreen({
           onSkip10={onSkip10}
         />
       </div>
-      <Scene dynasty={dynasty} year={s.year} age={s.age} />
+      <Scene
+        dynasty={dynasty}
+        year={s.year}
+        age={s.age}
+        map={
+          land && (
+            <button
+              type="button"
+              className="mini-map"
+              aria-label={`地図を開く（${rankOf(land.land, land.map)}）`}
+              disabled={sheetOpen || s.ending !== undefined}
+              onClick={onOpenMap}
+            >
+              <LandMap map={land.map} land={land.land} capital={land.capital} campaign={s.campaign?.target} changed={s.landChanged} year={s.year} />
+              <span className="mini-map-rank" aria-hidden="true">
+                {rankOf(land.land, land.map)} ⤢
+              </span>
+            </button>
+          )
+        }
+      />
       <p className="address">{addressLine(dynasty, s.year)}</p>
       <div className="info-panels">
         <InfoPanel title="君主" rows={rulerInfo(s, dynasty, period)} />
@@ -111,6 +144,9 @@ export default function ReignScreen({
           <LogView state={s} dynasty={dynasty} />
         </div>
       </section>
+      {mapOpen && land && !sheetOpen && (
+        <MapSheet state={s} dynasty={dynasty} view={land} onAction={onLandAction} onClose={onCloseMap} />
+      )}
       {sheetOpen && (
         <>
           <div className="sheet-spacer" style={{ height: sheetHeight }} />

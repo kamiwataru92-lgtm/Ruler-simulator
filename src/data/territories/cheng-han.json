@@ -1,0 +1,9 @@
+{
+ "dynastyId": "cheng-han",
+ "map": "east",
+ "capitals": {"成都":"shu"},
+ "starts": [
+  {"from":304,"own":["shu"],"vassal":[]},
+  {"from":333,"own":["shu","yunnan"],"vassal":[]}
+ ]
+}

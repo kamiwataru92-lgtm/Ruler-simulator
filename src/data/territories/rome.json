@@ -1,0 +1,15 @@
+{
+ "dynastyId": "rome",
+ "map": "rome",
+ "capitals": {"ローマ":"ital"},
+ "starts": [
+  {"from":-27,"own":["ital","gaul","hisp","illy","grec","asia","syri","liby","afri","egyp"],"vassal":["maur","thra","arme"]},
+  {"from":46,"own":["ital","gaul","hisp","illy","grec","asia","syri","liby","afri","egyp","maur","brit","thra"],"vassal":["arme"]},
+  {"from":106,"own":["ital","gaul","hisp","illy","grec","asia","syri","liby","afri","egyp","maur","brit","thra","daci","arab"],"vassal":["arme"]},
+  {"from":116,"own":["ital","gaul","hisp","illy","grec","asia","syri","liby","afri","egyp","maur","brit","thra","daci","arab","arme","meso"],"vassal":[]},
+  {"from":118,"own":["ital","gaul","hisp","illy","grec","asia","syri","liby","afri","egyp","maur","brit","thra","daci","arab"],"vassal":["arme"]},
+  {"from":260,"own":["ital","illy","grec","thra","asia","afri","liby","maur","daci"],"vassal":["syri","egyp"]},
+  {"from":271,"own":["ital","illy","grec","thra","asia","afri","liby","maur"],"vassal":["syri","egyp"]},
+  {"from":274,"own":["ital","gaul","hisp","illy","grec","asia","syri","liby","afri","egyp","maur","brit","thra","arab"],"vassal":[]}
+ ]
+}

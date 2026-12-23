@@ -1,0 +1,10 @@
+{
+ "dynastyId": "later-yan",
+ "map": "east",
+ "capitals": {"中山":"hebei","龍城":"liaodong"},
+ "starts": [
+  {"from":384,"own":["hebei"],"vassal":[]},
+  {"from":392,"own":["hebei","shandong","shanxi","liaodong"],"vassal":[]},
+  {"from":397,"own":["liaodong"],"vassal":[]}
+ ]
+}

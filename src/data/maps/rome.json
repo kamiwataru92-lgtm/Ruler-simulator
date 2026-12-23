@@ -1,0 +1,473 @@
+{
+ "id": "rome",
+ "name": "地中海",
+ "width": 112,
+ "height": 92,
+ "scale": 1.2,
+ "rows": [
+  "~~~~~~~~e~~~eee~~~~~~~~~~~~~~~~~~~eeee~~~~~fffffffffff~~~~~~~~~..~~~~...........................................",
+  "~~~~~~~~e~~eee~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~fffffffff~~~~~~~~~~~~~~~............................................",
+  "~~~~~~~~~~eee~~~~~~~~~~~~~~~~~~~~~~~~~~~~f~~fffffffff~~~~f~~~~~~~~~~............................................",
+  "~~~~~~~~e~eeeeeeee~~~~~~~~~~~~~~~~~~~~~~ff~~~ffffffff~~~ff~~~~~...~~.................ttttttt....................",
+  "~~~~~~~~~~eeeeeee~~~~~~~~~~~~~~~~~~~~~~ff~~~~ffffffff~~~f~~~~~~...~~.............tttttttttttttttt...............",
+  "~~~~~~~~~~eeeeeee~~~~~~~~~~~~~~~~~~~~f~ff~~~~fffffffff~~~~~~~~................ttttttttttttttttttttt.............",
+  "~~~~~~~~eeeeeeee~~~~~~~~~~~~~~~~~~~~~~fff~~~~~fffffff~~~~~~~~~..............ttttttttttttttttttttttttt...........",
+  "~~~~~~~~~e~eeeee~~~~~~~~~~~~~~~~~~~~~fffff~~~~ffffff~~~~~~~~~~.............tttttttttttttttttttttttttttt.........",
+  "~~~~~~~~~~eeee~~~~~~~~~~~~~~~~~~~~~~~ffff~~~fffff~~~~~~~~~~~~~f..........ttttttttttttttttttttttttttttttt........",
+  "~~~~~~~~~ee~eeeeee~~~~~~~~~~~~~~~~~~~fff~~fffffff~~~~~~~~~~~~~ff........ttttttttttttttttttttttttttttttttt.......",
+  "~~~~~~~~~~e~eeeeee~~~~~~~~~~~~~~~~~~~~ffff~ff~fff~~~~~~~~~~~~~ff.......ttttttttttttttttttttttttttttttttttt......",
+  "~~~~~ee~ee~~eeeeee~~~~~~~~~~~~~~~~~~~~ff~f~~f~~~~~~~~~~~~~~~~~ff......ttttttttttttttttttttttttttttttttttttt.....",
+  "~~~~~eeeee~eee~eeed~~~~~~~~~~~~~~~~~~~ff~~~~f~~~~~~~~~~~~~~~fffff.....tttttttttttttttttttttttttttttttttttttt....",
+  "~~~~~eeeeee~~~eddddd~~~~~~~~~~~~~~~~~~~ff~~~~~~f~~~~~ffff~~ffffff....tttttttttttttttttttttttttttttttttttttttt...",
+  "~~e~eeeeee~~d~~dddddd~~~~~~~~~~~~~~~~~fffff~~ff~~~~~fffffffffffff.hhhtttttttttttttttttttttttttttttttttttttttt...",
+  "~~eeeeeed~~~~~~~ddddd~~~~~~~~~~~~~~~~~~ffffffffffffffffffffffffffhhhhttttttttttttttttttttttttttttttttttttttttt..",
+  "~~eeedddd~~~~~~dddddd~~~~~~~~~~~~~~ff~ffffffffffffffffffffffffffhhhhhhtttttttttttttttttttttttttttttttttttttttt..",
+  "~~~dddddd~~~d~~ddddddd~~~~~~~~~~fffffffffffffffffffffffffffffffhhhhhhhhtttttttttttttttttttttttttttttttttttttttt.",
+  "~~~ddddddd~~~ddddddddd~~~~~~~~fffffffffffffffffffffffffffffffffhhhhhhhhtttttttttttttttttttttttttttttttttttttttt.",
+  "~~~dddddd~~~~dddddddddddd~~~~~ffffffffffffffffffffffffffffffffhhhhhhhhhhttttttttttttttttttttttttttttttttttttttt.",
+  "~~ddddddd~~~~dddddddddddd~~~~~fffffffffffffffffffffffffffffffhhhhhhhhhhhhtttttttttttttttttttttttttttttttttttttt.",
+  "~~ddddd~~~~~dddddddddddd~~~~~dfffffffffffffffffffffffffffffffhhhhhhhhhhhhtttttttttttttttttttttttttttttttttttttt.",
+  "~~ddd~~~~~~dddddddddddd~~~~~~dffffffffffffffffffffffffffffffhhhhhhhhhhhhhhtttttttttttttttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~~d~dddddd~~~~~~~dffffffffffffffffffffffffffffffhhhhhhhhhhhhhhtttttttttttttttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~~ddddddddddd~~ddddfffffffffffffffffffffffffffffhhhhhhhhhhhhhhhhttttttttttttttttttttttttttttttttttttt",
+  "~~~~~~~~~~~~dddddd~~~d~~ddddddffffffffffffffffffffffffffffhhhhhhhhhhhhhhhhhhtttttttttttttttttttttttttttttttttttt",
+  "~~~~~~~~~~~ddd~~~~~~~~~~ddddbbbffffffffffffffffffffffffffghhhhhhhhhhhhhhhhhhtttttttttttttttttttttttttttttttttttt",
+  "~~~~~~~~~~d~~~~~~~~~~~~~ddbbbbbbffffffffffffffffffffffffggghhhhhhhhhhhhhhhhhhtttttttttttttttttttttttttttttttttt.",
+  "~~~~~~~~~~~~~~~~~~~~~~ddbbbbbbbbbfffffffffffffffffffffggggghhhhhhhhhhhhhhhhhhtttttttttttttttttttttttttttttttttt.",
+  "~~~~~~~~~~~~~~~~~~d~~~bbbbbbbbbbbbfffffffffffffffffffgggggghhhhhhhhhhhhhhhhhhhttttttttttttttttttttttttttttttttt.",
+  "~~~~~~~~~~~~~~~~~~ddbbbbbbbbbbbbbbfffffffffffffffffggggggggghhhhhhhhhhhhhhhhhhttttttttttttttttttttttttttttttttt.",
+  "~~~~~~~~~~~~~~d~~~bbbbbbbbbbbbbbbbbfffffffffffffffgggggggggghhhhhhhhhhhhhhhhhhhtttttttttttttttttttttttttttttttt.",
+  "~~~~~~~~~~~~ddddbbbbbbbbbbbbbbbbbbbbffffffffffffgggggggggggghhhhhhhhhhhhhhhhhhhttttttttttttttttttttttttttttttt..",
+  "~~~~~~~~~~~~ddbbbbbbbbbbbbbbbbbbbbbbbffffffffffgggggggggggggghhhhhhhhhhhhhhhhhhhtttttttttttttttttttttttttttttt..",
+  "~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbbbbbbbbffffffffggggggggggggggghhhhhhhhhhhhhhhhhhhttttttttttttttttttttttttttttt...",
+  "~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbbbbbbbbaaaaaagggggggggggggggghhhhhhhhhhhhhhhhhhhhtttttttttttttttttttttttttttt...",
+  "~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbbbbbbaaaaaaaagggggggggggggggghhhhhhhhhhhhhhhhhhhttttttttttttt~~~ttttttttttlllll",
+  "~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbbbbaaaaaaaaagggggggggggggggghhhhhhhhhhhhhhhhhhhtttttttttt~~~~~tttttttttlllllll",
+  "~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbbbaaaaaaaaaaggggggggggggggghhhhhhhhhhhhhhhhhh~~~ttttttt~~~~~ttttttttlllllllll",
+  "~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbbaaaaaaaaaaaggggggggggggggghhhhhhhhhhhhhhhhhh~~~~~~ttt~~~~~tttttttlllllllllll",
+  "~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbbaaaaaaaaaa~~ggggggggggggggghhhhhhhhhhhhhhh~~~~~~~tttt~~~~~ttttttllllllllllll",
+  "~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbaaaaaaaaaa~~~ggggggggggggggghhhhhhhhhhhhhhhh~~~~~~tttttttttttttllllllllllllll",
+  "~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbbaaaaaaaaaa~~~~~ggggggggggggghhhhhhhhhhhjjjj~~~~~~~~ttt~~~~tttllllllllllllllll",
+  "~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbaaaaaaaaaaa~~~~~gggggggggggggghhhhjjjjjjjjj~~~~~~~~~t~~~~~~~~llllllllllllllll~",
+  "~~~~~~~~~~~~~~~~~~~bbbbbbbbbbbbbbbaaa~~~aaaaa~~~~~~gggggggggggggjjjjjjjjjjjjj~~~~~~~~~~~~~~~~~~~llllllllllllllll",
+  "~~~~~~~~~~~~~~~~~~cbbbbbbbbbbbbbbaaa~~~~~aaaaaa~~~~~gggggggggggjjjjjjjjjjjjj~~~~~~~~~~~~~~~~~~~~~lllllllllllllll",
+  "~~~~~ccccccccccc~~ccbbbbbbbb~~~baa~~~~~~~aaaaaaa~~~~~~gggggggggjjjjjjjjjjjjj~~~~~~~~~~~~~~~~~~~~~~~lllllllllllll",
+  "~~~ccccccccccccccccccbbbbbb~~~~~~~~~~~~~~~aaaaaa~~~~~~ggggggggjjjjjjjjjjjjj~~~~~~~~~~~~~~~~~~~~~~~~~llllllllllll",
+  "~~~~cccccccccccccccccccbbbb~~~~~~~~~~~aa~~~aaaaa~~~~~~~~aagggiijjjjjjjjjjjj~~~~~~~~~~~~~~~~~~~~~~~~~~lllllllllll",
+  "~~~~ccccccccccccccccccccbbb~~~~~~~~~~~aa~~~~aaaaa~~~~~~~~~aaiiiijjjjjjjjjjj~~~~~~~~~~~~~~~~~~~~~~~~~~~llllllllll",
+  "~~~~cccccccccccccccccccccbb~~~~~~~~~~~a~~~~~~aaaaaaa~~~~~~~aiiiiijjjjjjjjjj~~~~~~~~~~kkkk~~~~~~~~~~~~~llllllllll",
+  "~~~~cccccccccccccccccccccc~~~~~~~~~~~~~~~~~~~~aaaaaa~~~~~~~iiiiiiijjjjjjjjjj~~~~~~~kkkkkkkk~~~~~~~~~~lllllllllll",
+  "~~~~~cccccccccccccccccc~~~~~~~~~~~~~~~~a~~~~~~~~aaaaaa~~~~~iiiiiiiijjjjjjjjjjjkkkkkkkkkkkkkkkl~~~~~~llllllllllll",
+  "~~~~ccccccccccccccccccc~~~~~~~~~~~~~~aaa~~~~~~~~~aaaaaaa~~~iiiiiiii~~~~~jj~~~~kkkkkkkkkkkkkkklllllllllllllllllll",
+  "~~~~cccccccccccccccccc~~~~~~~~~~~~~~~~aa~~~~~~~~~~aaaa~aa~~iiiiii~i~~~~~~jjjkkkkkkkkkkkkkkkkkkllllllllllllllllll",
+  "~~~~ccccccccccccccccc~~~~~~~~a~~~~~~~~aa~~~~~~~~~~~~a~~~a~~~iiiii~~~~~~~jjjjkkkkkkkkkkkkkkkkkkllllllllllllllllll",
+  "~~~~ccccccccccccccccc~~~~~~a~~~~~~~~~aaa~~~~~~~~~~~~aa~~~~~~iiiiii~~~~~~~jjkkkkkkkkkkkkkkkkkkkllllllllllllllllll",
+  "~~~cccccccccccccccccc~~~~~~~~~~~~~~~~~a~~~~~~~~~~~~~aa~~~~~~~iiiii~~~~~~ijkkkkkkkkkkkkkkkkkkkkllllllllllllllllll",
+  "~~~~cccccccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~a~~~~~~~~~iiiii~~~~~~ikkkkkkkkkkkkkkkkkkkmmlllllllllllllllll",
+  "~~~~cccccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~a~~~~~~~~~~i~ii~~~~iiikkkkkkkkkkkkkkkkkkmmmmllllllllllllllll",
+  "~~~~cccccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~aaaaaa~~~~~~~~~~~iiii~i~~~~~~ikkkkkkkkkkkkkkkkmmmmmmlllllllllllllll",
+  "~~~~cccccccccccccc~~~~~~~~~~~~~~~~~~~~~~~~~~~~~aaa~~~~~~~~~~~~~ii~i~~~~~~~iikkkkkkkkkkkkkkmmmmmmmmmlllllllllllll",
+  "~~~~~~~~cccccccccc~~~~~~~~~~~~~~~~~~~~aaa~~~~~~~~aa~~~~~~~~~~~~iii~~~~i~~~iikkkkkkkkkkkkkmmmmmmmmmmmllllllllllll",
+  "~~~~~~~~~cccc~~~~~~~~~~~~~rrrrr~rrrrrrrraa~~~~~~~~~~~~~~~~~~~~~~ii~~~~~~~~~i~kkk~~kkkkkk~m~mmmmmmmmmmllllllnnnnn",
+  "~~~~~~~~~cc~~~~~~~~~~~sssrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~i~~~~~~~~~i~~k~~~~~kkk~~~mmmmmmmmmmmmnnnnnnnnnn",
+  "~~~~~~~~~~s~~~~~~~~~sssssrrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmmnnnnnnnnnnn",
+  "~~~~~~~~~~ss~~~s~~~ssssssrrrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~i~i~~~~~~~~~~~~~~~~m~~~~mmmmmmmmmmnnnnnnnnnnn",
+  "~~~~~~~~~ssssssssssssssssrrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~~~~i~~~~~~~~~~~~~~mmm~~~~mmmmmmmmmmnnnnnnnnnnn",
+  "~~~~~~~~~ssssssssssssssssrrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmnnnnnnnnnnnn",
+  "~~~~~~~~sssssssssssssssssrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmnnnnnnnnnnnn",
+  "~~~~~~~sssssssssssssssssssrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmnnnnnnnnnnnn",
+  "~~~~~sssssssssssssssssssssrrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmmnnnnnnnnnnnn",
+  "~~~~ssssssssssssssssssssssrrrrrrrrrrrrrrrrrrr~r~~~~~~~~~~~~~~~~ii~~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmnnnnnnnnnnnnn",
+  "~~~sssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrqqq~~~~~~~~~qqqqii~~~~~~~~~~~~~~~~~~~~~~~mmmmmmmmmmnnnnnnnnnnnnn",
+  "~~~sssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrrqqq~~~~~~~~~qqqqqiiii~~~~~~~~~~~~~~~~~~~mmmmmmmmmmmnnnnnnnnnnnnn",
+  "~~ssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrqqqq~~~~~~~~~qqqqqqiiiiii~~~~~~~~~p~~~~~~mmmmmmmmooonnnnnnnnnnnnn",
+  "~~ssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrrqqqqqqqq~~~~~qqqqqqqiiiippppp~~~pppppppppoooooooooooonnnnnnnnnnnn",
+  "~~ssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqq~~~qqqqqqqqiippppppppppppppppppooooooooooooonnnnnnnnnnn",
+  "~~~sssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppoooooooooooooonnnnnnnnnn",
+  "~~ssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppoooooooooooooooonnnnnnnnn",
+  "~ssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppp~ppo~ooooooooooooooonnnnnnnn",
+  "sssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppp~ppoooooooooooooooooonnnnnnn",
+  ".ssssssssssssssssssssssssssrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppp~pooooooooooooooooooonnnnnn",
+  "..sssssssssssssssssssssssssrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppp~o~oooooooooooooooooonnnnn",
+  "...ssssssssssssssssssssssssrrrrrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppp~~~~oooooooooooooooooonnnn",
+  "....sssssssssssssssssssss....rrrrrrrrrrrrrrqqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppp~~~~oooooooooooooooooonnn",
+  ".....sssssssssssssssssss.......rrrrrrrrrrr.qqqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppp~~~~ooooooooooooooooooonn",
+  ".......ssssssssssssssss.....................qqqqqqqqqqqqqqqqqqqqqqqqppppppppppppppppppp~~~~~ooooooooooooooooooo.",
+  ".........sssssssssss........................qqqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppo~~~~~oooooooooooooooooo.",
+  ".............sss.............................qqqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppoo~~~~ooooooooooooooooo..",
+  "..............................................qqqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppoo~~~~ooooooooooooooooo..",
+  "...............................................qqqqqqqqqqqqqqqqqqqqqpppppppppppppppppppooo~~~~ooooooooooooooo..."
+ ],
+ "provinces": [
+  {
+   "id": "ital",
+   "ch": "a",
+   "name": "イタリア",
+   "defense": 3,
+   "x": 44,
+   "y": 46,
+   "label": {
+    "text": "イタリア",
+    "x": 41,
+    "y": 46
+   },
+   "adj": [
+    "afri",
+    "gaul",
+    "germ",
+    "grec",
+    "illy"
+   ]
+  },
+  {
+   "id": "gaul",
+   "ch": "b",
+   "name": "ガリア",
+   "defense": 2,
+   "x": 26,
+   "y": 37,
+   "label": {
+    "text": "ガリア",
+    "x": 26,
+    "y": 37
+   },
+   "adj": [
+    "brit",
+    "germ",
+    "hisp",
+    "ital"
+   ]
+  },
+  {
+   "id": "hisp",
+   "ch": "c",
+   "name": "ヒスパニア",
+   "defense": 2,
+   "x": 14,
+   "y": 55,
+   "label": {
+    "text": "ヒスパニア",
+    "x": 14,
+    "y": 55
+   },
+   "adj": [
+    "gaul",
+    "maur"
+   ]
+  },
+  {
+   "id": "brit",
+   "ch": "d",
+   "name": "ブリタニア",
+   "defense": 2,
+   "x": 18,
+   "y": 21,
+   "label": {
+    "text": "ブリタニア",
+    "x": 18,
+    "y": 21
+   },
+   "adj": [
+    "cale",
+    "gaul",
+    "germ"
+   ]
+  },
+  {
+   "id": "cale",
+   "ch": "e",
+   "name": "カレドニア",
+   "defense": 2,
+   "x": 14,
+   "y": 5,
+   "label": {
+    "text": "カレドニア",
+    "x": 12,
+    "y": 5
+   },
+   "adj": [
+    "brit"
+   ]
+  },
+  {
+   "id": "germ",
+   "ch": "f",
+   "name": "ゲルマニア",
+   "defense": 3,
+   "x": 42,
+   "y": 23,
+   "label": {
+    "text": "ゲルマニア",
+    "x": 42,
+    "y": 23
+   },
+   "adj": [
+    "brit",
+    "daci",
+    "gaul",
+    "illy",
+    "ital"
+   ]
+  },
+  {
+   "id": "illy",
+   "ch": "g",
+   "name": "イリュリア",
+   "defense": 2,
+   "x": 55,
+   "y": 41,
+   "label": {
+    "text": "イリュリア",
+    "x": 55,
+    "y": 39
+   },
+   "adj": [
+    "daci",
+    "germ",
+    "grec",
+    "ital",
+    "thra"
+   ]
+  },
+  {
+   "id": "daci",
+   "ch": "h",
+   "name": "ダキア",
+   "defense": 2,
+   "x": 70,
+   "y": 37,
+   "label": {
+    "text": "ダキア",
+    "x": 70,
+    "y": 37
+   },
+   "adj": [
+    "germ",
+    "illy",
+    "sarm",
+    "thra"
+   ]
+  },
+  {
+   "id": "grec",
+   "ch": "i",
+   "name": "ギリシア",
+   "defense": 1,
+   "x": 64,
+   "y": 57,
+   "label": {
+    "text": "ギリシア",
+    "x": 63,
+    "y": 59
+   },
+   "adj": [
+    "asia",
+    "egyp",
+    "illy",
+    "ital",
+    "liby",
+    "thra"
+   ]
+  },
+  {
+   "id": "thra",
+   "ch": "j",
+   "name": "トラキア",
+   "defense": 1,
+   "x": 71,
+   "y": 49,
+   "label": {
+    "text": "トラキア",
+    "x": 73,
+    "y": 48
+   },
+   "adj": [
+    "asia",
+    "daci",
+    "grec",
+    "illy"
+   ]
+  },
+  {
+   "id": "asia",
+   "ch": "k",
+   "name": "小アジア",
+   "defense": 2,
+   "x": 83,
+   "y": 58,
+   "label": {
+    "text": "小アジア",
+    "x": 84,
+    "y": 58
+   },
+   "adj": [
+    "arme",
+    "grec",
+    "syri",
+    "thra"
+   ]
+  },
+  {
+   "id": "arme",
+   "ch": "l",
+   "name": "アルメニア",
+   "defense": 2,
+   "x": 105,
+   "y": 55,
+   "label": {
+    "text": "アルメニア",
+    "x": 104,
+    "y": 54
+   },
+   "adj": [
+    "asia",
+    "meso",
+    "sarm",
+    "syri"
+   ]
+  },
+  {
+   "id": "syri",
+   "ch": "m",
+   "name": "シリア",
+   "defense": 2,
+   "x": 94,
+   "y": 68,
+   "label": {
+    "text": "シリア",
+    "x": 93,
+    "y": 66
+   },
+   "adj": [
+    "arab",
+    "arme",
+    "asia",
+    "meso"
+   ]
+  },
+  {
+   "id": "meso",
+   "ch": "n",
+   "name": "メソポタミア",
+   "defense": 3,
+   "x": 106,
+   "y": 72,
+   "label": {
+    "text": "メソポタミア",
+    "x": 102,
+    "y": 72
+   },
+   "adj": [
+    "arab",
+    "arme",
+    "syri"
+   ]
+  },
+  {
+   "id": "arab",
+   "ch": "o",
+   "name": "アラビア",
+   "defense": 1,
+   "x": 96,
+   "y": 83,
+   "label": {
+    "text": "アラビア",
+    "x": 98,
+    "y": 82
+   },
+   "adj": [
+    "egyp",
+    "meso",
+    "syri"
+   ]
+  },
+  {
+   "id": "egyp",
+   "ch": "p",
+   "name": "エジプト",
+   "defense": 2,
+   "x": 79,
+   "y": 82,
+   "label": {
+    "text": "エジプト",
+    "x": 78,
+    "y": 83
+   },
+   "adj": [
+    "arab",
+    "grec",
+    "liby"
+   ]
+  },
+  {
+   "id": "liby",
+   "ch": "q",
+   "name": "リビア",
+   "defense": 1,
+   "x": 58,
+   "y": 80,
+   "label": {
+    "text": "リビア",
+    "x": 58,
+    "y": 80
+   },
+   "adj": [
+    "afri",
+    "egyp",
+    "grec"
+   ]
+  },
+  {
+   "id": "afri",
+   "ch": "r",
+   "name": "アフリカ",
+   "defense": 2,
+   "x": 37,
+   "y": 71,
+   "label": {
+    "text": "アフリカ",
+    "x": 37,
+    "y": 71
+   },
+   "adj": [
+    "ital",
+    "liby",
+    "maur"
+   ]
+  },
+  {
+   "id": "maur",
+   "ch": "s",
+   "name": "マウレタニア",
+   "defense": 1,
+   "x": 15,
+   "y": 73,
+   "label": {
+    "text": "マウレタニア",
+    "x": 15,
+    "y": 73
+   },
+   "adj": [
+    "afri",
+    "hisp"
+   ]
+  },
+  {
+   "id": "sarm",
+   "ch": "t",
+   "name": "サルマティア",
+   "defense": 3,
+   "x": 89,
+   "y": 28,
+   "label": {
+    "text": "サルマティア",
+    "x": 89,
+    "y": 28
+   },
+   "adj": [
+    "arme",
+    "daci"
+   ]
+  }
+ ]
+}

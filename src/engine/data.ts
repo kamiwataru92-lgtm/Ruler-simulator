@@ -12,6 +12,8 @@ import type {
   Region,
   DeedKey,
   RiskKey,
+  MapData,
+  Territory,
 } from './types';
 
 export interface NamePool {
@@ -43,6 +45,8 @@ export interface GameData {
   names: Record<string, NamePool>;
   events: GameEvent[];
   policies: Policy[];
+  maps: Record<string, MapData>;
+  territories: Record<string, Territory>; // 王朝 id ごと
 }
 
 const modules = import.meta.glob('../data/**/*.json', { eager: true }) as Record<
@@ -55,16 +59,20 @@ export function loadGameData(): GameData {
   const names: Record<string, NamePool> = {};
   const events: GameEvent[] = [];
   const policies: Policy[] = [];
+  const maps: Record<string, MapData> = {};
+  const territories: Record<string, Territory> = {};
   for (const path of Object.keys(modules).sort()) {
     const data = modules[path].default;
-    const m = /\/data\/(dynasties|names|events|policies)\/(.+)\.json$/.exec(path);
+    const m = /\/data\/(dynasties|names|events|policies|maps|territories)\/(.+)\.json$/.exec(path);
     if (!m) continue;
     if (m[1] === 'dynasties') dynasties.push(data as Dynasty);
     else if (m[1] === 'names') names[m[2]] = data as NamePool;
+    else if (m[1] === 'maps') maps[m[2]] = data as MapData;
+    else if (m[1] === 'territories') territories[m[2]] = data as Territory;
     else if (m[1] === 'policies') policies.push(...(data as Policy[]));
     else events.push(...(data as GameEvent[]));
   }
-  return { dynasties, names, events, policies };
+  return { dynasties, names, events, policies, maps, territories };
 }
 
 const BYOGO_KEYS = ['founder', 'great', 'reform', 'ordinary', 'tragic', 'fall'];
