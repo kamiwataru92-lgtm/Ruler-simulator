@@ -98,7 +98,7 @@ export default function ReignScreen({
           onSkip10={onSkip10}
         />
       </div>
-      <Scene dynasty={dynasty} />
+      <Scene dynasty={dynasty} year={s.year} age={s.age} />
       <p className="address">{addressLine(dynasty, s.year)}</p>
       <div className="info-panels">
         <InfoPanel title="君主" rows={rulerInfo(s, dynasty, period)} />

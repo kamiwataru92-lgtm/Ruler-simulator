@@ -1,5 +1,6 @@
 import type { Dynasty, GameState, Period } from '../engine/types';
 import EraInput from './EraInput';
+import Scene from './Scene';
 import { ROUTE_TEXT } from './labels';
 
 interface Props {
@@ -18,6 +19,7 @@ export default function AccessionScreen({ state: s, dynasty, period, rulerTotal,
         西暦{s.accession.year}年　{period.label}
       </p>
       <h1 className="regnal-name">{s.regnalName}</h1>
+      <Scene dynasty={dynasty} year={s.accession.year} age={s.accession.age} />
       <p className="accession-line">
         あなたは{dynasty.name}の第{s.accession.ordinal}代君主として即位した。
         <span className="nowrap">歴代{rulerTotal}人の君主のうちの1人。</span>

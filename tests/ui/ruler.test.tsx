@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import App from '../../src/App';
 import { loadGameData } from '../../src/engine/data';
+import { confirmEra } from '../../src/engine/era';
+import { advanceYear, newGame } from '../../src/engine/game';
+import type { GameState } from '../../src/engine/types';
+import { loadGame, saveGame } from '../../src/save';
 import RulerSprite from '../../src/ui/RulerSprite';
 import { AGE_STAGES, COSTUMES, ageStage, costumeOf, rulerPixels } from '../../src/ui/ruler';
 
@@ -69,5 +74,42 @@ describe('RulerSprite', () => {
       expect(svg.querySelectorAll('rect').length).toBeGreaterThan(40);
       cleanup();
     }
+  });
+});
+
+describe('画面への組み込み', () => {
+  const data = loadGameData();
+  const sprite = () => document.querySelector<SVGElement>('.scene .ruler-sprite');
+  const settled = (s: GameState) => (s.eraPrompt ? confirmEra(s, s.eraPrompt.suggestion) : s);
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.useFakeTimers();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('治世画面で年齢の境目を越えると、絵が変わる', () => {
+    // 1年進めても出来事の結末に左右されないよう、39歳から40歳になる治世を探す
+    let s: GameState | undefined;
+    for (let seed = 1; seed < 200 && !s; seed++) {
+      const g = { ...settled(newGame(data, seed)), age: 39 };
+      if (!advanceYear(g, data).ending) s = g;
+    }
+    saveGame(s!);
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '続きから' }));
+    expect(sprite()?.dataset.stage).toBe('adult');
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(sprite()?.dataset.stage).toBe('middle');
+  });
+
+  it('即位画面に、即位したときの年齢の君主が出る', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '即位する' }));
+    fireEvent.click(screen.getByRole('button', { name: 'スキップ' }));
+    const s = loadGame()!;
+    expect(sprite()?.dataset.stage).toBe(ageStage(s.accession.age));
   });
 });

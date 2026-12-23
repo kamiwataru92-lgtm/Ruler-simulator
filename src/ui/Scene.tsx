@@ -1,7 +1,8 @@
 import type { Dynasty } from '../engine/types';
+import RulerSprite from './RulerSprite';
 
-// 場面の仮表示：地域色の空と地面、宮殿のシルエット（角ばった矩形だけで描く）。
-// 君主のドット絵は次の段階で .scene-ruler に置く。
+// 場面：地域色の空と地面、宮殿のシルエット（角ばった矩形だけで描く）。
+// その手前（.scene-ruler）に君主のドット絵を立たせる。
 type Kind = 'east' | 'rome' | 'castle';
 
 function kindOf(d: Dynasty): Kind {
@@ -69,11 +70,17 @@ const SHAPES: Record<Kind, R[]> = {
   ],
 };
 
-export default function Scene({ dynasty }: { dynasty: Dynasty }) {
+interface Props {
+  dynasty: Dynasty;
+  year: number;
+  age: number;
+}
+
+export default function Scene({ dynasty, year, age }: Props) {
   const kind = kindOf(dynasty);
   return (
     <div className={`scene scene-${kind}`} aria-hidden="true">
-      <svg viewBox="0 0 160 48" preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges">
+      <svg className="scene-back" viewBox="0 0 160 48" preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges">
         <rect className="scene-sky" x="0" y="0" width="160" height="48" />
         <rect className="scene-sky-low" x="0" y="26" width="160" height="16" />
         <rect className="scene-ground" x="0" y="42" width="160" height="6" />
@@ -83,7 +90,9 @@ export default function Scene({ dynasty }: { dynasty: Dynasty }) {
           ))}
         </g>
       </svg>
-      <div className="scene-ruler" />
+      <div className="scene-ruler">
+        <RulerSprite dynasty={dynasty} year={year} age={age} />
+      </div>
     </div>
   );
 }

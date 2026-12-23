@@ -38,10 +38,10 @@ export function rulerPixels(costume: string, stage: AgeStage): (string | null)[]
 - [x] コミット
 
 ### Task 2: 見本をユーザーに見せる
-- [ ] 全服装×5段階を1枚の画像にして見せ、確認をとる。直しがあれば Task 1 の部品を直す
+- [x] 全服装×5段階を1枚の画像にして見せ、確認をとる。直しがあれば Task 1 の部品を直す
 
 ### Task 3: 画面に組み込む（Task 2 の確認後）
 **Files:** Modify `src/ui/Scene.tsx`（props に `year`, `age` を追加し、`.scene-ruler` に置く）, `ReignScreen.tsx`, `AccessionScreen.tsx`, `src/styles.css`; Test `tests/ui/reign.test.tsx`
-- [ ] 治世画面で年齢が進むと絵が変わること、即位画面に絵が出ることのテストを書き、失敗を確かめる
-- [ ] 実装し、`npm test` と `npm run build` が通る
-- [ ] 360×640 の Chrome で即位・治世画面を確認し、コミット
+- [x] 治世画面で年齢が進むと絵が変わること、即位画面に絵が出ることのテストを書き、失敗を確かめる
+- [x] 実装し、`npm test` と `npm run build` が通る
+- [x] 360×640 の Chrome で即位・治世画面を確認し、コミット
