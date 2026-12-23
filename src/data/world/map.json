@@ -341,7 +341,8 @@
    "links": [
     "cape",
     "mascarene",
-    "mozambique"
+    "mozambique",
+    "sumatra"
    ],
    "native": 2,
    "wealth": 1,
@@ -540,6 +541,7 @@
    "links": [
     "ceylon",
     "java",
+    "madagascar",
     "malacca"
    ],
    "native": 3,

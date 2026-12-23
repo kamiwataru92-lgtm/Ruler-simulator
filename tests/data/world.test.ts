@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { loadGameData, validateGameData } from '../../src/engine/data';
+import { historicRoutes } from '../../src/engine/history';
 import type { HistoryEntry, PowerId } from '../../src/engine/types';
+import { CHART_YEARS } from '../../src/engine/world';
 
 const data = loadGameData();
 const { map, history } = data.world!;
@@ -62,6 +64,22 @@ describe('植民地の年表', () => {
   it('いくつもの国が並べる地域のほかは、同じ年に植民地を持つ国は1つだけ', () => {
     for (const r of map.regions.filter((x) => !x.shared)) {
       for (let y = 1400; y <= 1900; y++) expect(at(r.id, y).length, `${r.id} ${y}`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('どの国も、行ったことのある地域までは、本国から航路がつながっている', () => {
+    for (const [me, p] of Object.entries(history.powers) as [PowerId, (typeof history.powers)[PowerId]][]) {
+      const broken: string[] = [];
+      for (let y = p.open; y <= 1900; y++) {
+        const open = new Set([
+          ...historicRoutes(data.world!, me, y),
+          ...map.regions.filter((r) => y >= r.known + CHART_YEARS).map((r) => r.id),
+        ]);
+        const reached = new Set([...open].filter((id) => region(id).links.includes('home')));
+        for (const id of reached) for (const to of region(id).links) if (open.has(to)) reached.add(to);
+        for (const id of open) if (!reached.has(id)) broken.push(`${me} ${y} ${id}`);
+      }
+      expect(broken.slice(0, 5), `${me} ${broken.length}件`).toEqual([]);
     }
   });
 

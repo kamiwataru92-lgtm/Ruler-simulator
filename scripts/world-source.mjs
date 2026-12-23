@@ -55,7 +55,7 @@ export const WORLD = {
       note: 'インドへ渡る風を待つ港。風は半年に一度、向きを変える。',
     },
     madagascar: {
-      name: 'マダガスカル', label: ['マダガスカル', 50, -26.5], at: [[46.8, -19]], links: ['mascarene'],
+      name: 'マダガスカル', label: ['マダガスカル', 50, -26.5], at: [[46.8, -19]], links: ['mascarene', 'sumatra'],
       native: 2, wealth: 1, far: 2, goods: '米と牛', people: 'マダガスカルの王たち', known: 1500,
       note: '入植の計画は何度も立てられた。立てられた回数だけ、熱病に負けている。',
     },

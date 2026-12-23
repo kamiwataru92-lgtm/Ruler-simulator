@@ -21,39 +21,52 @@
    {"power": "portugal", "from": 1420, "level": "colony"}
   ],
   "canary": [
+   {"power": "france", "from": 1503, "level": "route"},
+   {"power": "england", "from": 1562, "level": "route"},
+   {"power": "portugal", "from": 1341, "level": "route"},
    {"power": "spain", "from": 1402, "level": "colony"}
   ],
   "senegal": [
+   {"power": "france", "from": 1503, "to": 1658, "level": "route"},
+   {"power": "england", "from": 1562, "to": 1617, "level": "route"},
    {"power": "portugal", "from": 1445, "level": "post"},
    {"power": "netherlands", "from": 1617, "to": 1676, "level": "post", "by": "france"},
    {"power": "england", "from": 1618, "level": "post"},
    {"power": "france", "from": 1659, "level": "post"}
   ],
   "goldcoast": [
+   {"power": "portugal", "from": 1471, "to": 1481, "level": "route"},
    {"power": "portugal", "from": 1482, "to": 1636, "level": "post", "by": "netherlands"},
    {"power": "netherlands", "from": 1612, "to": 1871, "level": "post", "by": "left"},
    {"power": "england", "from": 1664, "level": "post"}
   ],
   "kongo": [
+   {"power": "portugal", "from": 1482, "to": 1490, "level": "route"},
    {"power": "portugal", "from": 1491, "to": 1574, "level": "post"},
    {"power": "portugal", "from": 1575, "to": 1640, "level": "colony", "by": "netherlands"},
    {"power": "netherlands", "from": 1641, "to": 1647, "level": "colony", "by": "portugal"},
    {"power": "portugal", "from": 1648, "level": "colony"}
   ],
   "cape": [
+   {"power": "portugal", "from": 1488, "level": "route"},
    {"power": "netherlands", "from": 1652, "to": 1794, "level": "colony", "by": "england"},
    {"power": "england", "from": 1795, "to": 1802, "level": "colony", "by": "left"},
    {"power": "netherlands", "from": 1803, "to": 1805, "level": "colony", "by": "england"},
    {"power": "england", "from": 1806, "level": "colony"}
   ],
   "mozambique": [
+   {"power": "portugal", "from": 1498, "to": 1504, "level": "route"},
    {"power": "portugal", "from": 1505, "level": "colony"}
   ],
   "madagascar": [
+   {"power": "netherlands", "from": 1595, "level": "route"},
+   {"power": "portugal", "from": 1500, "level": "route"},
    {"power": "france", "from": 1643, "to": 1673, "level": "post", "by": "native"},
    {"power": "france", "from": 1883, "level": "colony"}
   ],
   "mascarene": [
+   {"power": "netherlands", "from": 1598, "to": 1637, "level": "route"},
+   {"power": "portugal", "from": 1507, "level": "route"},
    {"power": "netherlands", "from": 1638, "to": 1709, "level": "colony", "by": "left"},
    {"power": "france", "from": 1715, "to": 1809, "level": "colony", "by": "england"},
    {"power": "england", "from": 1810, "level": "colony"}
@@ -65,6 +78,7 @@
    {"power": "netherlands", "from": 1623, "to": 1765, "level": "post", "by": "native"}
   ],
   "malabar": [
+   {"power": "portugal", "from": 1498, "to": 1499, "level": "route"},
    {"power": "portugal", "from": 1500, "to": 1509, "level": "post"},
    {"power": "portugal", "from": 1510, "level": "colony"},
    {"power": "england", "from": 1613, "to": 1774, "level": "post"},
@@ -93,6 +107,7 @@
    {"power": "england", "from": 1796, "level": "colony"}
   ],
   "malacca": [
+   {"power": "netherlands", "from": 1602, "to": 1640, "level": "route"},
    {"power": "portugal", "from": 1511, "to": 1640, "level": "colony", "by": "netherlands"},
    {"power": "netherlands", "from": 1641, "to": 1794, "level": "colony", "by": "england"},
    {"power": "england", "from": 1795, "to": 1817, "level": "colony", "by": "left"},
@@ -100,11 +115,16 @@
    {"power": "england", "from": 1825, "level": "colony"}
   ],
   "sumatra": [
+   {"power": "england", "from": 1602, "to": 1684, "level": "route"},
+   {"power": "netherlands", "from": 1596, "to": 1662, "level": "route"},
+   {"power": "portugal", "from": 1509, "level": "route"},
    {"power": "netherlands", "from": 1663, "to": 1872, "level": "post"},
    {"power": "england", "from": 1685, "to": 1824, "level": "post", "by": "left"},
    {"power": "netherlands", "from": 1873, "level": "colony"}
   ],
   "java": [
+   {"power": "netherlands", "from": 1596, "to": 1602, "level": "route"},
+   {"power": "portugal", "from": 1512, "level": "route"},
    {"power": "netherlands", "from": 1603, "to": 1618, "level": "post"},
    {"power": "england", "from": 1603, "to": 1681, "level": "post", "by": "netherlands"},
    {"power": "netherlands", "from": 1619, "to": 1810, "level": "colony", "by": "england"},
@@ -112,12 +132,15 @@
    {"power": "netherlands", "from": 1816, "level": "colony"}
   ],
   "moluccas": [
+   {"power": "spain", "from": 1521, "to": 1605, "level": "route"},
+   {"power": "netherlands", "from": 1599, "to": 1604, "level": "route"},
    {"power": "portugal", "from": 1512, "to": 1521, "level": "post"},
    {"power": "portugal", "from": 1522, "to": 1604, "level": "colony", "by": "netherlands"},
    {"power": "netherlands", "from": 1605, "level": "colony"},
    {"power": "spain", "from": 1606, "to": 1662, "level": "post", "by": "left"}
   ],
   "philippines": [
+   {"power": "spain", "from": 1521, "to": 1564, "level": "route"},
    {"power": "spain", "from": 1565, "level": "colony"}
   ],
   "indochina": [
@@ -127,16 +150,21 @@
    {"power": "france", "from": 1862, "level": "colony"}
   ],
   "macau": [
+   {"power": "portugal", "from": 1513, "to": 1556, "level": "route"},
+   {"power": "netherlands", "from": 1604, "to": 1728, "level": "route"},
    {"power": "portugal", "from": 1557, "level": "post"},
    {"power": "england", "from": 1711, "level": "post"},
    {"power": "france", "from": 1728, "level": "post"},
    {"power": "netherlands", "from": 1729, "level": "post"}
   ],
   "taiwan": [
+   {"power": "spain", "from": 1592, "to": 1625, "level": "route"},
+   {"power": "portugal", "from": 1544, "level": "route"},
    {"power": "netherlands", "from": 1624, "to": 1661, "level": "colony", "by": "native"},
    {"power": "spain", "from": 1626, "to": 1641, "level": "post", "by": "netherlands"}
   ],
   "japan": [
+   {"power": "portugal", "from": 1543, "to": 1549, "level": "route"},
    {"power": "portugal", "from": 1550, "to": 1638, "level": "post", "by": "native"},
    {"power": "spain", "from": 1592, "to": 1623, "level": "post", "by": "native"},
    {"power": "netherlands", "from": 1609, "level": "post"},
@@ -147,6 +175,8 @@
    {"power": "england", "from": 1788, "level": "colony"}
   ],
   "newfoundland": [
+   {"power": "france", "from": 1504, "to": 1661, "level": "route"},
+   {"power": "portugal", "from": 1501, "level": "route"},
    {"power": "england", "from": 1497, "to": 1609, "level": "route"},
    {"power": "england", "from": 1610, "level": "colony"},
    {"power": "france", "from": 1662, "to": 1712, "level": "post", "by": "england"}
@@ -157,19 +187,26 @@
    {"power": "england", "from": 1763, "level": "colony"}
   ],
   "newengland": [
+   {"power": "france", "from": 1524, "level": "route"},
+   {"power": "netherlands", "from": 1609, "level": "route"},
+   {"power": "england", "from": 1602, "to": 1619, "level": "route"},
    {"power": "england", "from": 1620, "to": 1775, "level": "colony", "by": "independence"}
   ],
   "hudson": [
+   {"power": "france", "from": 1524, "level": "route"},
    {"power": "netherlands", "from": 1609, "to": 1613, "level": "route"},
    {"power": "netherlands", "from": 1614, "to": 1623, "level": "post"},
    {"power": "netherlands", "from": 1624, "to": 1663, "level": "colony", "by": "england"},
    {"power": "england", "from": 1664, "to": 1775, "level": "colony", "by": "independence"}
   ],
   "virginia": [
+   {"power": "france", "from": 1524, "level": "route"},
+   {"power": "netherlands", "from": 1609, "level": "route"},
    {"power": "england", "from": 1584, "to": 1606, "level": "route"},
    {"power": "england", "from": 1607, "to": 1775, "level": "colony", "by": "independence"}
   ],
   "florida": [
+   {"power": "france", "from": 1562, "level": "route"},
    {"power": "spain", "from": 1513, "to": 1564, "level": "route"},
    {"power": "spain", "from": 1565, "to": 1762, "level": "colony", "by": "england"},
    {"power": "england", "from": 1763, "to": 1782, "level": "colony", "by": "left"},
@@ -194,10 +231,12 @@
    {"power": "spain", "from": 1511, "level": "colony"}
   ],
   "hispaniola": [
+   {"power": "spain", "from": 1492, "to": 1492, "level": "route"},
    {"power": "spain", "from": 1493, "to": 1696, "level": "colony", "by": "france"},
    {"power": "france", "from": 1697, "to": 1803, "level": "colony", "by": "independence"}
   ],
   "antilles": [
+   {"power": "england", "from": 1562, "to": 1623, "level": "route"},
    {"power": "spain", "from": 1493, "level": "route"},
    {"power": "england", "from": 1624, "level": "colony"},
    {"power": "netherlands", "from": 1634, "level": "colony"},
@@ -217,12 +256,16 @@
    {"power": "england", "from": 1814, "level": "colony"}
   ],
   "brazil_ne": [
+   {"power": "france", "from": 1503, "level": "route"},
+   {"power": "spain", "from": 1500, "level": "route"},
    {"power": "portugal", "from": 1500, "to": 1531, "level": "post"},
    {"power": "portugal", "from": 1532, "to": 1629, "level": "colony", "by": "netherlands"},
    {"power": "netherlands", "from": 1630, "to": 1653, "level": "colony", "by": "portugal"},
    {"power": "portugal", "from": 1654, "to": 1821, "level": "colony", "by": "independence"}
   ],
   "brazil_s": [
+   {"power": "france", "from": 1555, "level": "route"},
+   {"power": "spain", "from": 1515, "level": "route"},
    {"power": "portugal", "from": 1502, "to": 1531, "level": "route"},
    {"power": "portugal", "from": 1532, "to": 1821, "level": "colony", "by": "independence"}
   ],
@@ -242,6 +285,7 @@
  "sources": [
    "Wikipedia (en) を 2026-12-23 に検索して確かめた年：エルミナ 1482–1637、ゴア 1510、マラッカ 1511・1641、ホルムズ 1515–1622、テルナテの砦 1522、アンボン 1605、マカオ 1557、ルアンダ 1641–48、オランダ領ブラジル 1630–54、台湾 1624–62、バタヴィア 1619、ケープ 1652・1795、セイロン 1658・1796、コーチン 1663、ニューアムステルダム 1664、スリナム 1667、モーリシャス 1638–1710・1715・1810、平戸のイギリス商館 1613–23、出島 1641、ポルトガル船の追放 1639、セウタ 1415、メリリャ 1497、オラン 1509–1708・1732–92、イギリス領タンジール 1661–84、ケベック 1608、マルティニーク 1635、サン・ルイ 1659、ポンディシェリ 1674、スーラト 1613ごろ・1616、マドラス 1639、カルカッタ 1690、プラッシー 1757、チンスラ 1635、ボゴタ 1538、サン・アグスティン 1565",
    "それ以外の年は、一般に知られた年によるおおまかな推定。1つの地域に複数の拠点があるときは、代表的なものの年をとった",
+  "level が route の行は、その国の船が着いた年（おおまかな推定）。本国から航路がとぎれないように、途中の寄港地も入れてある",
    "「植民地」は支配が及んだとみなした年から。実際には海岸と町だけの支配で、内陸は現地の国や人びとの土地だったところが多い",
    "to はその国が持っていた最後の年。by は次に取った国、native は現地の国や人びとによる奪回・追放、independence は独立、left は撤退や譲渡"
  ]

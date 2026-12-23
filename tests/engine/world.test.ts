@@ -57,7 +57,10 @@ describe('世界地図が開くとき', () => {
     // 開く前に即位した君主は、自分で広げる
     const older = sea('france', 1610);
     older.accession.year = 1590;
-    expect(worldOf(older, data)).toMatchObject({ held: {}, routes: ['canada'] });
+    const start = worldOf(older, data)!;
+    expect(start.held).toEqual({});
+    expect(start.routes).toEqual(expect.arrayContaining(['newfoundland', 'canada', 'virginia', 'florida', 'brazil_s']));
+    expect(start.routes).not.toContain('louisiana');
     expect(worldOf(sea('england', 1550), data)).toBeUndefined();
   });
 });
@@ -65,17 +68,17 @@ describe('世界地図が開くとき', () => {
 describe('探検', () => {
   it('航路のある海のとなりにだけ、船団を1つ出せる', () => {
     const s = sea('portugal', 1415);
-    expect(actions(s, 'canary')).toEqual(['explore']);
-    expect(option(s, 'canary', 'explore')!.reason).toBeUndefined();
-    expect(option(s, 'senegal', 'explore')!.reason).toBe('となりの海まで航路がありません');
-    const n = applyWorldAction(s, data, 'canary', 'explore');
-    expect(n.world!.fleet).toEqual({ target: 'canary', goal: 'explore', wins: 0, losses: 0 });
+    expect(actions(s, 'azores')).toEqual(['explore']);
+    expect(option(s, 'azores', 'explore')!.reason).toBeUndefined();
+    expect(option(s, 'goldcoast', 'explore')!.reason).toBe('となりの海まで航路がありません');
+    const n = applyWorldAction(s, data, 'azores', 'explore');
+    expect(n.world!.fleet).toEqual({ target: 'azores', goal: 'explore', wins: 0, losses: 0 });
     expect(n.params.treasury).toBe(54);
-    expect(actions(n, 'canary')).toEqual(['recall']);
-    expect(option(n, 'azores', 'explore')!.reason).toBe('船団はカナリア諸島へ向かっています');
-    expect(() => applyWorldAction(n, data, 'azores', 'explore')).toThrow();
-    const after = sea('portugal', 1420, { world: world({ routes: ['canary'] }) });
-    expect(option(after, 'senegal', 'explore')!.reason).toBeUndefined();
+    expect(actions(n, 'azores')).toEqual(['recall']);
+    expect(option({ ...n, year: 1419 }, 'senegal', 'explore')!.reason).toBe('船団はアゾレスとマデイラへ向かっています');
+    expect(() => applyWorldAction(n, data, 'senegal', 'explore')).toThrow();
+    const after = sea('portugal', 1450, { world: world({ routes: ['canary', 'senegal'] }) });
+    expect(option(after, 'goldcoast', 'explore')!.reason).toBeUndefined();
   });
 
   it('船が初めて着いてから100年たった海は、どの国も行き来できる', () => {
@@ -84,7 +87,7 @@ describe('探検', () => {
   });
 
   it('呼び戻すと、船団はなくなる', () => {
-    const n = applyWorldAction(applyWorldAction(sea('portugal', 1415), data, 'canary', 'explore'), data, 'canary', 'recall');
+    const n = applyWorldAction(applyWorldAction(sea('portugal', 1415), data, 'azores', 'explore'), data, 'azores', 'recall');
     expect(n.world!.fleet).toBeUndefined();
     expect(n.hidden.misrule).toBeGreaterThan(0);
   });

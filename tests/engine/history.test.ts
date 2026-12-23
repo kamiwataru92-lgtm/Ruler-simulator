@@ -23,7 +23,8 @@ describe('即位した年の海の向こう', () => {
     expect(holds('france', 1700, 'colony')).toEqual(['antilles', 'canada', 'guiana', 'hispaniola', 'louisiana']);
     expect(holds('england', 1700, 'colony')).toEqual(['antilles', 'hudson', 'newengland', 'newfoundland', 'virginia']);
     expect(historicHoldings(w, 'england', 1600)).toEqual({});
-    expect(historicRoutes(w, 'england', 1600).sort()).toEqual(['newfoundland', 'virginia']);
+    expect(historicRoutes(w, 'england', 1600).sort()).toEqual(['antilles', 'canary', 'newfoundland', 'senegal', 'virginia']);
+    expect(historicRoutes(w, 'england', 1550)).toEqual(['newfoundland']);
   });
 });
 
