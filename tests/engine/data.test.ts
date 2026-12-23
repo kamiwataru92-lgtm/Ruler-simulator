@@ -190,6 +190,29 @@ describe('event field validation', () => {
     expect(errs.some((e) => e.includes('world.colonies') && e.includes('min > max'))).toBe(true);
   });
 
+  it('出来事が開く航路と、手放す州のまちがいを見つける', () => {
+    const d = clone();
+    const ev = d.events.find((e) => e.dynasties?.length === 1 && e.dynasties[0] === 'netherlands-kingdom')!;
+    ev.when = { world: { unopened: ['java', 'mu'] }, land: { own: ['brab', 'london'] } };
+    ev.choices[0].effect = { world: { routes: ['lemuria'] }, land: { lose: ['flan', 'paris'] } };
+    const errs = validateGameData(d).join('\n');
+    for (const id of ['mu', 'lemuria', 'london', 'paris']) expect(errs, id).toContain(`"${id}"`);
+    for (const id of ['java', 'brab', 'flan']) expect(errs, id).not.toContain(`"${id}"`);
+  });
+
+  it('州を手放す出来事には、州を持っている条件と、国の指定が要る', () => {
+    const d = clone();
+    const ev = d.events[0];
+    delete ev.when;
+    delete ev.dynasties;
+    ev.choices[0].effect.land = { lose: ['brab'] };
+    expect(validateGameData(d).some((e) => e.includes(ev.id) && e.includes('when.land'))).toBe(true);
+    ev.when = { land: { own: ['brab'] } };
+    expect(validateGameData(d).some((e) => e.includes(ev.id) && e.includes('dynasties'))).toBe(true);
+    ev.dynasties = ['netherlands-kingdom'];
+    expect(validateGameData(d).some((e) => e.includes(ev.id))).toBe(false);
+  });
+
   it('海への効果をもつ出来事には、海の条件が要る（世界地図のない君主に空振りさせない）', () => {
     const d = clone();
     const ev = d.events[0];

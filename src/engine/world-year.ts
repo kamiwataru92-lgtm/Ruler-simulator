@@ -5,7 +5,7 @@ import { claimsAt, inUnion, isIndependent, lossesAt, strengthOf, type World } fr
 import { createRng } from './rng';
 import type { GameState, OverseasLevel, Period, PowerId, Rng, WorldRegion, WorldState } from './types';
 import {
-  addUnrest, applyWorldAction, changed, fleetChance, FLEET_YEAR, isClosed, placeName, powerName, powerOf, regionOf, resistance,
+  addUnrest, applyWorldAction, fleetChance, FLEET_YEAR, isClosed, placeName, powerName, powerOf, regionOf, resistance,
   rivalHolder, rivalsIn, startWorld, worldOf, worldTotals,
 } from './world';
 
@@ -124,7 +124,6 @@ function advanceFleet(c: Sea): void {
   if (!f) return;
   const r = regionOf(w, f.target);
   const place = placeName(n, cur, r);
-  changed(n, r.id);
   if (f.goal === 'explore') {
     delete cur.fleet;
     explore(c, r, place);
@@ -136,9 +135,9 @@ function advanceFleet(c: Sea): void {
   let turned: string | undefined;
   if (f.goal === 'attack') {
     if (!rival) turned = `${r.name}は、もう攻める相手のものではなかった。`;
-    else if (inUnion(w, me, rival, n.year)) turned = `${powerName(w, rival)}とは、同じ王をいただくことになった。`;
+    else if (inUnion(w, me, rival, n.year)) turned = `${powerName(w, rival, n.year)}とは、同じ王をいただくことになった。`;
   } else if (rival) {
-    turned = `${r.name}には、先に${powerName(w, rival)}の旗が立っていた。`;
+    turned = `${r.name}には、先に${powerName(w, rival, n.year)}の旗が立っていた。`;
   } else if (isClosed(n, r, me)) {
     turned = `${r.name}は、国を閉ざしていた。`;
   } else if (f.goal === 'colony' && isIndependent(w, r.id, n.year, cur.owners[r.id])) {
@@ -183,7 +182,7 @@ function advanceFleet(c: Sea): void {
       return;
     }
     delete cur.fleet;
-    conquered(c, r, f.goal === 'attack' ? powerName(w, rival!) : undefined);
+    conquered(c, r, f.goal === 'attack' ? powerName(w, rival!, n.year) : undefined);
     gain(c, r, 'colony');
     return;
   }
@@ -218,9 +217,8 @@ function advanceTroubles(c: Sea): void {
     if (!t) continue;
     const r = regionOf(w, id);
     const age = n.reignYear - t.since;
-    changed(n, id);
     if (t.kind === 'siege') {
-      const by = powerName(w, t.by!);
+      const by = powerName(w, t.by!, n.year);
       const hold = clamp(0.25 + 0.5 * military(n) + (2 - t.strength) * 0.12 - 0.04 * (r.far - 1) - 0.03 * over, 0.05, 0.85);
       if (rng.next() < hold) {
         delete h.trouble;
@@ -258,22 +256,30 @@ function advanceTroubles(c: Sea): void {
   }
 }
 
+// 国を閉ざした地域からは、許された国のほかは追い出される
+function closePorts({ n, w, me, cur }: Sea): void {
+  for (const id of Object.keys(cur.held)) {
+    const r = regionOf(w, id);
+    if (!isClosed(n, r, me)) continue;
+    delete cur.held[id];
+    write(n, `${r.name}が国を閉ざした。商館は取り壊され、商人たちは最後の船に乗せられた。`);
+  }
+}
+
 // 史実で失った年・ほかの国が来た年に、強い反乱や攻撃が始まる
 function startHistory(c: Sea): void {
   const { n, w, me, cur } = c;
   const claims = claimsAt(w, me, n.year).filter((x) => cur.held[x.region]?.level === 'colony');
   for (const { region, by } of [...lossesAt(w, me, n.year), ...claims]) {
     const h = cur.held[region];
-    if (!h || h.trouble) continue;
+    if (!h) continue;
     const r = regionOf(w, region);
-    if (by === 'native' || by === 'independence') {
+    const local = by === 'native' || by === 'independence';
+    // 植民地を持っているかぎり、年表でこの年に来る国は持ち主にならない
+    if (!local && h.level === 'colony' && !r.shared) cur.owners[region] = { since: n.year };
+    if (h.trouble) continue;
+    if (local) {
       if (h.self) continue;
-      changed(n, region);
-      if (isClosed(n, r, me)) {
-        delete cur.held[region];
-        write(n, `${r.name}が国を閉ざした。商館は取り壊され、商人たちは最後の船に乗せられた。`);
-        continue;
-      }
       h.trouble = { kind: 'revolt', since: n.reignYear, strength: by === 'independence' ? 4 : Math.min(4, r.native + 1) };
       write(
         n,
@@ -284,10 +290,8 @@ function startHistory(c: Sea): void {
       continue;
     }
     if (inUnion(w, me, by, n.year)) continue;
-    changed(n, region);
     h.trouble = { kind: 'siege', since: n.reignYear, strength: Math.min(4, strengthOf(w, by, n.year) + 1), by };
-    if (!r.shared) cur.owners[region] = { since: n.year };
-    write(n, `${powerName(w, by)}が、${r.name}を奪うために大船団を送ってきた。こちらの砦の壁は、報告書の上でだけ厚くなっていた。`);
+    write(n, `${powerName(w, by, n.year)}が、${r.name}を奪うために大船団を送ってきた。こちらの砦の壁は、報告書の上でだけ厚くなっていた。`);
   }
 }
 
@@ -304,8 +308,7 @@ function startRaid({ n, data, w, me, cur, rng }: Sea, p: Period): void {
     [id, ...regionOf(w, id).links].some((l) => l !== 'home' && rivalsIn(n, data, l).some((x) => x.power === by));
   const id = rng.pickWeighted(targets, (t) => (near(t) ? 4 : 1));
   cur.held[id].trouble = { kind: 'siege', since: n.reignYear, strength: strength(by), by };
-  changed(n, id);
-  write(n, `${powerName(w, by)}の船団が${regionOf(w, id).name}を囲んだ。助けを求める手紙は、三通りの船で送り出された。`);
+  write(n, `${powerName(w, by, n.year)}の船団が${regionOf(w, id).name}を囲んだ。助けを求める手紙は、三通りの船で送り出された。`);
 }
 
 function startRevolt({ n, w, cur, rng }: Sea): void {
@@ -318,7 +321,6 @@ function startRevolt({ n, w, cur, rng }: Sea): void {
   if (rng.next() >= chance || targets.length === 0) return;
   const r = rng.pickWeighted(targets, (x) => x.native * (restless(x) ? 3 : 1));
   cur.held[r.id].trouble = { kind: 'revolt', since: n.reignYear, strength: restless(r) ? 3 : r.native };
-  changed(n, r.id);
   write(
     n,
     restless(r)
@@ -357,6 +359,7 @@ export function advanceWorld(n: GameState, data: GameData, p: Period): void {
   n.world = cur;
   const c: Sea = { n, data, w, me, cur, rng: worldRng(n) };
   advanceFleet(c);
+  closePorts(c);
   advanceTroubles(c);
   startHistory(c);
   startRaid(c, p);
@@ -365,7 +368,7 @@ export function advanceWorld(n: GameState, data: GameData, p: Period): void {
 }
 
 export function hasNewTrouble(prev: GameState, cur: GameState): boolean {
-  return Object.entries(cur.world?.held ?? {}).some(([id, h]) => h.trouble && !prev.world?.held[id]?.trouble);
+  return Object.entries(cur.world?.held ?? {}).some(([id, h]) => h.trouble && h.trouble.since !== prev.world?.held[id]?.trouble?.since);
 }
 
 // おまかせ：国庫と軍に余裕があれば、反乱か攻撃を受けている地域の1つに兵を送る

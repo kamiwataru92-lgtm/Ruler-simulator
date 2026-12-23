@@ -82,7 +82,8 @@ export interface Effect {
   setFlags?: string[];
   clearFlags?: string[];
   ending?: EndingKind;
-  world?: { unrest?: number; victims?: number }; // 海の向こう：植民地の不満（0〜100）と現地の犠牲
+  world?: { unrest?: number; victims?: number; routes?: string[] }; // 海の向こう：植民地の不満（0〜100）と現地の犠牲、開く航路
+  land?: { lose: string[] }; // 国の外になる州
 }
 // 海の向こうの条件。空でも「世界地図が開いている」ことは求める
 export interface WorldWhen {
@@ -91,6 +92,7 @@ export interface WorldWhen {
   unrest?: [number, number];
   holds?: string[]; // どれか1つを持っている（商館でもよい）
   colonyIn?: string[]; // どれか1つが、直接治める植民地になっている（商館と自治は数えない）
+  unopened?: string[]; // どこにも、まだ自分の船が着いていない
 }
 export interface Choice {
   id: string;
@@ -126,6 +128,7 @@ export interface GameEvent {
     flags?: string[];
     notFlags?: string[];
     world?: WorldWhen;
+    land?: { own: string[] }; // 全部を直轄している（属国と反乱中は数えない）
   };
   riskKey?: RiskKey; // 指定時は重みに基礎確率を掛ける
   repeatable?: boolean;
@@ -212,7 +215,6 @@ export interface GameState {
   landChanged?: string[]; // この年に変わった州（地図で点滅させる）
   // 海の向こう。なければ、世界地図が開く年の史実の状態とみなす
   world?: WorldState;
-  worldChanged?: string[]; // この年に変わった地域
 }
 // 州の状態。書かれていない州は国の外
 export type LandStatus = 'own' | 'vassal' | 'revolt';
@@ -290,7 +292,8 @@ export interface HistoryEntry {
 }
 export interface WorldHistory {
   // open: 船団を出せるようになる年、auto: 世界地図が自動で開く年、strength: [その年から, 海での強さ 1-3]
-  powers: Record<PowerId, { name: string; open: number; auto: number; strength: [number, number][] }>;
+  // later は、途中の年から変わる呼び名
+  powers: Record<PowerId, { name: string; later?: { from: number; name: string }; open: number; auto: number; strength: [number, number][] }>;
   unions: { powers: PowerId[]; from: number; to: number }[]; // 同じ王をいただく年
   regions: Record<string, HistoryEntry[]>;
   sources: string[];

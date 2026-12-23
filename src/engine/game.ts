@@ -96,7 +96,6 @@ export function advanceYear(s: GameState, data: GameData): GameState {
   aged.reignYear += 1;
   aged.age += 1;
   aged.landChanged = [];
-  aged.worldChanged = [];
   // 暮らし方・ストレス・属領の1年分は、運命判定の前に反映する
   const n = applyYearlyLifestyle(aged);
   // 毎年の基本の税収。国庫が 0 に張り付いたままにならないように

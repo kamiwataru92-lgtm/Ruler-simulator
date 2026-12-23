@@ -147,7 +147,8 @@ function checkEventWorld(ev: GameEvent, d: GameData, at: string, errs: string[])
     return;
   }
   const regions = new Map(d.world?.map.regions.map((r) => [r.id, r]));
-  for (const id of [...(w.holds ?? []), ...(w.colonyIn ?? [])]) {
+  const opened = ev.choices.flatMap((c) => c.effect.world?.routes ?? []);
+  for (const id of [...(w.holds ?? []), ...(w.colonyIn ?? []), ...(w.unopened ?? []), ...opened]) {
     if (!regions.has(id)) errs.push(`${at}: unknown world region "${id}"`);
   }
   for (const id of w.colonyIn ?? []) {
@@ -156,6 +157,19 @@ function checkEventWorld(ev: GameEvent, d: GameData, at: string, errs: string[])
   for (const k of ['colonies', 'posts', 'unrest'] as const) {
     const r = w[k];
     if (r && r[0] > r[1]) errs.push(`${at}: world.${k} min > max`);
+  }
+}
+
+function checkEventLand(ev: GameEvent, d: GameData, at: string, errs: string[]): void {
+  const lose = ev.choices.flatMap((c) => c.effect.land?.lose ?? []);
+  const own = ev.when?.land?.own;
+  if (lose.length > 0 && !own) errs.push(`${at}: effect.land needs when.land`);
+  const ids = [...lose, ...(own ?? [])];
+  if (ids.length === 0) return;
+  if (!ev.dynasties) errs.push(`${at}: provinces need dynasties`);
+  for (const dy of ev.dynasties ?? []) {
+    const provinces = d.maps[d.territories[dy]?.map]?.provinces ?? [];
+    for (const id of new Set(ids)) if (!provinces.some((p) => p.id === id)) errs.push(`${at}: unknown province "${id}" for ${dy}`);
   }
 }
 
@@ -275,6 +289,7 @@ export function validateGameData(d: GameData): string[] {
       if (!periodTags.has(tag)) errs.push(`${at}: periodTag "${tag}" is not used by any period`);
     }
     checkEventWorld(ev, d, at, errs);
+    checkEventLand(ev, d, at, errs);
   }
 
   if (d.world) checkWorld(d.world, errs);

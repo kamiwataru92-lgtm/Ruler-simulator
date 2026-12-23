@@ -79,7 +79,7 @@ export function worldView(s: GameState, data: GameData): WorldView | undefined {
   const me = powerOf(s, data);
   const w = data.world;
   if (status === 'none' || !me || !w) return undefined;
-  const nameOf = (p: PowerId): string => powerName(w, p);
+  const nameOf = (p: PowerId): string => powerName(w, p, s.year);
   const cur = worldOf(s, data);
   const home = w.map.homes[me];
   const base = {

@@ -189,6 +189,20 @@ describe('反乱と攻撃', () => {
     expect(option(ceded, 'mozambique', 'attack')!.label).toBe('オランダから奪う');
   });
 
+  it('商館だけの地域を譲っても、その地域が相手の植民地になったりはしない', () => {
+    const post: Holding = { level: 'post', trouble: { kind: 'siege', since: 1, strength: 2, by: 'netherlands' } };
+    const ceded = applyWorldAction(sea('portugal', 1600, { world: world({ routes: ['japan'], held: { japan: post } }) }), data, 'japan', 'cede');
+    expect(ceded.world!.held.japan).toBeUndefined();
+    expect(ceded.world!.owners.japan).toBeUndefined();
+    expect(actions(ceded, 'japan')).toEqual(['post']);
+  });
+
+  it('ブリテンの国どうしが1つになった年から、イングランドはイギリスと呼ぶ', () => {
+    const label = (year: number): string => option(sea('france', year), 'virginia', 'attack')!.label;
+    expect(label(1706)).toBe('イングランドから奪う');
+    expect(label(1707)).toBe('イギリスから奪う');
+  });
+
   it('決めていない出来事がある間は、命令できない', () => {
     expect(() => applyWorldAction(sea('france', 1700, { pending: ['x'] }), data, 'canada', 'leave')).toThrow();
   });

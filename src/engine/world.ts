@@ -85,7 +85,10 @@ export const routeOpen = (s: GameState, cur: WorldState, r: WorldRegion): boolea
 export const isCharted = (s: GameState, cur: WorldState, r: WorldRegion): boolean => s.year >= r.known || cur.routes.includes(r.id);
 export const placeName = (s: GameState, cur: WorldState, r: WorldRegion): string => (isCharted(s, cur, r) ? r.name : '海図のない海');
 
-export const powerName = (w: World, p: PowerId): string => w.history.powers[p].name;
+export function powerName(w: World, p: PowerId, year: number): string {
+  const { name, later } = w.history.powers[p];
+  return later && year >= later.from ? later.name : name;
+}
 
 // 今その地域に拠点を持つ、ほかの国
 export function rivalsIn(s: GameState, data: GameData, id: string): Rival[] {
@@ -146,7 +149,7 @@ export function worldOptions(s: GameState, data: GameData, id: string): WorldOpt
   const colony = h?.level === 'colony';
 
   if (h?.trouble?.kind === 'siege') {
-    const by = powerName(w, h.trouble.by!);
+    const by = powerName(w, h.trouble.by!, s.year);
     return [
       {
         action: 'relief',
@@ -208,7 +211,7 @@ export function worldOptions(s: GameState, data: GameData, id: string): WorldOpt
     `国庫 −${FLEET[goal].treasury}・軍事力 −${FLEET[goal].military}、毎年 国庫 −${FLEET_YEAR.treasury}・軍事力 −${FLEET_YEAR.military}。` +
     `${resistance(s, data, r, goal)}勝で${what}。1年の勝つ見込み ${chance(goal)}`;
   if (!colony && rival) {
-    const name = powerName(w, rival);
+    const name = powerName(w, rival, s.year);
     out.push(
       sail(
         'attack', `${name}から奪う`, `${war('attack', '手に入る')}。本国でも戦争が起きやすくなる`,
@@ -232,10 +235,6 @@ export function worldOptions(s: GameState, data: GameData, id: string): WorldOpt
   }
   return out;
 }
-
-export const changed = (n: GameState, id: string): void => {
-  n.worldChanged = [...new Set([...(n.worldChanged ?? []), id])];
-};
 
 export const addUnrest = (w: WorldState, v: number): void => {
   w.unrest = clamp(w.unrest + v, 0, 100);
@@ -265,7 +264,6 @@ export function applyWorldAction(s: GameState, data: GameData, id: string, actio
     n.rngState = rng.state();
     return ok;
   };
-  changed(n, id);
 
   switch (action) {
     case 'explore':
@@ -282,7 +280,7 @@ export function applyWorldAction(s: GameState, data: GameData, id: string, actio
         n,
         action === 'colony' && !r.people
           ? `${place}へ入植者を送り出した。応募の理由は、信仰が一割、借金が九割だった。`
-          : SAIL_TEXT[action](place, rival ? powerName(w, rival) : ''),
+          : SAIL_TEXT[action](place, rival ? powerName(w, rival, s.year) : ''),
       );
       break;
     }
@@ -337,7 +335,7 @@ export function applyWorldAction(s: GameState, data: GameData, id: string, actio
       }
       break;
     case 'relief': {
-      const by = powerName(w, h!.trouble!.by!);
+      const by = powerName(w, h!.trouble!.by!, s.year);
       add(n, 'treasury', -RELIEF.treasury);
       add(n, 'military', -RELIEF.military);
       if (lucky(reliefChance(s, r, h!.trouble!.strength))) {
@@ -352,11 +350,11 @@ export function applyWorldAction(s: GameState, data: GameData, id: string, actio
     case 'cede': {
       const power = h!.trouble!.by!;
       delete cur.held[id];
-      if (!r.shared) cur.owners[id] = { since: s.year, power };
+      if (h!.level === 'colony' && !r.shared) cur.owners[id] = { since: s.year, power };
       add(n, 'popularity', -3);
       n.hidden.deeds.diplomacy += 3;
       n.risks.push({ key: 'war', mult: 0.7, untilReignYear: s.reignYear + 3 });
-      write(n, `${r.name}を${powerName(w, power)}に譲り、和を結んだ。条約の文章は、どちらの国でも勝利と読めるように書かれている。`);
+      write(n, `${r.name}を${powerName(w, power, s.year)}に譲り、和を結んだ。条約の文章は、どちらの国でも勝利と読めるように書かれている。`);
       break;
     }
   }

@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { loadGameData, validateGameData } from '../../src/engine/data';
-import { applyChoice } from '../../src/engine/events';
-import { fastForward, newGame } from '../../src/engine/game';
+import { applyChoice, eligibleEvents } from '../../src/engine/events';
+import { currentPeriod, fastForward, newGame } from '../../src/engine/game';
+import { landOf } from '../../src/engine/land';
 import { posthumousTitle } from '../../src/engine/posthumous';
 import { restoreRng } from '../../src/engine/rng';
 import type { EventCategory, GameEvent, GameState, Region } from '../../src/engine/types';
+import { worldOf, worldOptions } from '../../src/engine/world';
 
 const data = loadGameData();
 const events = data.events;
@@ -209,6 +211,51 @@ describe('event content', () => {
           for (const d of e.dynasties!) expect(home, e.id).toContain(d);
         }
       }
+    });
+
+    describe('海や国が動く話では、地図も一緒に動く', () => {
+      // その年に即位した君主。領土と海の向こうは、史実の状態から始まる
+      const ruler = (dynastyId: string, year: number): GameState => {
+        const g = newGame(data, 1, { dynastyId });
+        const d = data.dynasties.find((x) => x.id === dynastyId)!;
+        const periodId = [...d.periods].reverse().find((p) => p.from <= year)!.id;
+        const s: GameState = { ...g, year, accession: { ...g.accession, year, periodId } };
+        return { ...s, land: landOf(s, data), world: worldOf(s, data) };
+      };
+      const ev = (id: string): GameEvent => events.find((e) => e.id === id)!;
+      const comes = (s: GameState, id: string): boolean =>
+        eligibleEvents(s, [ev(id)], data.dynasties.find((x) => x.id === s.accession.dynastyId)!, currentPeriod(s, data)).length > 0;
+      const actions = (s: GameState, region: string) => worldOptions(s, data, region).map((o) => o.action);
+
+      it('西へ向かう船乗りに船を与えると、大西洋の先の島への航路が開く。もう開いた海の話は出ない', () => {
+        for (const id of ['spain', 'portugal']) {
+          const s = ruler(id, 1482);
+          expect(comes(s, 'ib-009'), id).toBe(true);
+          expect(actions(s, 'hispaniola'), id).toEqual(['explore']);
+          expect(actions(applyChoice(s, ev('ib-009'), 'a'), 'hispaniola'), id).toEqual(['post', 'colony']);
+          expect(actions(applyChoice(s, ev('ib-009'), 'b'), 'hispaniola'), id).toEqual(['explore']);
+        }
+        expect(comes(ruler('spain', 1493), 'ib-009')).toBe(false);
+        expect(comes(ruler('portugal', 1493), 'ib-009')).toBe(false);
+      });
+
+      it('南の岬を越えると、その先の海への航路が開く', () => {
+        const s = ruler('portugal', 1420);
+        expect(comes(s, 'ib-017')).toBe(true);
+        expect(actions(applyChoice(s, ev('ib-017'), 'b'), 'senegal')).toEqual(['post', 'colony']);
+        expect(comes(ruler('portugal', 1460), 'ib-017')).toBe(false);
+      });
+
+      it('南の独立を認めると、南の州は国を離れる。もう離れたあとには出ない', () => {
+        const s = ruler('netherlands-kingdom', 1820);
+        const south = ['flan', 'brab', 'hain', 'lieg'];
+        expect(comes(s, 'nl-008')).toBe(true);
+        expect(Object.keys(s.land!)).toEqual(expect.arrayContaining(south));
+        const n = applyChoice(s, ev('nl-008'), 'b');
+        for (const id of south) expect(n.land![id], id).toBeUndefined();
+        expect(n.land!.holl).toEqual({ status: 'own' });
+        expect(comes(ruler('netherlands-kingdom', 1840), 'nl-008')).toBe(false);
+      });
     });
 
     it('海の向こうで大きくもうかる選択肢には、悪名・失政・不満・犠牲のどれかが付いてくる', () => {

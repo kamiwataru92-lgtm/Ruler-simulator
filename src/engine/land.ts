@@ -162,7 +162,8 @@ function lose(n: GameState, land: Land, id: string): void {
   mark(n, id);
 }
 
-function mark(n: GameState, id: string): void {
+// この年に変わった州。小さい地図で点滅させる
+export function mark(n: GameState, id: string): void {
   n.landChanged = [...new Set([...(n.landChanged ?? []), id])];
 }
 

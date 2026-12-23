@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyChoice, eligibleEvents, selectEvents } from '../../src/engine/events';
 import { createRng } from '../../src/engine/rng';
-import type { GameEvent, WorldState } from '../../src/engine/types';
+import type { GameEvent, Land, WorldState } from '../../src/engine/types';
 import { makeDynasty, makeEvent, makePeriod, makeState } from '../helpers';
 
 const d = makeDynasty();
@@ -190,6 +190,18 @@ describe('海の向こうの条件と効果', () => {
     expect(passes({ colonyIn: ['canada'] })).toBe(false); // 自治を認めた植民地
   });
 
+  it('unopened は、どの地域にもまだ自分の船が着いていないときだけ出る', () => {
+    expect(passes({ unopened: ['hispaniola', 'cuba'] }, sea({ routes: ['canary'] }))).toBe(true);
+    expect(passes({ unopened: ['hispaniola', 'cuba'] }, sea({ routes: ['canary', 'cuba'] }))).toBe(false);
+  });
+
+  it('選択肢で航路が開く。もう開いていれば増えない', () => {
+    const open = (routes: string[]) =>
+      applyChoice(sea({ routes }), makeEvent({ id: 'e', choices: [{ id: 'a', label: 'A', result: 'r', effect: { world: { routes: ['hispaniola'] } } }] }), 'a').world!.routes;
+    expect(open(['canary'])).toEqual(['canary', 'hispaniola']);
+    expect(open(['hispaniola'])).toEqual(['hispaniola']);
+  });
+
   it('選択肢が植民地の不満と現地の犠牲を動かし、不満は0〜100、犠牲は0以上に収まる', () => {
     const go = (effect: object, s = sea()) =>
       applyChoice(s, makeEvent({ id: 'e', choices: [{ id: 'a', label: 'A', result: 'r', effect }] }), 'a').world;
@@ -197,5 +209,25 @@ describe('海の向こうの条件と効果', () => {
     expect(go({ world: { unrest: -40, victims: -5 } })).toMatchObject({ unrest: 0, victims: 0 });
     expect(go({ world: { unrest: 90 } })).toMatchObject({ unrest: 100, victims: 2 });
     expect(go({ world: { unrest: 5 } }, makeState())).toBeUndefined();
+  });
+});
+
+describe('本国の領土の条件と効果', () => {
+  const land = (o: Land = {}): Land => ({ holl: { status: 'own' }, brab: { status: 'own' }, flan: { status: 'own' }, luxe: { status: 'vassal' }, ...o });
+  const ev = makeEvent({ id: 'e', when: { land: { own: ['brab', 'flan'] } }, choices: [{ id: 'a', label: 'A', result: 'r', effect: { land: { lose: ['brab', 'flan'] } } }] });
+  const passes = (l?: Land): boolean => eligibleEvents(makeState({ land: l }), [ev], d, p).length > 0;
+
+  it('書かれた州を全部直轄しているときだけ出る', () => {
+    expect(passes(land())).toBe(true);
+    expect(passes(land({ brab: { status: 'vassal' } }))).toBe(false);
+    expect(passes(land({ brab: { status: 'revolt', since: 1 } }))).toBe(false);
+    expect(passes({ holl: { status: 'own' } })).toBe(false);
+    expect(passes(undefined)).toBe(false);
+  });
+
+  it('州を手放すと地図から消え、その年に変わった州になる', () => {
+    const n = applyChoice(makeState({ land: land() }), ev, 'a');
+    expect(Object.keys(n.land!)).toEqual(['holl', 'luxe']);
+    expect(n.landChanged).toEqual(['brab', 'flan']);
   });
 });

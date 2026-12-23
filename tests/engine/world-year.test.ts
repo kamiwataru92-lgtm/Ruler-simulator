@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadGameData, type GameData } from '../../src/engine/data';
 import { advanceYear, fastForward, newGame, skipYears } from '../../src/engine/game';
 import { landSummary, rankOf, landOf } from '../../src/engine/land';
-import { overseasScore, worldOf, worldOptions, worldTotals } from '../../src/engine/world';
+import { overseasScore, rivalsIn, worldOf, worldOptions, worldTotals } from '../../src/engine/world';
 import { advanceWorld, autoGovern, hasNewTrouble, worldSummary } from '../../src/engine/world-year';
 import type { Fleet, GameState, Holding, Period, PowerId, WorldState } from '../../src/engine/types';
 import { makeState } from '../helpers';
@@ -227,10 +227,30 @@ describe('歴史の流れ', () => {
     expect(once(sea('england', 1619, { held: { java: { level: 'post' } } })).world!.held.java.trouble).toBeUndefined();
   });
 
-  it('日本が国を閉ざすと、商館はその年になくなる', () => {
-    const n = once(sea('portugal', 1639, { held: { japan: { level: 'post' } } }));
-    expect(n.world!.held.japan).toBeUndefined();
-    expect(lastText(n)).toContain('日本');
+  it('自分の商館が攻められても、同じ地域にあるほかの国の植民地は消えない', () => {
+    const n = once(sea('france', 1713, { held: { newfoundland: { level: 'post' } } }));
+    expect(n.world!.held.newfoundland.trouble).toMatchObject({ kind: 'siege', by: 'england' });
+    expect(rivalsIn(n, data, 'newfoundland')).toContainEqual({ power: 'england', level: 'colony' });
+  });
+
+  it('自分の植民地へ史実で来るはずだった国は、攻めてこなかった年でも、持ち主には数えない', () => {
+    // 同じ王をいただくあいだは攻めてこない
+    const union = once(sea('spain', 1597, { held: { ceylon: colony } }));
+    expect(union.world!.held.ceylon).toEqual(colony);
+    expect(rivalsIn(union, data, 'ceylon')).toEqual([]);
+    // ほかの争いが続いているあいだも攻めてこない
+    const revolt: Holding = { ...colony, trouble: { kind: 'revolt', since: 5, strength: 9 } };
+    const busy = next(sea('england', 1619, { held: { java: revolt } }), (x) => x.world!.held.java?.trouble?.kind === 'revolt');
+    expect(rivalsIn(busy, data, 'java').filter((x) => x.level === 'colony')).toEqual([]);
+  });
+
+  it('日本が国を閉ざすと、許された国のほかは、商館がその年になくなる', () => {
+    for (const power of ['portugal', 'england', 'france'] as const) {
+      const n = once(sea(power, 1639, { held: { japan: { level: 'post' } } }));
+      expect(n.world!.held.japan, power).toBeUndefined();
+      expect(lastText(n)).toContain('日本が国を閉ざした');
+    }
+    expect(once(sea('netherlands', 1639, { held: { japan: { level: 'post' } } })).world!.held.japan).toEqual({ level: 'post' });
   });
 
   it('戦争の多い時代ほど、ほかの国が攻めてくる', () => {
@@ -261,6 +281,10 @@ describe('治世の進み方とのつながり', () => {
     const siege = { ...calmYear, world: { ...calmYear.world!, held: { malacca: { ...colony, trouble: { kind: 'siege' as const, since: 5, strength: 3, by: 'netherlands' as const } } } } };
     expect(hasNewTrouble(calmYear, siege)).toBe(true);
     expect(hasNewTrouble(siege, siege)).toBe(false);
+    // 片づいた年に、同じ地域でまた始まったとき
+    const again = structuredClone(siege);
+    again.world.held.malacca.trouble!.since = 7;
+    expect(hasNewTrouble(siege, again)).toBe(true);
   });
 
   it('おまかせでは、余裕があれば兵を送る', () => {

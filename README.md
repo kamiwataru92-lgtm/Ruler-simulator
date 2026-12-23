@@ -61,7 +61,7 @@ npm run build    # dist/ に本番ビルド
 
 どの国がいつどの地域を持っていたかは `src/data/world/history.json` に書く（こちらは手で編集する）。
 
-- `powers`: 国の名前、海へ出られる年（`open`）、何もしなくても地図が開いている年（`auto`）、年ごとの海の強さ（`strength`）
+- `powers`: 国の名前（途中で変わるなら `later`）、海へ出られる年（`open`）、何もしなくても地図が開いている年（`auto`）、年ごとの海の強さ（`strength`）
 - `unions`: 同じ君主をいただくなどして、互いに攻めない国と年
 - `regions`: 地域ごとに `power` `from` `to`（省略すると続く）`level`（`post` 商館、`colony` 植民地、`route` 船が通っただけ）`by`（終わり方。次に取った国の id、`native` 現地の人びと、`independence` 独立、`left` 撤退や譲渡）
 - 船は隣どうしの地域をたどって進む。新しい拠点を足すときは、本国からそこまでの地域がその年に全部つながるよう、途中の寄港地を `route` で書く（つながっていないとテストが教える）
@@ -72,11 +72,13 @@ npm run build    # dist/ に本番ビルド
 
 - `id`（重複不可）。ファイルごとに接頭辞が決まっている: `generic-<category>.json` は `gen-<category>-`（`category` もファイル名と同じにする）、`china.json` は `cn-`、`korea.json` は `kr-`、`japan.json` は `jp-`、`west.json` は `west-`、`chaos.json` は `chaos-`、`iberia.json`（スペイン・ポルトガル）は `ib-`、`lowlands.json`（オランダ）は `nl-`、`world.json`（海の向こう）は `sea-`。新しいファイルを足すときは `tests/data/events.test.ts` の対応表にも追加する
 - `category` / `weight` / `text`（`{name}` `{era}` などの差し込み可）
-- 出現条件: `regions` `dynasties` `notDynasties`（話が合わないので出さない国）`periodTags`（例: `chaos` `late`。どこかの期間の `tags` にある値だけ使える）`minYear` `maxYear`、`when`（パラメータ範囲・在位年・年齢・フラグ・海の向こう）。`text` に `{era}` を含む出来事は、年号のある君主（中国の王朝と645年以降の日本）にだけ出る
+- 出現条件: `regions` `dynasties` `notDynasties`（話が合わないので出さない国）`periodTags`（例: `chaos` `late`。どこかの期間の `tags` にある値だけ使える）`minYear` `maxYear`、`when`（パラメータ範囲・在位年・年齢・フラグ・領土・海の向こう）。`text` に `{era}` を含む出来事は、年号のある君主（中国の王朝と645年以降の日本）にだけ出る
 - `riskKey`（`assassination` `deposition` `war` `rebellion` `plague` `famine` のいずれか）: 指定すると、`weight` にその期間の基礎確率が掛かる（暗殺や飢饉のように時代で起こりやすさが変わる出来事向け）
-- `choices[]`: `id` `label` `result` `effect`（パラメータ増減、`deeds`、`risk`、フラグ、`ending`、海の向こう）
-- 海の向こうの条件は `when.world`: `colonies` `posts` `unrest`（どれも [最小, 最大]）、`holds`（どれかの地域に拠点がある。商館でもよい）、`colonyIn`（どれかの地域が、直接治める植民地になっている）。空の `{}` は「世界地図が開いている」だけを求める
-- 海の向こうへの効果は `effect.world`: `unrest`（植民地の不満の増減）`victims`（現地の犠牲）。使う出来事には `when.world` も必ず書く
+- `choices[]`: `id` `label` `result` `effect`（パラメータ増減、`deeds`、`risk`、フラグ、`ending`、領土、海の向こう）
+- 海の向こうの条件は `when.world`: `colonies` `posts` `unrest`（どれも [最小, 最大]）、`holds`（どれかの地域に拠点がある。商館でもよい）、`colonyIn`（どれかの地域が、直接治める植民地になっている）、`unopened`（どの地域にも、まだ自分の船が着いていない）。空の `{}` は「世界地図が開いている」だけを求める
+- 海の向こうへの効果は `effect.world`: `unrest`（植民地の不満の増減）`victims`（現地の犠牲）`routes`（開く航路）。使う出来事には `when.world` も必ず書く
+- 本国の領土は、条件が `when.land.own`（全部を直轄している州）、効果が `effect.land.lose`（国の外になる州）。州の id は地図ごとに違うので、`dynasties` も書く
+- 航路や州が変わる選択肢では、結果の文の最後に「（…への航路が開いた）」のように書き、地図が動いたことを知らせる
 - 大事件を固定の年に起こさない。「その時期に起こりやすくする」だけにする。
 
 文章の方針:

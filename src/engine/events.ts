@@ -1,4 +1,5 @@
 import { riskMult } from './fate';
+import { mark } from './land';
 import type { Dynasty, Effect, GameEvent, GameState, ParamKey, Period, Rng, WorldState, WorldWhen } from './types';
 
 const clamp100 = (x: number): number => Math.min(100, Math.max(0, x));
@@ -15,11 +16,12 @@ function worldMatches(w: WorldState | undefined, c: WorldWhen): boolean {
     within(held.length - colonies, c.posts) &&
     within(w.unrest, c.unrest) &&
     (!c.holds || c.holds.some((id) => id in w.held)) &&
-    (!c.colonyIn || c.colonyIn.some((id) => w.held[id]?.level === 'colony' && !w.held[id].self))
+    (!c.colonyIn || c.colonyIn.some((id) => w.held[id]?.level === 'colony' && !w.held[id].self)) &&
+    !c.unopened?.some((id) => w.routes.includes(id))
   );
 }
 
-// 出来事・施策の when 条件（params の範囲・在位年数・年齢・フラグ・海の向こう）
+// 出来事・施策の when 条件（params の範囲・在位年数・年齢・フラグ・領土・海の向こう）
 export function whenMatches(s: GameState, w: GameEvent['when']): boolean {
   if (!w) return true;
   if (w.params) {
@@ -32,6 +34,7 @@ export function whenMatches(s: GameState, w: GameEvent['when']): boolean {
   if (w.maxAge !== undefined && s.age > w.maxAge) return false;
   if (w.flags && !w.flags.every((f) => s.flags.includes(f))) return false;
   if (w.notFlags && w.notFlags.some((f) => s.flags.includes(f))) return false;
+  if (w.land && !w.land.own.every((id) => s.land?.[id]?.status === 'own')) return false;
   if (w.world && !worldMatches(s.world, w.world)) return false;
   return true;
 }
@@ -86,6 +89,12 @@ export function applyEffect(n: GameState, fx: Effect, reignYear: number): void {
   if (fx.world && n.world) {
     n.world.unrest = clamp100(n.world.unrest + (fx.world.unrest ?? 0));
     n.world.victims = Math.max(0, n.world.victims + (fx.world.victims ?? 0));
+    n.world.routes = [...new Set([...n.world.routes, ...(fx.world.routes ?? [])])];
+  }
+  for (const id of fx.land?.lose ?? []) {
+    if (!n.land?.[id]) continue;
+    delete n.land[id];
+    mark(n, id);
   }
 }
 
