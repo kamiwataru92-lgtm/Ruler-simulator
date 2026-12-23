@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadGameData, validateGameData, type GameData } from '../../src/engine/data';
-import { availablePolicies } from '../../src/engine/policies';
+import { applyPolicy, availablePolicies } from '../../src/engine/policies';
 import type { GameState, Policy, PolicyCategory, Region } from '../../src/engine/types';
 import { makeState } from '../helpers';
 
@@ -54,13 +54,34 @@ describe('policy data', () => {
     }
   });
 
-  it('colonies only for france/england from 1600', () => {
-    const cols = byLabel(/植民地/);
-    expect(cols.length).toBeGreaterThan(0);
-    for (const p of cols) {
-      expect(p.dynasties?.every((id) => id === 'france' || id === 'england'), p.id).toBe(true);
-      expect(p.minYear ?? 0, p.id).toBeGreaterThanOrEqual(1600);
+  it('海外を助ける施策（特許会社・造船所）は、海へ出た国だけのもので、一度しか行えない', () => {
+    const sea = data.dynasties.filter((d) => d.power).map((d) => d.id).sort();
+    for (const [flag, from] of [['company', 1600], ['shipyard', 1415]] as const) {
+      const p = policies.find((x) => x.success.effect.setFlags?.includes(flag))!;
+      expect(p, flag).toBeDefined();
+      expect([...p.dynasties!].sort(), p.id).toEqual(sea);
+      expect(p.minYear, p.id).toBe(from);
+      expect(p.when?.notFlags, p.id).toContain(flag);
+      const s = midState('spain', 1620);
+      const n = applyPolicy(s, data, p.id);
+      expect(n.flags, p.id).toContain(flag);
+      expect(availablePolicies({ ...n, reignYear: 90 }, data).some((o) => o.policy.id === p.id), p.id).toBe(false);
     }
+    // 植民地そのものは世界地図で動かすので、施策には残さない
+    expect(byLabel(/植民地/)).toEqual([]);
+  });
+
+  it('新しく入った国にも、その国だけの施策がある', () => {
+    const own = (id: string) => policies.filter((p) => p.dynasties?.includes(id) && p.dynasties.length <= 2).map((p) => p.id);
+    expect(own('spain')).toEqual(expect.arrayContaining(['dom-cortes', 'dom-juros', 'court-inquisition-spain']));
+    expect(own('portugal')).toEqual(expect.arrayContaining(['dom-cortes', 'war-reconquista', 'court-inquisition-portugal']));
+    expect(own('netherlands')).toEqual(expect.arrayContaining(['dom-states-general', 'build-polder', 'war-waterline']));
+    expect(own('netherlands-kingdom')).toEqual(expect.arrayContaining(['build-polder', 'war-waterline']));
+    // 異端審問所ができる前には、異端審問の施策は出ない
+    const at = (id: string, year: number) => availablePolicies(midState(id, year), data).map((o) => o.policy.id);
+    expect(at('portugal', 1535)).not.toContain('court-inquisition-portugal');
+    expect(at('portugal', 1536)).toContain('court-inquisition-portugal');
+    expect(at('spain', 1480)).toContain('court-inquisition-spain');
   });
 
   it('roman provinces only for rome', () => {

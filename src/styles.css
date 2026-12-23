@@ -561,6 +561,10 @@ button:disabled {
 .scene-castle .scene-sky-low { fill: #c8d3df; }
 .scene-castle .scene-ground { fill: #4d5b3d; }
 .scene-castle .scene-palace { fill: #262b42; }
+.scene-lowlands .scene-sky { fill: #a9c6da; }
+.scene-lowlands .scene-sky-low { fill: #e6e2cd; }
+.scene-lowlands .scene-ground { fill: #5f7d47; }
+.scene-lowlands .scene-palace { fill: #8b4a35; }
 
 .address {
   font-size: 0.875rem;

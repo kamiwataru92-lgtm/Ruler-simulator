@@ -66,6 +66,7 @@ const BY_DYNASTY: Record<string, string> = {
   song: 'china-song',
   ming: 'china-ming',
   rome: 'rome',
+  netherlands: 'dutch',
 };
 const BY_REGION: Record<Exclude<Region, 'west'>, string> = {
   china: 'china-early',
