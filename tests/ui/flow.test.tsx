@@ -234,9 +234,10 @@ describe('UI flow', () => {
 
   it('accession screen asks for the era and starts the reign with it', () => {
     const data = loadGameData();
-    // シード 4 は宋（年号のある王朝）を引く
-    expect(newGame(data, 4).eraPrompt).toBeDefined();
-    vi.spyOn(Date, 'now').mockReturnValue(4);
+    // 年号のある王朝を引くシード（王朝を足すと変わるので、探して決める）
+    let seed = 1;
+    while (!newGame(data, seed).eraPrompt) seed++;
+    vi.spyOn(Date, 'now').mockReturnValue(seed);
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '即位する' }));
     fireEvent.click(screen.getByRole('button', { name: 'スキップ' }));

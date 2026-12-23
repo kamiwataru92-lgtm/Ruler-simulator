@@ -1,11 +1,15 @@
 import { capitalAt, capitalLabel } from './place';
 import { reignLength } from './stats';
+import { reword } from './text';
 import type { AccessionRoute, Dynasty, EndingKind, GameState, ParamKey, Params, Period } from './types';
 
 export interface InfoRow {
   label: string;
   value: string;
 }
+
+const rewordRows = (d: Dynasty, rows: InfoRow[]): InfoRow[] =>
+  rows.map((r) => ({ label: reword(d, r.label), value: reword(d, r.value) }));
 
 const ROUTE_LABELS: Record<AccessionRoute, string> = {
   founder: '建国',
@@ -22,7 +26,7 @@ export function heirText(heir: number): string {
   return '有力な後継者がいる';
 }
 
-export function rulerInfo(s: GameState, _d: Dynasty, p: Period): InfoRow[] {
+export function rulerInfo(s: GameState, d: Dynasty, p: Period): InfoRow[] {
   const rows: InfoRow[] = [{ label: '名前', value: s.regnalName }];
   if (s.eraName) rows.push({ label: '元号', value: s.eraName });
   rows.push(
@@ -34,18 +38,18 @@ export function rulerInfo(s: GameState, _d: Dynasty, p: Period): InfoRow[] {
     { label: '在位', value: `${s.reignYear}年目（この時代の平均 ${p.avgReign}年）` },
     { label: '後継者', value: heirText(s.params.heir) },
   );
-  return rows;
+  return rewordRows(d, rows);
 }
 
 export function countryInfo(s: GameState, d: Dynasty, p: Period): InfoRow[] {
   const c = capitalAt(d, s.year);
-  return [
+  return rewordRows(d, [
     { label: '王朝・時代', value: d.name === p.label ? d.name : `${d.name}・${p.label}` },
     { label: '都', value: c ? capitalLabel(c) : '不明' },
     { label: 'この時代の君主', value: `${p.rulerCount}人・平均在位${p.avgReign}年` },
     { label: '暗殺・廃位', value: `暗殺${p.stats.assassinatedPct}%・廃位${p.stats.deposedPct}%` },
     { label: '国の状態', value: stateSummary(s.params) },
-  ];
+  ]);
 }
 
 type Level = 0 | 1 | 2 | 3; // 深刻・不安・普通・強い
@@ -128,10 +132,10 @@ const VERB: Record<EndingKind, string> = {
   abdicated: '退位した',
 };
 
-export function endingHeadline(s: GameState): { title: string; sub: string } {
+export function endingHeadline(s: GameState, d: Dynasty): { title: string; sub: string } {
   if (!s.ending) throw new Error('endingHeadline: the reign has not ended');
   return {
-    title: `${s.regnalName}は${VERB[s.ending.kind]}`,
-    sub: `在位${reignLength(s)}年・享年${s.ending.age}歳`,
+    title: `${s.regnalName}は${reword(d, VERB[s.ending.kind])}`,
+    sub: reword(d, `在位${reignLength(s)}年・享年${s.ending.age}歳`),
   };
 }

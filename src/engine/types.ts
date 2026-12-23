@@ -48,6 +48,7 @@ export interface Period {
   rulerCount: number; // 抽選の重み
   avgReign: number; // 年。統計表示に使う
   annual: Record<RiskKey, number>; // 年あたりの基礎確率 0-1
+  mortality?: number; // 病気や老いで死ぬ率に掛ける数。長生きの君主が続いた時代だけ 1 より小さくする（省略時は1）
   startParams: Params;
   accessionAge: { min: number; max: number; mean: number };
   routes: Partial<Record<AccessionRoute, number>>; // 比率
@@ -69,6 +70,7 @@ export interface Dynasty {
   namesFile: string; // data/names/ のファイル名
   currency: Currency;
   power?: PowerId; // 海の向こうへ出られる国。世界地図での国（data/world/history.json の powers）
+  words?: Record<string, string>; // この国での言い換え。王のいない国で「陛下」を「閣下」にする、など（text.ts の reword）
   periods: Period[];
 }
 export interface Effect {
@@ -103,7 +105,10 @@ export interface GameEvent {
   text: string;
   regions?: Region[];
   dynasties?: string[];
+  notDynasties?: string[]; // 話が合わないので出さない国
   periodTags?: string[];
+  minYear?: number;
+  maxYear?: number;
   when?: {
     params?: Partial<Record<ParamKey, [number, number]>>;
     minReignYear?: number;

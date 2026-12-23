@@ -140,6 +140,6 @@ describe('endingHeadline', () => {
       year: 795,
       ending: { kind, year: 795, age: 35, text: '' },
     });
-    expect(endingHeadline(s)).toEqual({ title: `李某は${verb}`, sub: '在位15年・享年35歳' });
+    expect(endingHeadline(s, tang)).toEqual({ title: `李某は${verb}`, sub: '在位15年・享年35歳' });
   });
 });

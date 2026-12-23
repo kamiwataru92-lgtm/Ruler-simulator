@@ -3,6 +3,7 @@ import { countryInfo, rulerInfo } from '../engine/info';
 import { rankOf, type LandAction } from '../engine/land';
 import { addressLine } from '../engine/place';
 import { reignLength } from '../engine/stats';
+import { reword } from '../engine/text';
 import type { PolicyOption } from '../engine/policies';
 import type { Dynasty, GameEvent, GameState, Lifestyle, Period } from '../engine/types';
 import EraInput from './EraInput';
@@ -91,7 +92,8 @@ export default function ReignScreen({
         <header className="reign-header">
           <p className="age-big">{s.age}歳</p>
           <p className="reign-when">
-            {s.eraName && `${s.eraName}　`}西暦{s.year}年・{s.regnalName}・在位{s.reignYear}年目
+            {s.eraName && `${s.eraName}　`}西暦{s.year}年・{s.regnalName}・{reword(dynasty, '在位')}
+            {s.reignYear}年目
             {s.flags.includes('regent') && <span className="badge">摂政あり</span>}
           </p>
           <div className="reign-bar" aria-hidden="true">
@@ -134,7 +136,7 @@ export default function ReignScreen({
       />
       <p className="address">{addressLine(dynasty, s.year)}</p>
       <div className="info-panels">
-        <InfoPanel title="君主" rows={rulerInfo(s, dynasty, period)} />
+        <InfoPanel title={reword(dynasty, '君主')} rows={rulerInfo(s, dynasty, period)} />
         <InfoPanel title="国" rows={countryInfo(s, dynasty, period)} />
       </div>
       <ParamBar state={s} dynasty={dynasty} />

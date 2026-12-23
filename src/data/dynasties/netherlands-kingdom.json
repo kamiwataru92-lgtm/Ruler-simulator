@@ -1,0 +1,72 @@
+{
+  "id": "netherlands-kingdom",
+  "name": "オランダ王国",
+  "region": "west",
+  "convention": "west",
+  "namesFile": "netherlands-kingdom",
+  "power": "netherlands",
+  "currency": {
+    "name": "銀貨",
+    "unit": "ギルダー",
+    "perPoint": 1500000
+  },
+  "periods": [
+    {
+      "id": "orange",
+      "label": "オラニエ＝ナッサウ朝",
+      "from": 1815,
+      "to": 1889,
+      "rulerCount": 3,
+      "avgReign": 25,
+      "annual": {
+        "assassination": 0.001,
+        "deposition": 0.003,
+        "war": 0.04,
+        "rebellion": 0.03,
+        "plague": 0.02,
+        "famine": 0.02
+      },
+      "startParams": {
+        "treasury": 50,
+        "military": 45,
+        "popularity": 50,
+        "court": 50,
+        "health": 60,
+        "heir": 60
+      },
+      "accessionAge": {
+        "min": 32,
+        "max": 47,
+        "mean": 40
+      },
+      "routes": {
+        "founder": 0.33,
+        "hereditary": 0.67
+      },
+      "stats": {
+        "survive5": 100,
+        "survive10": 67,
+        "assassinatedPct": 0,
+        "deposedPct": 0
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia (en): Monarchy of the Netherlands / List of monarchs of the Netherlands（2026-12-23確認：ウィレム1世〜ウィレム3世の3人）",
+        "平均在位：25・8・41年。ウィレム1世は1840年に退位",
+        "1890年からは女王の時代なので、即位の年に含めない",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1815,
+          "to": 1889,
+          "name": "アムステルダム",
+          "modern": "アムステルダム"
+        }
+      ]
+    }
+  ]
+}

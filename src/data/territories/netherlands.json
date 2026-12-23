@@ -1,0 +1,12 @@
+{
+ "dynastyId": "netherlands",
+ "map": "lowlands",
+ "capitals": {"デルフト": "holl", "ハーグ": "holl"},
+ "starts": [
+  {"from": 1572, "own": ["holl", "zeel"], "vassal": []},
+  {"from": 1579, "own": ["holl", "zeel", "utre", "gelr", "frie"], "vassal": []},
+  {"from": 1597, "own": ["holl", "zeel", "utre", "gelr", "over", "dren", "frie", "gron"], "vassal": []},
+  {"from": 1629, "own": ["holl", "zeel", "utre", "gelr", "over", "dren", "frie", "gron", "nbra"], "vassal": []},
+  {"from": 1632, "own": ["holl", "zeel", "utre", "gelr", "over", "dren", "frie", "gron", "nbra", "limb"], "vassal": []}
+ ]
+}

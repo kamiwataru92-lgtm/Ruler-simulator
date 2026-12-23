@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { LandSummary } from '../engine/land';
 import { reignLength } from '../engine/stats';
-import { fillTemplate } from '../engine/text';
+import { fillTemplate, reword } from '../engine/text';
 import type { Dynasty, GameState, Period, PosthumousTitle } from '../engine/types';
 import { shareText } from '../share';
 import LandMap from './LandMap';
@@ -22,7 +22,7 @@ interface Props {
 export default function ResultScreen({ state: s, dynasty, period, title, rulerTotal, land, landSummary, onRestart }: Props) {
   const [copyMsg, setCopyMsg] = useState<string | null>(null);
   const shareRef = useRef<HTMLTextAreaElement>(null);
-  const share = shareText(s, title, dynasty.name, rulerTotal);
+  const share = reword(dynasty, shareText(s, title, dynasty.name, rulerTotal));
   const ending = s.ending;
   const tendency = dominantDeedLabel(s);
   const events = s.log.filter((e) => e.kind === 'event');
@@ -43,7 +43,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
   return (
     <main className="screen result-screen">
       <p className="kicker">
-        {dynasty.name}の第{s.accession.ordinal}代君主　{s.regnalName}は
+        {dynasty.name}の第{s.accession.ordinal}代{reword(dynasty, '君主')}　{s.regnalName}は
       </p>
       {title.romanFate === 'damnatio' ? (
         <>
@@ -65,7 +65,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
 
       <dl className="facts">
         <div>
-          <dt>在位</dt>
+          <dt>{reword(dynasty, '在位')}</dt>
           <dd>
             {reignLength(s)}年（{s.accession.year}〜{ending?.year ?? s.year}年）
           </dd>
@@ -77,7 +77,7 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
         {ending && (
           <div>
             <dt>終わり方</dt>
-            <dd>{ENDING_LABELS[ending.kind]}</dd>
+            <dd>{reword(dynasty, ENDING_LABELS[ending.kind])}</dd>
           </div>
         )}
         <div>
@@ -110,11 +110,9 @@ export default function ResultScreen({ state: s, dynasty, period, title, rulerTo
       <section className="block" aria-label="統計との比較">
         <h2>統計との比較</h2>
         <ul className="stats">
-          <li>あなたの在位：{reignLength(s)}年</li>
-          <li>
-            {period.label}の平均在位：{period.avgReign}年
-          </li>
-          <li>同時代に暗殺された君主：{period.stats.assassinatedPct}%</li>
+          <li>{reword(dynasty, `あなたの在位：${reignLength(s)}年`)}</li>
+          <li>{reword(dynasty, `${period.label}の平均在位：${period.avgReign}年`)}</li>
+          <li>{reword(dynasty, `同時代に暗殺された君主：${period.stats.assassinatedPct}%`)}</li>
         </ul>
       </section>
 

@@ -83,7 +83,7 @@ export function loadGameData(): GameData {
 const BYOGO_KEYS = ['founder', 'great', 'reform', 'ordinary', 'tragic', 'fall'];
 const DEED_KEYS = ['martial', 'civil', 'reform', 'diplomacy', 'building'];
 const SHIGO_KEYS = [...DEED_KEYS, 'ordinary', 'tragic', 'tyrant'];
-const EPITHET_KEYS = [...DEED_KEYS, 'great', 'ordinary', 'tragic', 'tyrant', 'demoted'];
+const EPITHET_KEYS = [...DEED_KEYS, 'great', 'ordinary', 'tragic', 'tyrant', 'demoted', 'voyage'];
 
 const PARAM_KEYS: ParamKey[] = ['treasury', 'military', 'popularity', 'court', 'health', 'heir'];
 const STAT_KEYS = ['survive5', 'survive10', 'assassinatedPct', 'deposedPct'] as const;
@@ -173,6 +173,7 @@ export function validateGameData(d: GameData): string[] {
       }
       if (!(p.rulerCount > 0)) errs.push(`${at}: rulerCount must be > 0`);
       if (!(p.avgReign > 0)) errs.push(`${at}: avgReign must be > 0`);
+      if (p.mortality !== undefined && !(p.mortality > 0)) errs.push(`${at}: mortality must be > 0 (${p.mortality})`);
       if (p.sources.length === 0) errs.push(`${at}: sources is empty`);
       for (const k of PARAM_KEYS) {
         const v = p.startParams[k];
@@ -241,8 +242,11 @@ export function validateGameData(d: GameData): string[] {
       if (choiceIds.has(c.id)) errs.push(`${at}: duplicate choice id ${c.id}`);
       choiceIds.add(c.id);
     }
-    for (const id of ev.dynasties ?? []) {
+    for (const id of [...(ev.dynasties ?? []), ...(ev.notDynasties ?? [])]) {
       if (!dynastyIds.has(id)) errs.push(`${at}: unknown dynasty "${id}"`);
+    }
+    if (ev.minYear !== undefined && ev.maxYear !== undefined && ev.minYear > ev.maxYear) {
+      errs.push(`${at}: minYear > maxYear`);
     }
     if (ev.riskKey !== undefined && !RISK_KEYS.includes(ev.riskKey)) {
       errs.push(`${at}: unknown riskKey "${String(ev.riskKey)}"`);

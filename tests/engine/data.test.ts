@@ -29,6 +29,18 @@ describe('game data', () => {
     expect(validateGameData(d).some((e) => e.includes('nope'))).toBe(true);
   });
 
+  it('detects unknown notDynasties, reversed years and bad mortality', () => {
+    const d = clone();
+    d.events[0].notDynasties = ['nope2'];
+    d.events[1].minYear = 1700;
+    d.events[1].maxYear = 1600;
+    d.dynasties[0].periods[0].mortality = 0;
+    const errs = validateGameData(d);
+    expect(errs.some((e) => e.includes('nope2'))).toBe(true);
+    expect(errs.some((e) => e.includes(`event ${d.events[1].id}: minYear > maxYear`))).toBe(true);
+    expect(errs.some((e) => e.includes('mortality must be > 0'))).toBe(true);
+  });
+
   it('detects choice-less event', () => {
     const d = clone();
     d.events[0].choices = [];

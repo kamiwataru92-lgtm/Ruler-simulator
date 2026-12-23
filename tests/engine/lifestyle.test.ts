@@ -149,7 +149,7 @@ describe('setLifestyle', () => {
 describe('advanceYear integration', () => {
   const data: GameData = { ...loadGameData(), events: [] };
   it('the treasury gains a small base income every year', () => {
-    let s = newGame(data, 42);
+    let s = newGame(data, 42, { dynastyId: 'tang' }); // 海外の収入がない国で確かめる
     s = { ...s, eraPrompt: undefined, params: { ...s.params, treasury: 30 } };
     const n = advanceYear(s, data);
     if (!n.ending) expect(n.params.treasury).toBe(30 + BASE_INCOME);
@@ -164,7 +164,7 @@ describe('advanceYear integration', () => {
     expect(n.params.court).toBe(Math.min(100, s.params.court + 3));
   });
   it('balanced from a fresh game only lowers stress (plus the base income)', () => {
-    const s = { ...newGame(data, 7), eraPrompt: undefined };
+    const s = { ...newGame(data, 7, { dynastyId: 'tang' }), eraPrompt: undefined };
     const n = advanceYear(s, data);
     expect(n.stress).toBe(17);
     expect(n.params).toEqual({ ...s.params, treasury: Math.min(100, s.params.treasury + BASE_INCOME) });

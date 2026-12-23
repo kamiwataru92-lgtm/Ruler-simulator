@@ -1,0 +1,18 @@
+{
+ "dynastyId": "spain",
+ "map": "medi",
+ "capitals": {"トレド": "scast", "マドリード": "scast", "バリャドリッド": "ncast"},
+ "starts": [
+  {"from": 1479, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "sici", "sard"], "vassal": []},
+  {"from": 1492, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "sici", "sard"], "vassal": []},
+  {"from": 1504, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "sici", "sard", "napl"], "vassal": []},
+  {"from": 1512, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava", "sici", "sard", "napl"], "vassal": []},
+  {"from": 1516, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava", "sici", "sard", "napl", "flan", "holl", "burg"], "vassal": []},
+  {"from": 1535, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava", "sici", "sard", "napl", "flan", "holl", "burg", "mila"], "vassal": []},
+  {"from": 1581, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava", "sici", "sard", "napl", "flan", "burg", "mila"], "vassal": ["port"]},
+  {"from": 1641, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava", "sici", "sard", "napl", "flan", "burg", "mila"], "vassal": []},
+  {"from": 1678, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava", "sici", "sard", "napl", "flan", "mila"], "vassal": []},
+  {"from": 1714, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava"], "vassal": []},
+  {"from": 1735, "own": ["ncast", "scast", "gali", "anda", "arag", "cata", "vale", "gran", "nava"], "vassal": ["napl", "sici"]}
+ ]
+}

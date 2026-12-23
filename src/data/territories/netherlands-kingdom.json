@@ -1,0 +1,9 @@
+{
+ "dynastyId": "netherlands-kingdom",
+ "map": "lowlands",
+ "capitals": {"アムステルダム": "holl"},
+ "starts": [
+  {"from": 1815, "own": ["holl", "zeel", "utre", "gelr", "over", "dren", "frie", "gron", "nbra", "limb", "flan", "brab", "hain", "lieg"], "vassal": ["luxe"]},
+  {"from": 1831, "own": ["holl", "zeel", "utre", "gelr", "over", "dren", "frie", "gron", "nbra", "limb"], "vassal": ["luxe"]}
+ ]
+}

@@ -126,7 +126,7 @@ export default function App() {
       />
     );
   } else if (screen === 'death' && game.ending) {
-    body = <DeathCard headline={endingHeadline(game)} onContinue={() => setScreen('result')} />;
+    body = <DeathCard headline={endingHeadline(game, dynasty)} onContinue={() => setScreen('result')} />;
   } else if (screen === 'accession') {
     body = (
       <AccessionScreen

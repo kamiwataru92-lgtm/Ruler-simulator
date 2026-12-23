@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { loadGameData } from '../../src/engine/data';
 import { RANKS, capitalProvince, rankOf, startLand } from '../../src/engine/land';
+import { overseasScore } from '../../src/engine/world';
 import { makeState } from '../helpers';
 
 const data = loadGameData();
 
 describe('地図', () => {
-  it('5枚あり、行の長さと州の文字が揃っている', () => {
-    expect(Object.keys(data.maps).sort()).toEqual(['east', 'japan', 'korea', 'rome', 'west']);
+  it('8枚あり、行の長さと州の文字が揃っている', () => {
+    expect(Object.keys(data.maps).sort()).toEqual(['east', 'iberia', 'japan', 'korea', 'lowlands', 'medi', 'rome', 'west']);
     for (const m of Object.values(data.maps)) {
       expect(m.rows).toHaveLength(m.height);
       const chars = new Set(['~', '.', ...m.provinces.map((p) => p.ch)]);
@@ -68,6 +69,23 @@ describe('各時代の領土', () => {
     expect(rank('joseon', 1500)).toBe('中堅国');
     expect(rank('tang', 700)).toBe('覇権国');
     expect(rank('rome', 110)).toBe('覇権国');
+    expect(rank('portugal', 1139)).toBe('小国');
+    expect(rank('spain', 1479)).toBe('中堅国');
+    expect(rank('netherlands', 1572)).toBe('小国');
     expect(RANKS).toHaveLength(4);
+  });
+
+  it('海外を足すと、海洋国家の最盛期は大国以上になる', () => {
+    const rank = (id: string, year: number) => {
+      const s = makeState({ year, accession: { ...makeState().accession, dynastyId: id, year } });
+      return rankOf(startLand(s, data), data.maps[data.territories[id].map], overseasScore(s, data));
+    };
+    expect(rank('spain', 1600)).toBe('覇権国');
+    expect(rank('spain', 1750)).toBe('大国');
+    expect(rank('portugal', 1550)).toBe('大国');
+    expect(rank('netherlands', 1660)).toBe('大国');
+    expect(rank('netherlands-kingdom', 1850)).toBe('中堅国');
+    expect(rank('england', 1700)).toBe('大国');
+    expect(rank('france', 1700)).toBe('大国');
   });
 });

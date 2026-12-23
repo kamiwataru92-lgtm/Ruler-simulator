@@ -1,0 +1,171 @@
+{
+  "id": "netherlands",
+  "name": "オランダ共和国",
+  "region": "west",
+  "convention": "west",
+  "namesFile": "netherlands",
+  "power": "netherlands",
+  "words": {
+    "君主として即位した": "総督に就いた",
+    "君主": "総督",
+    "陛下": "閣下",
+    "玉座": "総督の椅子",
+    "即位": "就任",
+    "在位": "在任",
+    "崩御した": "世を去った",
+    "崩御": "死",
+    "廃位された": "職を追われた",
+    "廃位": "罷免",
+    "退位した": "職を辞した",
+    "退位": "辞任",
+    "譲位": "辞任",
+    "位を譲": "職を譲",
+    "位を継": "職を継",
+    "位を奪": "職を奪",
+    "王太子": "跡取り",
+    "王子": "息子",
+    "幼い王子が即位した": "幼い王子が即位した",
+    "自分の国の王子": "自分の国の王子",
+    "王子は成長し": "王子は成長し",
+    "王の身柄": "総督の身柄",
+    "王は綱の": "総督は綱の",
+    "山を売った王": "山を売った総督",
+    "王への忠誠": "総督への忠誠",
+    "王朝・時代": "国・時代"
+  },
+  "currency": {
+    "name": "銀貨",
+    "unit": "ギルダー",
+    "perPoint": 400000
+  },
+  "periods": [
+    {
+      "id": "golden",
+      "label": "独立戦争と黄金時代",
+      "from": 1572,
+      "to": 1701,
+      "rulerCount": 5,
+      "avgReign": 21.5,
+      "annual": {
+        "assassination": 0.009,
+        "deposition": 0.002,
+        "war": 0.14,
+        "rebellion": 0.03,
+        "plague": 0.04,
+        "famine": 0.03
+      },
+      "startParams": {
+        "treasury": 50,
+        "military": 50,
+        "popularity": 55,
+        "court": 40,
+        "health": 55,
+        "heir": 40
+      },
+      "accessionAge": {
+        "min": 17,
+        "max": 41,
+        "mean": 28
+      },
+      "routes": {
+        "hereditary": 0.6,
+        "brother": 0.2,
+        "installed": 0.2
+      },
+      "stats": {
+        "survive5": 80,
+        "survive10": 80,
+        "assassinatedPct": 20,
+        "deposedPct": 0
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia (en): List of stadtholders in the Low Countries / Stadtholder（2026-12-23確認：ホラント州の総督、ウィレム1世〜ウィレム3世の5人）",
+        "平均在位：12・40・22・3・30年",
+        "暗殺：ウィレム1世（1584年、デルフト）",
+        "即位年齢：ウィレム1世39歳・マウリッツ17歳・フレデリック・ヘンドリック41歳・ウィレム2世20歳・ウィレム3世21歳",
+        "総督のいなかった1650〜72年も、即位の年の抽選には含めた（ゲームの中の総督は架空なので）",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1572,
+          "to": 1584,
+          "name": "デルフト",
+          "modern": "デルフト"
+        },
+        {
+          "from": 1585,
+          "to": 1701,
+          "name": "ハーグ",
+          "modern": "ハーグ"
+        }
+      ]
+    },
+    {
+      "id": "hereditary",
+      "label": "世襲総督の時代",
+      "from": 1747,
+      "to": 1794,
+      "rulerCount": 2,
+      "avgReign": 24,
+      "annual": {
+        "assassination": 0.002,
+        "deposition": 0.016,
+        "war": 0.07,
+        "rebellion": 0.05,
+        "plague": 0.02,
+        "famine": 0.03
+      },
+      "startParams": {
+        "treasury": 45,
+        "military": 40,
+        "popularity": 45,
+        "court": 40,
+        "health": 50,
+        "heir": 50
+      },
+      "accessionAge": {
+        "min": 3,
+        "max": 35,
+        "mean": 19
+      },
+      "routes": {
+        "hereditary": 0.5,
+        "installed": 0.5
+      },
+      "stats": {
+        "survive5": 50,
+        "survive10": 50,
+        "assassinatedPct": 0,
+        "deposedPct": 50
+      },
+      "tags": [
+        "late"
+      ],
+      "sources": [
+        "Wikipedia (en): List of stadtholders in the Low Countries / Stadtholder（2026-12-23確認：ウィレム4世・ウィレム5世の2人）",
+        "廃位：ウィレム5世（1795年、フランス軍の侵入でイギリスへ逃れた）",
+        "1702〜46年はホラント州に総督がいなかったため、即位の年に含めない",
+        "数え方：在位を終えた原因で分類（暗殺＝在位中に殺害、正史が殺害と記すものを含み風聞は除く／廃位＝廃位・強制退位。廃位後の殺害は廃位に数える）。生存率は在位5年・10年に達した君主の割合",
+        "年ごとの戦争・反乱・疫病・飢饉の確率、即位したときの国の状態、国庫の換算は、時代の様子からのおおまかな推定"
+      ],
+      "capitals": [
+        {
+          "from": 1747,
+          "to": 1794,
+          "name": "ハーグ",
+          "modern": "ハーグ"
+        }
+      ],
+      "currency": {
+        "name": "銀貨",
+        "unit": "ギルダー",
+        "perPoint": 700000
+      }
+    }
+  ]
+}

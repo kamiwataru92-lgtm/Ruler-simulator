@@ -39,7 +39,7 @@ const ch = (i) => String.fromCharCode(i < 26 ? 97 + i : 65 + i - 26);
 const indexOf = (c) => (c >= 'a' ? c.charCodeAt(0) - 97 : c >= 'A' && c <= 'Z' ? c.charCodeAt(0) - 65 + 26 : -1);
 
 // マスごとに、陸なら max 度以内でいちばん近い中心点の番号の文字を置く。areas: { at: 中心点たち, max, clip? }[]
-function paint(W, H, lonAt, latAt, isLand, areas) {
+function paint(W, H, lonAt, latAt, isLand, areas, isBlank = () => false) {
   const rows = [];
   for (let y = 0; y < H; y++) {
     let row = '';
@@ -48,6 +48,10 @@ function paint(W, H, lonAt, latAt, isLand, areas) {
       const lat = latAt(y + 0.5);
       if (!isLand(lon, lat)) {
         row += '~';
+        continue;
+      }
+      if (isBlank(lon, lat)) {
+        row += '.';
         continue;
       }
       let best = -1;
@@ -80,9 +84,11 @@ for (const [id, m] of Object.entries(MAPS)) {
   const sc = (l1 - l0) / W;
   const H = Math.round((merc(b1) - merc(b0)) / sc);
   const ids = Object.keys(m.provinces);
+  const land = landIn(l0, l1, b0, b1);
+  const inBox = (boxes, x, y) => (boxes ?? []).some(([w, e, s, n]) => x >= w && x < e && y >= s && y < n);
   const rows = paint(
-    W, H, (x) => l0 + x * sc, (y) => inv(merc(b1) - y * sc), landIn(l0, l1, b0, b1),
-    ids.map((p) => ({ at: m.provinces[p].slice(2), max: m.max })),
+    W, H, (x) => l0 + x * sc, (y) => inv(merc(b1) - y * sc), (x, y) => land(x, y) && !inBox(m.water, x, y),
+    ids.map((p) => ({ at: m.provinces[p].slice(2), max: m.maxes?.[p] ?? m.max })), (x, y) => inBox(m.blank, x, y),
   );
   const adj = new Map(ids.map((p) => [p, new Set()]));
   const link = (a, b) => {

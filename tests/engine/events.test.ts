@@ -18,6 +18,17 @@ describe('eligibleEvents', () => {
     ];
     expect(ids(eligibleEvents(makeState(), pool, d, p))).toEqual(['ok', 'china', 'dyn2']);
   });
+  it('notDynasties の国には出さず、minYear〜maxYear の外の年にも出さない', () => {
+    const pool = [
+      makeEvent({ id: 'not', notDynasties: ['tang'] }),
+      makeEvent({ id: 'notOther', notDynasties: ['song'] }),
+      makeEvent({ id: 'from', minYear: 700 }),
+      makeEvent({ id: 'fromLater', minYear: 701 }),
+      makeEvent({ id: 'to', maxYear: 700 }),
+      makeEvent({ id: 'toEarlier', maxYear: 699 }),
+    ];
+    expect(ids(eligibleEvents(makeState({ year: 700 }), pool, d, p))).toEqual(['notOther', 'from', 'to']);
+  });
   it('filters by period tags', () => {
     const pool = [makeEvent({ id: 'a', periodTags: ['chaos', 'x'] }), makeEvent({ id: 'b', periodTags: ['late'] })];
     expect(ids(eligibleEvents(makeState(), pool, d, p))).toEqual(['a']);

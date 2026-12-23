@@ -24,6 +24,9 @@ export function eligibleEvents(s: GameState, pool: GameEvent[], d: Dynasty, p: P
   return pool.filter((e) => {
     if (e.regions && !e.regions.includes(d.region)) return false;
     if (e.dynasties && !e.dynasties.includes(d.id)) return false;
+    if (e.notDynasties?.includes(d.id)) return false;
+    if (e.minYear !== undefined && s.year < e.minYear) return false;
+    if (e.maxYear !== undefined && s.year > e.maxYear) return false;
     if (e.periodTags && !e.periodTags.some((t) => p.tags.includes(t))) return false;
     if (!e.repeatable && s.usedEvents.includes(e.id)) return false;
     if (s.pending.includes(e.id)) return false;

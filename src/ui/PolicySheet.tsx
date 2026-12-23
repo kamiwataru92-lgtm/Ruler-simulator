@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { LIFESTYLES, lifestyleOf, stressOf } from '../engine/lifestyle';
 import { currencyAt, formatMoney, treasuryText } from '../engine/money';
 import { warChance, type PolicyCategory, type PolicyOption } from '../engine/policies';
+import { reword } from '../engine/text';
 import type { Dynasty, GameState, Lifestyle } from '../engine/types';
 
 export const CATEGORY_LABELS: Record<PolicyCategory, string> = {
@@ -125,8 +126,8 @@ export default function PolicySheet({ state: s, dynasty, options, onApply, onLif
                           onClick={() => apply(p.id)}
                         >
                           <span className="policy-main">
-                            <span className="policy-label">{p.label}</span>
-                            <span className="policy-desc">{p.description}</span>
+                            <span className="policy-label">{reword(dynasty, p.label)}</span>
+                            <span className="policy-desc">{reword(dynasty, p.description)}</span>
                             {p.chance === 'military' && <span className="policy-chance">勝率 {winPct}%</span>}
                             {reason && <span className="policy-reason">{reason}</span>}
                           </span>
